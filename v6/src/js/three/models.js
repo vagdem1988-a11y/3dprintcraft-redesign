@@ -59,32 +59,27 @@ async function keychain(o, clip) {
   const size = 0.62 * k;
   const { shapes, width } = textShapes(font, text, size);
   const m = mats(o, clip);
-  const baseD = 0.1, letterD = 0.065, offset = 0.085 * k;
+  const baseD = 0.1, letterD = 0.065, offset = 0.1 * k;
 
+  // ONE printed base: the outline hugs every letter AND the ring tab, rounded everywhere,
+  // with the ring hole cut through the same piece (like the studio's ZETA keychain).
+  const tabR = 0.17 * k, holeR = 0.075 * k, tabX = -width / 2 - tabR * 0.55;
   const inner = new THREE.Group();
-  const base = mesh(contourBase(shapes, baseD, offset), m.base);
+  const base = mesh(contourBase(shapes, baseD, offset, { discs: [{ x: tabX, y: 0, r: tabR }], holes: [{ x: tabX, y: 0, r: holeR }] }), m.base);
   const letters = mesh(extrudeText(shapes, letterD), m.letters);
-  letters.position.z = baseD + 0.012;
-
-  // Ring tab on the left, overlapping the base so it reads as one printed part.
-  const tabR = 0.2 * k, holeR = 0.085 * k, tabX = -width / 2 - tabR * 0.75;
-  const tabShape = new THREE.Shape().absarc(0, 0, tabR, 0, Math.PI * 2, false);
-  tabShape.holes.push(new THREE.Path().absarc(0, 0, holeR, 0, Math.PI * 2, true));
-  const tab = mesh(extrude(tabShape, baseD - 0.02, 0.012, 32), m.base);
-  tab.position.set(tabX, 0, 0.01);
+  letters.position.z = baseD + 0.004;
   const ringR = 0.27 * k;
   const ring = mesh(new THREE.TorusGeometry(ringR, 0.022 * k, 10, 64), ownFilament('metal', { finish: 'metal' }));
   ring.rotation.set(Math.PI / 2, 0.35, 0);
   ring.position.set(tabX - ringR + holeR * 0.4, 0, baseD / 2);
 
-  inner.add(base, tab, letters, ring);
+  inner.add(base, letters, ring);
   const group = new THREE.Group(); group.add(inner);
   settle(inner, false);
   return {
     group, text, rejected,
     parts: [
       { object: base, explode: V(0, 0, -0.25), label: 'Βάση · 2,5 mm' },
-      { object: tab, explode: V(-0.1, 0, -0.25), label: 'Βάση · 2,5 mm' },
       { object: letters, explode: V(0, 0, 0.55), label: 'Γράμματα · 1,6 mm' },
       { object: ring, explode: V(-0.45, 0, 0.9), label: 'Μεταλλικός κρίκος' },
     ],
@@ -105,7 +100,8 @@ function shieldShape(s = 1) {
   return sh;
 }
 async function crest(o, clip) {
-  const { font, text } = await safeText(o.font, o.text, 'Κ·Μ');
+  let subRejected = '';
+  const { font, text, rejected: rej1 } = await safeText(o.font, o.text, 'Κ·Μ');
   const m = mats(o, clip);
   const S = 1.25 * (o.scale || 1);
   const inner = new THREE.Group();
@@ -122,7 +118,7 @@ async function crest(o, clip) {
   inner.add(back, body, loop, letters);
   let sub;
   if (o.subline) {
-    const { font: f2, text: st } = await safeText(o.font, o.subline, '');
+    const { font: f2, text: st, rejected: rej2 } = await safeText(o.font, o.subline, ''); subRejected = rej2;
     if (st) {
       const s2 = textShapes(f2, st.toUpperCase(), 0.11 * S);
       sub = mesh(extrudeText(s2.shapes, 0.03), m.letters);
@@ -133,7 +129,7 @@ async function crest(o, clip) {
   const group = new THREE.Group(); group.add(inner);
   settle(inner, false);
   return {
-    group, text,
+    group, text, rejected: [...new Set(rej1 + subRejected)].join(''),
     parts: [
       { object: back, explode: V(0, 0, -0.35), label: 'Στρώση 1 · περίγραμμα' },
       { object: loop, explode: V(0, 0.1, -0.35), label: 'Στρώση 1' },
@@ -148,7 +144,8 @@ async function crest(o, clip) {
 
 /* ---------- 3. Orbit desk sign ---------- */
 async function desk(o, clip) {
-  const { font, text } = await safeText(o.font, o.text, 'ΕΛΕΝΗ');
+  let subRejected = '';
+  const { font, text, rejected: rej1 } = await safeText(o.font, o.text, 'ΕΛΕΝΗ');
   const m = mats(o, clip);
   const k = o.scale || 1;
   const t = textShapes(font, text, 0.42 * k);
@@ -164,7 +161,7 @@ async function desk(o, clip) {
   face.add(plate, orbit, letters);
   let sub;
   if (o.subline) {
-    const { font: f2, text: st } = await safeText(o.font, o.subline, '');
+    const { font: f2, text: st, rejected: rej2 } = await safeText(o.font, o.subline, ''); subRejected = rej2;
     if (st) {
       const s2 = textShapes(f2, st.toUpperCase(), 0.12 * k);
       sub = mesh(extrudeText(s2.shapes, 0.03), m.accent);
@@ -180,7 +177,7 @@ async function desk(o, clip) {
   const group = new THREE.Group(); group.add(inner);
   settle(inner, true);
   return {
-    group, text,
+    group, text, rejected: [...new Set(rej1 + subRejected)].join(''),
     parts: [
       { object: foot, explode: V(0, -0.35, 0), label: 'Βάση' },
       { object: plate, explode: V(0, 0, -0.2), label: 'Πλάκα' },
@@ -195,7 +192,8 @@ async function desk(o, clip) {
 
 /* ---------- 4. Architectural arch ---------- */
 async function arch(o, clip) {
-  const { font, text } = await safeText(o.font, o.text, 'ΣΠΙΤΙ');
+  let subRejected = '';
+  const { font, text, rejected: rej1 } = await safeText(o.font, o.text, 'ΣΠΙΤΙ');
   const m = mats(o, clip);
   const k = o.scale || 1, R = 0.98 * k, r = 0.72 * k, legs = 0.75 * k;
   const outer = new THREE.Shape();
@@ -218,7 +216,7 @@ async function arch(o, clip) {
   const inner = new THREE.Group(); inner.add(frame, trim, panel, letters);
   let sub;
   if (o.subline) {
-    const { font: f2, text: st } = await safeText(o.font, o.subline, '');
+    const { font: f2, text: st, rejected: rej2 } = await safeText(o.font, o.subline, ''); subRejected = rej2;
     if (st) {
       const s2 = textShapes(f2, st.toUpperCase(), 0.09 * k);
       sub = mesh(extrudeText(s2.shapes, 0.025), m.letters);
@@ -229,7 +227,7 @@ async function arch(o, clip) {
   const group = new THREE.Group(); group.add(inner);
   settle(inner, false);
   return {
-    group, text,
+    group, text, rejected: [...new Set(rej1 + subRejected)].join(''),
     parts: [
       { object: frame, explode: V(0, 0, -0.3), label: 'Πλαίσιο' },
       { object: trim, explode: V(0, 0.2, 0.3), label: 'Εσωτερικό τόξο' },

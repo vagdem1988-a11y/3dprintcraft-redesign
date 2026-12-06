@@ -269,6 +269,35 @@ export async function startWorld() {
   const floaters = buildFloaters();
   scene.add(floaters.group);
 
+  // Declared BEFORE any ScrollTrigger: creating a pinned trigger can fire onUpdate synchronously
+  // (WebKit does), and these consts must already exist then (temporal dead zone otherwise).
+  /* ---------------- HTML read-outs driven by the world ---------------- */
+  const meter = document.querySelector('[data-layer-meter]');
+  const meterOut = document.querySelector('[data-layer-out]');
+  const layerSteps = [...document.querySelectorAll('[data-layer-step]')];
+  function updateLayerUi(L) {
+    const pose = layersPose(L);
+    const pct = L < 0.42 ? 0 : pose.print;
+    meter?.style.setProperty('--layer', pct.toFixed(3));
+    if (meterOut) meterOut.textContent = `${Math.round(pct * layersTotal)} / ${layersTotal}`;
+    const step = L < 0.3 ? 0 : L < 0.42 ? 1 : L < 0.94 ? 2 : 3;
+    layerSteps.forEach((li, i) => li.classList.toggle('is-active', i === step));
+  }
+  const customLis = [...document.querySelectorAll('[data-custom-step]')];
+  function setCustomStep(step) {
+    if (step === customStep) return;
+    customStep = step;
+    customLis.forEach((li, i) => li.classList.toggle('is-active', i === step));
+    showCustom(step);
+  }
+  function markActive() {
+    const n = railCards.length;
+    const idx = Math.round(p.uni * (n - 1));
+    railCards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+  }
+  const hudLayer = document.querySelector('[data-print-layer]');
+  const hudPct = document.querySelector('[data-print-pct]');
+
   /* ---------------- Scroll → progress ---------------- */
   const p = { toLayers: 0, layers: 0, toCustom: 0, custom: 0, toUniverse: 0, uni: 0, toMaking: 0, making: 0, toLoop: 0 };
   const motion = !reducedMotion();
@@ -307,32 +336,6 @@ export async function startWorld() {
   track('#scene-making', 'top top', 'bottom bottom', 'making');
   track('#scene-loop', 'top bottom', 'top top', 'toLoop');
 
-  /* ---------------- HTML read-outs driven by the world ---------------- */
-  const meter = document.querySelector('[data-layer-meter]');
-  const meterOut = document.querySelector('[data-layer-out]');
-  const layerSteps = [...document.querySelectorAll('[data-layer-step]')];
-  function updateLayerUi(L) {
-    const pose = layersPose(L);
-    const pct = L < 0.42 ? 0 : pose.print;
-    meter?.style.setProperty('--layer', pct.toFixed(3));
-    if (meterOut) meterOut.textContent = `${Math.round(pct * layersTotal)} / ${layersTotal}`;
-    const step = L < 0.3 ? 0 : L < 0.42 ? 1 : L < 0.94 ? 2 : 3;
-    layerSteps.forEach((li, i) => li.classList.toggle('is-active', i === step));
-  }
-  const customLis = [...document.querySelectorAll('[data-custom-step]')];
-  function setCustomStep(step) {
-    if (step === customStep) return;
-    customStep = step;
-    customLis.forEach((li, i) => li.classList.toggle('is-active', i === step));
-    showCustom(step);
-  }
-  function markActive() {
-    const n = railCards.length;
-    const idx = Math.round(p.uni * (n - 1));
-    railCards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
-  }
-  const hudLayer = document.querySelector('[data-print-layer]');
-  const hudPct = document.querySelector('[data-print-pct]');
 
   // "Try your name" field in Scene 03.
   const nameInput = document.querySelector('[data-name-try]');

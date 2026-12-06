@@ -181,7 +181,8 @@ start();
 
 /* ---------- Reset ---------- */
 $('[data-studio-reset]')?.addEventListener('click', () => {
-  state = { template: state.template, font: 'inter-tight', size: 'm', ...T().defaults };
+  // Back to the studio's starting design (what an empty address opens), not just this template's defaults.
+  state = { template: 'keychain', font: 'inter-tight', size: 'm', ...TEMPLATES.keychain.defaults };
   syncAll(); rebuild();
   $('[data-studio-status]').textContent = 'Οι επιλογές επανήλθαν στις αρχικές.';
 });
