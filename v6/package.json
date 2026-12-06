@@ -5,12 +5,13 @@
   "type": "module",
   "description": "3DPrintCraft V6 - The Infinite Workshop. Static multi-page site, no runtime build step.",
   "scripts": {
-    "vendor": "node tools/vendor.mjs",
     "fonts": "node tools/make-typefaces.mjs",
     "images": "node tools/optimize-images.mjs",
+    "renders": "node tools/render-models.mjs",
     "build": "node tools/build.mjs",
     "check": "node tools/check.mjs",
     "test": "node tools/test-browser.mjs",
+    "verify": "node tools/build.mjs && node tools/check.mjs && node tools/test-browser.mjs",
     "zip": "node tools/zip.mjs",
     "serve": "npx --yes serve . -l 4340 --no-clipboard"
   },

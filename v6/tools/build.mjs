@@ -42,7 +42,8 @@ fs.rmSync(rel('assets/js/app'), { recursive: true, force: true });
 const js = await esbuild.build({
   entryPoints: { site: 'src/js/site.js', home: 'src/js/entries/home.js', product: 'src/js/entries/product.js', customizer: 'src/js/entries/customizer.js' },
   absWorkingDir: ROOT, outdir: 'assets/js/app', bundle: true, splitting: true, format: 'esm',
-  minify: true, sourcemap: false, target: ['es2020', 'safari15'], chunkNames: 'chunks/[name]-[hash]',
+  // V6_DEV=1 keeps real variable names in browser errors (debugging only; never ship it).
+  minify: process.env.V6_DEV !== '1', sourcemap: false, target: ['es2020', 'safari15'], chunkNames: 'chunks/[name]-[hash]',
   legalComments: 'none', metafile: true, logLevel: 'warning',
 });
 const jsReport = Object.entries(js.metafile.outputs).map(([f, o]) => [f.replace('assets/js/app/', ''), Math.round(o.bytes / 1024)]);
@@ -61,6 +62,13 @@ function img(base, r, { sizes = '100vw', alt = '', cls = '', lazy = true, priori
   const srcset = m.widths.map(w => `${r}assets/img/photos/${base}-${w}.webp ${Math.min(w, m.w)}w`).join(', ');
   const mid = m.widths.includes(1200) ? 1200 : m.widths.at(-1);
   return `<img src="${r}assets/img/photos/${base}-${mid}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''}${lazy ? ' loading="lazy" decoding="async"' : ''}${priority ? ' fetchpriority="high"' : ''}>`;
+}
+// Path of the widest generated file not above `want`. Small originals only have a 640 file,
+// so never hard-code -1200: it 404s for them.
+function photoAt(base, want = 1200) {
+  const widths = images[base]?.widths ?? [640];
+  const w = [...widths].reverse().find(x => x <= want) ?? widths[0];
+  return `assets/img/photos/${base}-${w}.webp`;
 }
 const renderPath = model => `assets/img/renders/${model}.webp`;
 const hasRender = model => model && fs.existsSync(rel(renderPath(model)));
@@ -87,7 +95,7 @@ const BUSINESS_NAV = [
 ];
 function header(kind, current, r) {
   const biz = kind === 'business';
-  const nav = (biz ? BUSINESS_NAV : CONSUMER_NAV).map(([id, href, label]) => `<a href="${r}${href}"${id === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  const nav = (biz ? BUSINESS_NAV : CONSUMER_NAV).map(([id, href, label]) => `<a href="${r}${href}"${id === current ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
   const brandHref = biz ? `${r}business/index.html` : `${r}index.html`;
   const actions = biz
     ? `<a class="btn btn--primary btn--small header-cta" href="${r}business/index.html#contact">Συζήτησε το project <span class="arrow" aria-hidden="true">↗</span></a>`
@@ -109,7 +117,7 @@ function header(kind, current, r) {
   </div>
 </header>
 <nav class="mobile-nav${biz ? ' mobile-nav--business' : ''}" id="mobile-nav" aria-label="Μενού" data-mobile-nav hidden>
-  ${(biz ? BUSINESS_NAV : CONSUMER_NAV).map(([id, href, label]) => `<a href="${r}${href}"${id === current ? ' aria-current="page"' : ''}>${label} <span aria-hidden="true">→</span></a>`).join('\n  ')}
+  ${(biz ? BUSINESS_NAV : CONSUMER_NAV).map(([id, href, label]) => `<a href="${r}${href}"${id === current ? ' aria-current="page"' : ''}>${esc(label)} <span aria-hidden="true">→</span></a>`).join('\n  ')}
   ${biz ? `<a class="btn btn--primary" href="${r}business/index.html#contact">Συζήτησε το project</a>` : `<a class="btn btn--primary" href="${r}customizer.html">Φτιάξε το δικό σου</a>`}
 </nav>`;
 }
@@ -132,7 +140,7 @@ function footer(kind, r) {
         ${biz ? '' : `<a class="footer-business" href="${r}business/index.html">Είσαι επαγγελματίας; Business λύσεις <span aria-hidden="true">↗</span></a>`}
       </div>
       <div class="footer-cols">
-        ${cols.map(([h, links]) => `<div><h2>${h}</h2>${links.map(([href, l]) => `<a href="${r}${href}">${l}</a>`).join('')}</div>`).join('\n        ')}
+        ${cols.map(([h, links]) => `<div><h2>${esc(h)}</h2>${links.map(([href, l]) => `<a href="${r}${href}">${esc(l)}</a>`).join('')}</div>`).join('\n        ')}
       </div>
     </div>
     <div class="footer-bottom">
@@ -185,11 +193,11 @@ function productCard(p, r, i) {
   const swatches = p.colours.slice(0, 6).map(id => `<i style="background:${colour(id).hex}" title="${esc(colour(id).name)}"></i>`).join('');
   return `<article class="product-card reveal" data-category="${p.category}">
   <div class="product-card__media${media.kind === 'render' ? ' product-card__media--render' : ''}">${media.html}
-    <span class="badge">${esc(p.tag)}</span>${p.model ? '<span class="badge badge--3d">3D</span>' : ''}</div>
+    <span class="badge">${esc(p.tag)}</span>${p.model ? '<span class="badge badge--3d">3D</span>' : ''}${media.kind === 'render' ? '<span class="media-note">3D προεπισκόπηση · φωτογραφία σύντομα</span>' : ''}</div>
   <div class="product-card__body">
     <h3><a href="${r}products/${p.slug}.html">${esc(p.name)}</a></h3>
     <p>${esc(p.summary)}</p>
-    <div class="product-card__meta"><span class="swatch-dots" aria-label="${p.colours.length} χρώματα">${swatches}</span><span class="go" aria-hidden="true">${esc(cat.name)} →</span></div>
+    <div class="product-card__meta"><span class="swatch-dots" role="img" aria-label="${p.colours.length} χρώματα">${swatches}</span><span class="go" aria-hidden="true">${esc(cat.name)} →</span></div>
   </div>
 </article>`;
 }
@@ -201,7 +209,7 @@ function rail(r) {
     const media = productMedia(p, r, '(min-width: 960px) 360px, 78vw');
     const opts = p.model ? ` data-model="${p.model}" data-model-options="${esc(JSON.stringify(p.modelOptions || {}))}"` : '';
     return `<a class="rail-card" href="${r}products/${p.slug}.html" data-rail-card${opts}>
-  <div class="rail-card__media">${media.html}</div>
+  <div class="rail-card__media">${media.html}${media.kind === 'render' ? '<span class="media-note">3D προεπισκόπηση</span>' : ''}</div>
   <span class="rail-card__num">${String(i + 1).padStart(2, '0')}</span>
   <div class="rail-card__body"><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p><span class="rail-card__go">Δες το προϊόν →</span></div>
 </a>`;
@@ -234,10 +242,10 @@ function productPage(p) {
   const gallery = hasPhotos ? `<div class="media-panel" id="panel-photos" role="tabpanel" aria-labelledby="tab-photos"${firstTab === 'photos' ? '' : ' hidden'} data-gallery>
         <div class="gallery-main">${img(p.photos[0].src, r, { sizes: '(min-width: 960px) 55vw, 100vw', alt: p.photos[0].alt, lazy: false, priority: true }).replace('<img ', '<img data-gallery-main ')}</div>
       </div>` : '';
-  const thumbs = p.photos.length > 1 ? `<div class="thumbs" aria-label="Φωτογραφίες προϊόντος">${p.photos.map((ph, i) => {
+  const thumbs = p.photos.length > 1 ? `<div class="thumbs" role="group" aria-label="Φωτογραφίες προϊόντος">${p.photos.map((ph, i) => {
     const m = images[ph.src];
     const srcset = m.widths.map(w => `${r}assets/img/photos/${ph.src}-${w}.webp ${Math.min(w, m.w)}w`).join(', ');
-    return `<button type="button" data-thumb data-full="${r}assets/img/photos/${ph.src}-1200.webp" data-srcset="${srcset}" data-alt="${esc(ph.alt)}" aria-current="${i === 0}" aria-label="Φωτογραφία ${i + 1}: ${esc(ph.alt)}"><img src="${r}assets/img/photos/${ph.src}-640.webp" alt="" width="76" height="76" loading="lazy"></button>`;
+    return `<button type="button" data-thumb data-full="${r}${photoAt(ph.src)}" data-srcset="${srcset}" data-alt="${esc(ph.alt)}" aria-current="${i === 0}" aria-label="Φωτογραφία ${i + 1}: ${esc(ph.alt)}"><img src="${r}assets/img/photos/${ph.src}-640.webp" alt="" width="76" height="76" loading="lazy"></button>`;
   }).join('')}</div>` : '';
   const viewer = p.model ? `<div class="media-panel" id="panel-3d" role="tabpanel" aria-labelledby="tab-3d"${firstTab === '3d' ? '' : ' hidden'}>
         <div class="viewer" data-viewer="${p.model}" data-options="${esc(JSON.stringify(p.modelOptions || {}))}" tabindex="0" role="img" aria-label="3D προεπισκόπηση: ${esc(p.name)}. Βελάκια για περιστροφή, συν και πλην για μεγέθυνση.">
@@ -246,8 +254,8 @@ function productPage(p) {
         </div>
       </div>` : '';
   const tabs = hasPhotos && p.model ? `<div class="media-tabs" role="tablist" aria-label="Προβολή προϊόντος">
-        <button class="chip is-active" role="tab" id="tab-photos" aria-controls="panel-photos" aria-selected="true" data-tab="photos">Φωτογραφίες</button>
-        <button class="chip" role="tab" id="tab-3d" aria-controls="panel-3d" aria-selected="false" tabindex="-1" data-tab="3d">3D προβολή</button>
+        <button type="button" class="chip is-active" role="tab" id="tab-photos" aria-controls="panel-photos" aria-selected="true" data-tab="photos">Φωτογραφίες</button>
+        <button type="button" class="chip" role="tab" id="tab-3d" aria-controls="panel-3d" aria-selected="false" tabindex="-1" data-tab="3d">3D προβολή</button>
       </div>` : '';
   const role = p.model ? (['pendant', 'coaster', 'lithophane'].includes(p.model) ? (p.model === 'lithophane' ? 'accent' : 'base') : 'base') : 'base';
   const swatches = `<fieldset class="option-group">
@@ -305,7 +313,7 @@ function productPage(p) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(p.name)} — 3DPrintCraft</title>
   <meta name="description" content="${esc(p.summary)}">
-  ${hasPhotos ? `<!-- og:image assets/img/photos/${p.photos[0].src}-1200.webp -->` : ''}
+  ${hasPhotos ? `<!-- og:image ${photoAt(p.photos[0].src)} -->` : hasRender(p.model) ? `<!-- og:image ${renderPath(p.model)} -->` : ''}
   <!-- @head --><!-- /@head -->
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script type="module" src="${r}assets/js/app/product.js"></script>
@@ -341,6 +349,18 @@ for (const file of pages) {
   html = html.replace(/<!-- @shop-grid -->[\s\S]*?<!-- \/@shop-grid -->/, () => `<!-- @shop-grid -->\n${shopGrid(r)}\n<!-- /@shop-grid -->`);
   html = html.replace(/<!-- @rail -->[\s\S]*?<!-- \/@rail -->/, () => `<!-- @rail -->\n${rail(r)}\n<!-- /@rail -->`);
   html = html.replace(/<!-- @swatches (\w+) -->[\s\S]*?<!-- \/@swatches -->/g, (_, role) => `<!-- @swatches ${role} -->${catalogue.colours.filter(c => c.id !== 'translucent').map(c => `<button type="button" class="swatch" data-colour="${c.id}" aria-pressed="false" aria-label="${esc(c.name)}" title="${esc(c.name)}" style="background:${c.hex}"></button>`).join('')}<!-- /@swatches -->`);
+  // AI image slots (docs/v6-research/IMAGE-SOURCES.md, prompts P1–P5). Save p1-workshop.png etc.
+  // in assets/img/src/ai/, run `npm run images && npm run build`, and the AI image replaces the
+  // fallback, captioned as AI-generated. Fallback "-" = render nothing until the file exists.
+  //   <!-- @aislot <ai-base> <fallback-base|-> "alt" sizes "fallback caption" [figure_classes] --><!-- /@aislot -->
+  html = html.replace(/<!-- @aislot (\S+) (\S+) "([^"]*)" (\S+) "([^"]*)"(?: (\S+))? -->[\s\S]*?<!-- \/@aislot -->/g, (all, ai, fb, alt, sizes, cap, cls = 'figure') => {
+    const open = all.slice(0, all.indexOf('-->') + 3);
+    const useAi = Boolean(images[ai]);
+    const base = useAi ? ai : fb !== '-' && images[fb] ? fb : null;
+    if (!base) return `${open}<!-- /@aislot -->`;
+    const caption = useAi ? 'Εικόνα ατμόσφαιρας, δημιουργημένη με AI.' : cap;
+    return `${open}<figure class="${cls.replace(/_/g, ' ')}${useAi ? ' figure--ai' : ''}">${img(base, r, { alt, sizes: sizes.replace(/_/g, ' ') })}${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure><!-- /@aislot -->`;
+  });
   html = html.replace(/<!-- @img (\S+) "([^"]*)" (\S+) -->[\s\S]*?<!-- \/@img -->/g, (_, base, alt, sizes) => `<!-- @img ${base} "${alt}" ${sizes} -->${img(base, r, { alt, sizes: sizes.replace(/_/g, ' ') })}<!-- /@img -->`);
   write(file, html);
 }

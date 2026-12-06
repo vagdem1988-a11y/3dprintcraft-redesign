@@ -420,6 +420,8 @@ html:not(.webgl) .making, .no-world .making { background: var(--graphite); }
 .product-card__media--render { background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, var(--stone-2) 70%); }
 .product-card__media--render img { object-fit: contain; padding: 8%; }
 .badge { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 99px; font: 600 .74rem/1 var(--font-body); letter-spacing: .04em; background: var(--white); color: var(--graphite); border: 1px solid rgb(37 40 49 / .1); }
+/* Says plainly that a card shows a 3D render, not a photo of a real print */
+.media-note { position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; border-radius: 99px; font: 600 .72rem/1.2 var(--font-body); background: rgb(37 40 49 / .8); color: var(--stone); }
 .badge--3d { background: var(--graphite); color: var(--stone); border-color: transparent; left: auto; right: 12px; }
 .product-card__body { padding: var(--s3); display: grid; gap: 8px; align-content: start; }
 .product-card__body h3 { font-size: 1.35rem; }
@@ -561,6 +563,11 @@ body.drawer-open { overflow: hidden; }
 .figure { border-radius: var(--radius-lg); overflow: hidden; background: var(--stone-2); position: relative; }
 .figure img { width: 100%; height: 100%; object-fit: cover; }
 .figure figcaption { font-size: .85rem; color: var(--muted); padding: 10px 2px 0; }
+/* AI image slots (only render once the owner's ChatGPT images exist; see README) */
+.figure--landscape { aspect-ratio: 4 / 3; }
+.figure--strip { aspect-ratio: 21 / 9; margin-top: var(--s5); }
+.figure--closing { width: min(420px, 80vw); aspect-ratio: 4 / 5; margin: 0 auto var(--s4); }
+.figure--ai figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 999px; background: rgb(37 40 49 / .78); color: #F1F0EA; font-size: .78rem; }
 .card-grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 .card { padding: var(--s4); border-radius: var(--radius-lg); background: var(--white); border: 1px solid rgb(37 40 49 / .07); display: grid; gap: 12px; align-content: start; }
 .section--dark .card { background: var(--graphite-2); border-color: var(--graphite-3); }
