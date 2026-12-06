@@ -1,146 +1,125 @@
-# 3DPrintCraft — revised website concept / prototype
+# 3DPrintCraft V6: the infinite workshop
 
-## Δομή
+V6 is a static, multi-page concept site for 3DPrintCraft, a 3D printing studio in Patras. Visitors scroll
+through a 3D workshop, browse the shop, design a name piece in the Custom Studio, and send a request for
+a quote. Businesses get their own section. There are no prices, no checkout and no payments: every
+order starts as a quote request.
 
-- `index.html` — mobile-first B2C homepage, αφιερωμένη αποκλειστικά σε 3D printing, προσωποποιημένα προϊόντα και δώρα.
-- `shop.html` — consumer e-shop concept. Δεν εμφανίζει NFC stands ή web design υπηρεσίες.
-- `customizer.html` — deterministic visual preview με τέσσερα templates: Classic Keychain, Layered Crest, Orbit Desk Sign και Architectural Arch.
-- `services/3d-printing.html` — consumer-facing custom 3D printing service.
-- `business/index.html` — ξεχωριστή πύλη για B2B υπηρεσίες.
-- `business/services/nfc-gadgets.html` — NFC stands και business objects, αποκλειστικά μέσα στο B2B περιβάλλον.
-- `business/services/web-design.html` — web/digital services, αποκλειστικά μέσα στο B2B περιβάλλον.
-- `contact.html` — τοπική σελίδα επικοινωνίας και demo φόρμας.
-- `community.html` — τοπική πύλη portfolio / social references χωρίς εξωτερικά clickable links.
-- `assets/img/3dprintcraft-logo.png` — cropped copy του λογοτύπου που παρασχέθηκε στη συνομιλία, χωρίς αλλαγή σχεδίου/χρωμάτων.
-- `assets/css/site.css` — shared responsive design system και brand overrides.
-- `assets/js/site.js` — mobile navigation, scroll effects, shop filters, demo cart και Custom Studio preview.
-- `MARKET-RESEARCH.md` — έρευνα ανταγωνισμού και κατευθύνσεις.
+> **Status:** concept / pre-launch. The forms do not send anything yet (each one says so on screen).
+> Read [TEST-REPORT.md](TEST-REPORT.md) for what was verified and what was not.
 
-## Διαχωρισμός B2C / B2B
+## Run it locally
 
-Το βασικό homepage και το Shop προβάλλουν μόνο consumer 3D printed products. Δεν εμφανίζουν NFC, business services ή web design στο κύριο menu. Η B2B ενότητα είναι ξεχωριστή διαδρομή στο ίδιο domain: `/business/` (στο στατικό prototype: `business/index.html`). Οι B2B υποσελίδες βρίσκονται κάτω από `/business/services/`. Συνδέεται διακριτικά από το footer του consumer site. Δεν απαιτείται subdomain ή δεύτερο domain.
+You need Node.js 20 or later.
 
-Οι επαγγελματικές σελίδες έχουν δική τους πλοήγηση και δεν εμφανίζουν καλάθι καταναλωτικού e-shop.
+1. Open PowerShell in this folder:
 
-## Custom Studio — όρια λειτουργικότητας
+   ```powershell
+   cd C:\Users\vagde\Desktop\Webdesign\3DPrintCraft\v6
+   ```
 
-Το Custom Studio προσφέρει preview για τέσσερα προκαθορισμένα deterministic templates:
+2. Install the tools (one time, about 2 minutes):
 
-1. Classic keychain — μονό σώμα με τρύπα/κρίκο και επιγραφή.
-2. Layered crest — shield geometry με εξωτερική δεύτερη στρώση και κεντρικό panel.
-3. Orbit desk sign — ορθογώνια επιτραπέζια πινακίδα με διακοσμητικό orbit ring.
-4. Architectural arch — αψιδωτή πινακίδα με πλαίσιο και διακοσμητικά στοιχεία.
+   ```powershell
+   npm install
+   ```
 
-Ο χρήστης αλλάζει κείμενο, δεύτερη γραμμή, γραμματοσειρά preview, κλίμακα και δύο χρώματα. Το CTA αποθηκεύει προσωρινά τις επιλογές στο sessionStorage και οδηγεί στην τοπική `contact.html` με συνοπτικό context.
+3. Start the local server:
 
-**Δεν δημιουργείται STL/3MF, δεν εκτελείται CAD validation, δεν γίνεται αυτόματη προσθήκη στο καλάθι και δεν ξεκινά παραγωγή.** Η προεπισκόπηση είναι ενδεικτική 2.5D αναπαράσταση, όχι τελικό CAD render.
+   ```powershell
+   npm run serve
+   ```
 
-## Shop και τιμές
+4. Open <http://localhost:4340> in your browser.
 
-Οι τιμές είναι demo placeholders για δοκιμή της εμπειρίας και πρέπει να αντικατασταθούν από επιβεβαιωμένο τιμοκατάλογο. Το καλάθι αποθηκεύεται προσωρινά σε localStorage και το checkout οδηγεί στην τοπική `contact.html`, μεταφέροντας demo σύνοψη μέσω sessionStorage. Δεν αποστέλλεται email και δεν υπάρχει online πληρωμή, backend order management, stock ή courier calculation.
+The pages are plain HTML files that are already built, so you can also double-click `index.html`.
+The 3D parts need the local server, because browsers block font files loaded from `file://`.
 
-## Logo και χρώματα
+## Commands
 
-Χρησιμοποιείται το logo που έδωσε ο χρήστης. Η νέα κύρια παλέτα βασίζεται στην εικόνα αναφοράς:
-- Stone `#F1F0EA` — περίπου 60%, βασικό φόντο και ανοιχτές επιφάνειες.
-- Graphite `#252831` — περίπου 30%, βασικό κείμενο, header accents και dark sections.
-- Cobalt `#2F5BFF` — περίπου 10%, CTA, ενεργά στοιχεία, hover states και μικρές οπτικές έμφασεις.
+| Command | What it does |
+|---|---|
+| `npm run build` | Rebuilds the site after you change `src/`, `data/products.json` or a page. Stamps the shared header and footer into every page, generates the 9 product pages, bundles the JavaScript, writes `sitemap.xml` |
+| `npm run check` | Static checks without a browser: valid HTML, every link and image resolves, SEO tags, JSON-LD, no prices, sitemap |
+| `npm test` | Real-browser tests in Chromium and WebKit (the Safari engine), at desktop and phone sizes, and saves the screenshots to `screenshots/` |
+| `npm run verify` | Build, check and test in one go. Run this before you commit |
+| `npm run images` | Converts photos in `assets/img/src/` into WebP files at 640, 1200 and 1800 px |
+| `npm run renders` | Renders a still image of each 3D model into `assets/img/renders/` and the share image `og-default.jpg` |
+| `npm run fonts` | Rebuilds the 3D letter fonts in `assets/fonts/typeface/` |
+| `npm run zip` | Packs the deliverable ZIP into `dist/` |
 
-Οι παραλλαγές `#353943`, `#2449DE` και `#6F8AFF` χρησιμοποιούνται μόνο ως υποστηρικτικές αποχρώσεις της ίδιας παλέτας.
+**Edit pages between markers carefully.** Anything between `<!-- @header … -->` and `<!-- /@header -->`
+(and the other `@` markers) is rewritten on every build. Change the shared parts in `tools/build.mjs`.
 
-## Εσωτερική πλοήγηση και σύνδεσμοι
+## Add your ChatGPT images (P1–P5)
 
-Όλα τα clickable `<a>` links του prototype οδηγούν σε HTML αρχεία που περιλαμβάνονται στο πακέτο ή σε anchors μέσα σε αυτά. Δεν υπάρχουν clickable links προς το live website, Instagram, Cults3D ή mailto. Τα social handles εμφανίζονται ως απλό κείμενο στην `community.html`. Τα παλιά external links για email καταλήγουν στην τοπική `contact.html`.
+The prompts are in `../docs/v6-research/IMAGE-SOURCES.md`. Each finished image already has a slot:
 
-Οι φόρμες και τα αιτήματα παραγγελίας λειτουργούν μόνο ως τοπική επιβεβαίωση demo. Δεν αποστέλλουν email ούτε αποθηκεύουν δεδομένα σε server. Για πραγματικές υποβολές απαιτείται backend ή ελεγμένη υπηρεσία φόρμας.
+| File | Where it appears | Until it exists |
+|---|---|---|
+| `p1-workshop.png` | 3D printing page, top | Pexels photo (Caleb Oquendo) |
+| `p3-filament.png` | Homepage, materials strip | Nothing is shown |
+| `p4-handoff.png` | Homepage, closing scene | Nothing is shown |
+| `p5-nozzle.png` | Homepage, making grid | Pexels photo (Matheus Bertelli) |
 
-## Εικόνες
+P2 (layer macro) has no slot on purpose: a real photo of your own prints already covers that spot, and a
+real photo beats an AI one.
 
-Χρησιμοποιούνται υπαρκτές εικόνες portfolio από `3dprintcraft.gr` και συμπληρωματικές Pexels φωτογραφίες για workshop / reference visuals. Η φωτογραφία Pexels της προσωποποιημένης πινακίδας στο Shop δηλώνεται ως εικόνα αναφοράς, όχι ως πραγματικό προϊόν του 3DPrintCraft.
+1. Save the images in `assets\img\src\ai\` with exactly those names.
+2. Convert them and rebuild:
 
-Για production προτείνεται να αποθηκευτούν οι εικόνες σε owned CDN, με έλεγχο δικαιωμάτων, alt text, compression και responsive variants.
+   ```powershell
+   npm run images
+   ```
 
-## Έλεγχος και επόμενα production steps
+   ```powershell
+   npm run build
+   ```
 
-Πριν από πραγματικό launch απαιτούνται:
-1. Επιβεβαίωση SKU, τελικών τιμών, διαστάσεων, υλικών, χρωμάτων και χρόνων παραγωγής.
-2. Backend / database για προϊόντα, variants, orders και customer records.
-3. Payment gateway, shipping rates, courier labels και order notifications.
-4. Ασφαλές file-upload endpoint για STL/STEP/3MF και όρια μεγέθους/τύπων αρχείων.
-5. CAD pipeline για approved templates μόνο εφόσον ζητηθεί στο επόμενο στάδιο.
-6. Νομικές σελίδες, GDPR, returns, terms, cookie consent και φορολογική παραμετροποίηση.
-7. Metadata, canonical URLs, sitemap, robots, structured data και browser/device QA.
+Every AI image gets the caption «Εικόνα ατμόσφαιρας, δημιουργημένη με AI» automatically.
 
-## Pexels references used
+## What is real and what is a preview
 
-- Jakub Zerdzicki — [3D printer in a workshop](https://www.pexels.com/photo/3d-printer-in-a-workshop-19588197/)
-- Jakub Zerdzicki — [3D printer and tools in a workshop](https://www.pexels.com/photo/view-of-a-3d-printer-and-tools-in-a-workshop-19583512/)
-- saro kala — [Outdoor display of personalized name plate](https://www.pexels.com/photo/outdoor-display-of-personalized-name-plate-30905475/) (used as a visual reference, not as a claimed 3DPrintCraft product)
+- **Photos** of products are real photos of 3DPrintCraft's own prints. The few Pexels photos are
+  atmosphere only and are credited where they appear.
+- **3D models** are written in code (procedural geometry), not CAD files, and not scans of the real
+  products. Every viewer is labelled «3D προεπισκόπηση · όχι CAD». The letters are real extruded
+  glyphs from the actual fonts, so the name you type is the name you see.
+- **Measurements** shown in the Custom Studio come from the model (1 unit = 25 mm). They are
+  estimates for the quote, not production dimensions.
+- Products with no photo yet (orbit desk sign, architectural arch, lithophane lamp) use a rendered
+  image of their 3D model on the shop card, and the card says so.
+- No prices, reviews, ratings, stock levels or delivery promises are shown, because none were supplied.
 
-Pexels license: https://www.pexels.com/license/
+## Folder map
 
-## Version 5 — Interactive 3D Product World
+```
+v6/
+  index.html, shop.html, customizer.html, contact.html, community.html, 404.html
+  services/3d-printing.html
+  products/*.html            generated from data/products.json, do not edit by hand
+  business/                  B2B section, separate header, footer and navigation
+  assets/css/v6.css          all styles
+  assets/js/boot.js          sets .js/.webgl on <html> before first paint
+  assets/js/app/             bundled JavaScript (generated)
+  assets/img/photos/         WebP photos (generated from assets/img/src/)
+  assets/img/renders/        model stills (generated)
+  assets/fonts/              self-hosted web fonts and 3D typeface files
+  data/products.json         the catalogue: products, colours, categories
+  src/js/                    JavaScript source (edit here, then npm run build)
+  tools/                     build, check, test, render, zip scripts
+  _headers                   security and cache headers for Cloudflare Pages / Netlify
+```
 
-### New experience
+## Deploying
 
-- `index.html`: long-form scroll story with a sticky 3D stage. Four procedural product models are sequenced by scroll: keychain → layered crest → orbit desk sign → architectural arch.
-- `shop.html`: interactive product viewer with five model choices (keychain, crest, desk sign, arch, coasters). Users can drag to rotate the model; keyboard focus and left/right arrow controls are supported.
-- Product cards gain a restrained pointer tilt on fine-pointer devices.
-- Existing reveal, ticker and progress effects remain; the new story adds scroll-scrubbed object rotation, floating depth, active chapter transitions and a horizontal product model selector.
-- All interactive elements keep the Stone / Graphite / Cobalt palette and the B2C/B2B split.
+Upload the whole `v6` folder **without** `node_modules`, `src`, `tools`, `test-results`, `docs`,
+`screenshots` and `assets/img/src`. None of them are needed to serve the site. The ZIP from `npm run zip`
+is the full project for handover (it can be rebuilt), minus `node_modules` and the original photos.
+`_headers` works on Cloudflare Pages and Netlify as is. Before going live:
 
-### 3D implementation
+1. Connect the forms to a form service or email. Until then they only show a demo confirmation.
+2. Check the canonical domain. Pages declare `https://3dprintcraft.gr`.
+3. Run the launch checklist in `C:\Users\vagde\Desktop\Webdesign\_shared\checklist\`.
 
-`assets/js/product-world.js` uses Three.js r169 from jsDelivr and creates procedural geometry in browser code. It builds original low-complexity meshes from rounded extrusions, cylinders, torus geometry and custom shapes. No GLB, STL or image-derived mesh is shipped.
-
-The current models are illustrative procedural interpretations of product categories, not dimensionally accurate CAD reconstructions of the physical products. A single portfolio image does not reveal hidden geometry. For exact product reconstruction, collect front/side/back/top references or CAD source files and run the img2threejs staged assessment/build/review pipeline.
-
-### img2threejs source review and limitation
-
-Reviewed the public `SKILL.md`, `README.md`, and license metadata at:
-- https://github.com/img2threejs/img2threejs/blob/main/SKILL.md
-- https://github.com/img2threejs/img2threejs
-
-The current public skill describes itself as a code-only procedural Three.js reconstruction pipeline, not photogrammetry or mesh extraction. It specifies staged gates (`blockout → structural → form → material → surface → lighting → interaction → optimization`), an object spec, deterministic factory generation, and render-vs-reference review. License: Apache-2.0.
-
-The environment could not resolve github.com during `git clone`, so the repository was not cloned and its Python validation/generation scripts were not run. V5 applies the code-first procedural geometry principle independently; it must not be described as a model generated or quality-gated by img2threejs.
-
-### Motion and performance behavior
-
-- One WebGL renderer per page, not one renderer per product card.
-- Pixel ratio capped at 1.6; `powerPreference: low-power`.
-- Scroll updates are coalesced with `requestAnimationFrame` and passive listeners.
-- Canvas supports pointer drag and keyboard arrow rotation.
-- `prefers-reduced-motion` disables continuous object motion and turns the long scroll story into a static readable sequence.
-- Mobile uses a shorter sticky layout and smaller model scale.
-- CSS 2.5D fallback remains visible when WebGL is unavailable or the CDN module fails to load.
-- Three.js is loaded from jsDelivr at runtime; production should pin and self-host the dependency (or use an approved CDN with SRI) before launch.
-
-### Awwwards-inspired interaction research
-
-Patterns applied as design references, not copied site layouts:
-- Scroll-synchronised storytelling and sticky visual stages.
-- Product reveal with a scroll-linked camera/object transform.
-- Horizontal selector for model switching.
-- Progressive content reveals, micro-interactions and restrained pointer tilt.
-- Mobile-first fallbacks and performance/accessibility checks.
-
-Useful references:
-- Awwwards mobile excellence guidelines: https://www.awwwards.com/mobile-excellence-guidelines.pdf
-- Awwwards motion/performance resource: https://www.awwwards.com/brainfood-mobile-performance-vol3.pdf
-- Awwwards example of real-time 3D product exploration (VanMoof case study): https://assets.awwwards.com/awards/gallery/2020/10/resn-vanmoof.pdf
-
-### Verification
-
-- `node --check` passes for `assets/js/site.js` and `assets/js/product-world.js`.
-- HTML parsing and local relative-link audit pass for all 9 HTML pages.
-- The browser screenshot attempt was blocked by the environment's browser policy (`ERR_BLOCKED_BY_ADMINISTRATOR`) for both localhost and file URLs. Therefore no visual browser QA or live WebGL runtime verification is claimed.
-- Runtime 3D requires internet access to load the pinned Three.js CDN module. The CSS fallback is included for blocked/offline WebGL environments.
-
-### Production follow-up
-
-1. Self-host/pin Three.js and add integrity/version controls.
-2. Replace illustrative models with approved product-specific geometry after multi-view reference collection.
-3. Test on real iOS Safari and Android Chrome devices; measure LCP, INP, CLS and frame rate.
-4. Add a low-power device threshold and a user-facing “reduce motion/3D” preference if analytics show a need.
-5. Keep all purchase/cart behavior labelled as prototype until backend, stock, pricing and payment integration exist.
+More detail: [ARCHITECTURE.md](ARCHITECTURE.md) explains how the pieces fit together.

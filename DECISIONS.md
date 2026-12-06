@@ -1,0 +1,24 @@
+# 3DPrintCraft: decisions
+
+Settled choices, with what was rejected and why. A rejected option comes back only with new evidence.
+Newest first. Present-tense status lives in `STATE.md`.
+
+## 6 Dec 2026: V6 "Infinite Workshop" build (`v6/`)
+
+| Decision | Rejected | Why |
+|---|---|---|
+| V6 stays static multi-page HTML with a small build script (`v6/tools/build.mjs`) | Next.js / Astro (workspace default) | The brief asked to transform V5, which is static. No server needs (no login, cart or database). Partials and data are already split, so a later move to Astro stays cheap |
+| No prices, no cart: a **request list** sent for a quote | Cart showing "price on request"; invented prices | No prices were supplied, and the brief forbids inventing them. A cart without prices reads as broken |
+| Native scroll; the 3D eases toward scroll-driven key poses | Lenis smooth scroll; scroll-jacking | Keeps keyboard, history, deep links, find-in-page and touch intact (a brief requirement) |
+| One fixed WebGL canvas on the homepage | One canvas per scene | One context and one render loop, no context-limit crashes on phones |
+| "Infinite" loop = the last scroll pose equals the first, plus a link to `#top` | Real infinite scroll / wrapping the page | A real loop traps scrolling and breaks history. The brief forbids that |
+| 3D models are procedural code, labelled «3D προεπισκόπηση · όχι CAD» | Presenting them as product geometry | No STL/3MF files were supplied. Upgrade path: load the real files with `STLLoader`/`3MFLoader` |
+| Letters are real extruded glyphs (Inter Tight / Comfortaa / Literata, Greek + Latin) | Generic 3D text font | The name the visitor types is the name the 3D shows |
+| img2threejs read, **not run** | Running its pipeline | It needs one reference image per fixed object plus its Python tooling. V6 models are parametric (any name, any font) |
+| Image policy: real photo > Pexels (credited) > AI (captioned) | AI images where real photos exist | Honesty. AI slots P1/P3/P4/P5 fill in when the owner supplies the files; P2 has no slot because a real macro photo covers it |
+| Visual mockups skipped; built straight away | Workspace rule "propose UI visually before building" | The brief said "do not stop at planning". This reversal applies to this build only |
+| Figma not used | Figma MCP | The connector needs `/mcp` authorization, which was not available in the session |
+| Local `serve` runs with `cleanUrls: false` (`v6/serve.json`) | Default clean URLs | Its `.html → /path` redirect dropped query strings (`?from=list`, `?text=`), which broke the request list and the studio links locally |
+| Product cards without a photo use a render of the model, captioned as a 3D preview | Logo placeholder; an unlabelled render | A logo says nothing about the product. An unlabelled render could pass for a photo |
+| Name keychain base = ONE merged outline (letters + ring tab), rasterised, blurred, traced, with a 5-step rounded bevel (`v6/src/js/three/text.js`) | A grown outline per letter plus a separate tab mesh | The owner said the keychain was "not in the whole" and asked for rounder edges. The real ZETA keychain is one smooth piece. Per-letter outlines left seams and boxy corners |
+| Local tests use our own static server (`v6/tools/lib/server.mjs`) | `npx serve` inside the test run | Keeps query strings, returns real 404s, picks a free port, and always shuts down |
