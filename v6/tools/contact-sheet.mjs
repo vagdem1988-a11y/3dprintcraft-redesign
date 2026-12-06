@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 const dirs = process.argv.slice(2, -1);
 const out = process.argv.at(-1);
-const files = dirs.flatMap(d => fs.readdirSync(d).filter(f => /\.jpe?g$/i.test(f)).map(f => path.join(d, f)));
+const files = dirs.flatMap(d => fs.readdirSync(d).filter(f => /\.(jpe?g|webp|png)$/i.test(f)).map(f => path.join(d, f)));
 const W = 220, H = 165, COLS = 8;
 const rows = Math.ceil(files.length / COLS);
 const tiles = await Promise.all(files.map(async (f, i) => {
-  const img = await sharp(f).resize(W, H, { fit: 'cover' }).toBuffer();
+  const img = await sharp(f).resize(W, H, { fit: "contain", background: "#F1F0EA" }).toBuffer();
   const label = Buffer.from(`<svg width="${W}" height="22"><rect width="${W}" height="22" fill="#000" fill-opacity=".75"/><text x="4" y="15" font-size="12" font-family="sans-serif" fill="#fff">${i} ${path.basename(f).slice(0, 30)}</text></svg>`);
   return [{ input: img, left: (i % COLS) * W, top: Math.floor(i / COLS) * H }, { input: label, left: (i % COLS) * W, top: Math.floor(i / COLS) * H }];
 }));

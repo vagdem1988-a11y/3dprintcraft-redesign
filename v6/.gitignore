@@ -1,0 +1,4 @@
+# Rebuilt on every test run — the summary lives in TEST-REPORT.md
+test-results/
+# The ZIP made by `npm run zip`
+dist/
