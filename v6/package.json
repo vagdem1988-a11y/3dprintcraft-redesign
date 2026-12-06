@@ -1,0 +1,33 @@
+{
+  "name": "3dprintcraft-v6",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3DPrintCraft V6 - The Infinite Workshop. Static multi-page site, no runtime build step.",
+  "scripts": {
+    "vendor": "node tools/vendor.mjs",
+    "fonts": "node tools/make-typefaces.mjs",
+    "images": "node tools/optimize-images.mjs",
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node tools/test-browser.mjs",
+    "zip": "node tools/zip.mjs",
+    "serve": "npx --yes serve . -l 4340 --no-clipboard"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource/comfortaa": "^5.3.1",
+    "@fontsource/gfs-didot": "^5.3.1",
+    "@fontsource/inter-tight": "^5.3.1",
+    "@fontsource/literata": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "html-validate": "^11.26.0",
+    "opentype.js": "^2.0.0",
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0"
+  }
+}

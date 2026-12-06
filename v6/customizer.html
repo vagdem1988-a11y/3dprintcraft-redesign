@@ -1,29 +1,191 @@
 <!DOCTYPE html>
+<html lang="el" data-root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Studio — Σχεδίασε το δικό σου σε 3D · 3DPrintCraft</title>
+  <meta name="description" content="Γράψε ένα όνομα, διάλεξε σχέδιο, γραμματοσειρά, μέγεθος και χρώματα, και δες το αμέσως σε 3D με πραγματικά ανάγλυφα γράμματα. Ζήτησε προσφορά με τις επιλογές σου.">
+  <!-- @head -->
+  <meta name="theme-color" content="#252831">
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://3dprintcraft.gr/customizer">
+  <meta property="og:site_name" content="3DPrintCraft">
+  <meta property="og:locale" content="el_GR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Custom Studio — Σχεδίασε το δικό σου σε 3D · 3DPrintCraft">
+  <meta property="og:description" content="Γράψε ένα όνομα, διάλεξε σχέδιο, γραμματοσειρά, μέγεθος και χρώματα, και δες το αμέσως σε 3D με πραγματικά ανάγλυφα γράμματα. Ζήτησε προσφορά με τις επιλογές σου.">
+  <meta property="og:url" content="https://3dprintcraft.gr/customizer">
+  <meta property="og:image" content="https://3dprintcraft.gr/assets/img/og-default.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="./assets/fonts/web/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/web/inter-tight-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/v6.css">
+  <script src="./assets/js/boot.js"></script>
+  <script type="module" src="./assets/js/app/site.js"></script>
+  <!-- /@head -->
+  <script type="module" src="assets/js/app/customizer.js"></script>
+</head>
+<body>
+<!-- @header consumer current=studio -->
+<a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
+<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./index.html" aria-label="3DPrintCraft — αρχική">
+      <img src="./assets/img/logo-96.webp" width="44" height="44" alt="">
+      <span><span class="brand-name">3DPrint<span>Craft</span></span><span class="brand-sub">Studio · Πάτρα</span></span>
+    </a>
+    <nav class="nav" aria-label="Κύρια πλοήγηση"><a href="./shop.html">Shop</a><a href="./customizer.html" aria-current="page">Custom Studio</a><a href="./services/3d-printing.html">3D εκτύπωση</a><a href="./index.html#scene-making">Πώς φτιάχνεται</a><a href="./contact.html">Επικοινωνία</a></nav>
+    <div class="header-actions">
+      <a class="btn btn--primary btn--small header-cta" href="./customizer.html">Φτιάξε το δικό σου <span class="arrow" aria-hidden="true">↗</span></a>
+       <button class="list-trigger" type="button" data-drawer-open aria-haspopup="dialog"><span class="visually-hidden" data-list-label>0 αντικείμενα στη λίστα</span><span aria-hidden="true">Λίστα</span> <span class="list-count" data-list-count data-empty="true" aria-hidden="true">0</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Άνοιγμα μενού" data-menu-toggle><span class="bars" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Μενού" data-mobile-nav hidden>
+  <a href="./shop.html">Shop <span aria-hidden="true">→</span></a>
+  <a href="./customizer.html" aria-current="page">Custom Studio <span aria-hidden="true">→</span></a>
+  <a href="./services/3d-printing.html">3D εκτύπωση <span aria-hidden="true">→</span></a>
+  <a href="./index.html#scene-making">Πώς φτιάχνεται <span aria-hidden="true">→</span></a>
+  <a href="./contact.html">Επικοινωνία <span aria-hidden="true">→</span></a>
+  <a class="btn btn--primary" href="./customizer.html">Φτιάξε το δικό σου</a>
+</nav>
+<!-- /@header -->
+<main id="main">
+  <section class="page-hero" style="padding-bottom:32px">
+    <div class="container">
+      <nav aria-label="Διαδρομή"><ol class="breadcrumb"><li><a href="index.html">Αρχική</a></li><li aria-current="page">Custom Studio</li></ol></nav>
+      <p class="eyebrow">Custom Studio</p>
+      <h1 class="h1">Το όνομά σου. Σε δικό σου σχέδιο.</h1>
+      <p class="lead">Οι επιλογές αλλάζουν το 3D μοντέλο αμέσως. Ό,τι βλέπεις είναι ενδεικτική προεπισκόπηση: πριν την εκτύπωση ελέγχουμε κάθε σχέδιο με το χέρι.</p>
+    </div>
+  </section>
 
-<html lang="el"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#252831" name="theme-color"/><meta content="3DPrintCraft Custom Studio — προεπισκόπηση παραμετρικών σχεδίων για ονόματα, πινακίδες και layered 3D αντικείμενα." name="description"/><title>Custom Studio — 3DPrintCraft</title><link href="assets/css/site.css" rel="stylesheet"/></head><body>
-<div class="scroll-progress" data-scroll-progress=""></div>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><img alt="Λογότυπο 3DPrintCraft" class="brand-logo" src="assets/img/3dprintcraft-logo.png"/></a><nav class="nav" data-nav=""><a href="index.html">Αρχική</a><a href="shop.html">Shop</a><a aria-current="page" href="customizer.html">Custom Studio</a><a href="services/3d-printing.html">Custom εκτύπωση</a></nav><div class="header-actions"><button aria-expanded="false" aria-label="Άνοιγμα μενού" class="menu-toggle" data-menu-toggle="">☰</button></div></div></header>
-<main>
-<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="index.html">Αρχική</a> / <a href="shop.html">Shop</a> / Custom Studio</div><span class="eyebrow">Parametric design preview</span><h1>Το όνομά σου.<br/>Σε δικό σου σχέδιο.</h1><p>Επίλεξε ένα από τα τέσσερα προκαθορισμένα templates, γράψε το κείμενο και δες μια ενδεικτική 2.5D προεπισκόπηση. Δεν παράγεται αυτόματα STL/3MF και δεν γίνεται αυτόματη παραγγελία.</p></div></section>
-<section class="section"><div class="container"><div class="customizer-grid">
-<div class="customizer-panel reveal"><span class="eyebrow">01 / Επίλεξε template</span><h2 style="font:800 2rem 'Manrope';letter-spacing:-.05em;margin:8px 0 7px">Δώσε μορφή στην ιδέα.</h2><p class="inline-note">Τα σχέδια έχουν σταθερή γεωμετρία. Προσαρμόζεις μόνο τις διαθέσιμες παραμέτρους.</p>
-<div aria-label="Επιλογή σχεδίου" class="custom-template-grid" role="group">
-<button aria-pressed="true" class="template-choice" data-template-choice="keychain" type="button"><span class="template-icon"></span><strong>Classic keychain</strong><small>Μονό σώμα · όνομα</small></button>
-<button aria-pressed="false" class="template-choice" data-template-choice="crest" type="button"><span class="template-icon template-icon--crest"></span><strong>Layered crest</strong><small>Shield · διπλή στρώση</small></button>
-<button aria-pressed="false" class="template-choice" data-template-choice="orbit" type="button"><span class="template-icon template-icon--orbit"></span><strong>Orbit desk sign</strong><small>Πινακίδα · διακοσμητικό τόξο</small></button>
-<button aria-pressed="false" class="template-choice" data-template-choice="arch" type="button"><span class="template-icon template-icon--arch"></span><strong>Architectural arch</strong><small>Αψίδα · πλαίσιο · λεπτομέρειες</small></button>
-</div>
-<div class="form-field"><label for="nameValue">Όνομα ή κύριο κείμενο</label><input data-name-input="" id="nameValue" maxlength="18" placeholder="π.χ. Μαρία" type="text" value="ΜΑΡΙΑ"/><span class="field-hint">Έως 18 χαρακτήρες. Η τελική γραμματοσειρά και η αναγνωσιμότητα ελέγχονται πριν την παραγωγή.</span></div>
-<div class="form-field"><label for="sublineValue">Μικρή δεύτερη γραμμή (προαιρετικά)</label><input data-subline-input="" id="sublineValue" maxlength="24" placeholder="π.χ. EST. 2026" type="text" value="MADE FOR YOU"/></div>
-<div class="form-grid"><div class="form-field"><label for="font">Γραμματοσειρά preview</label><select data-font-select="" id="font"><option value="bold">Bold geometric</option><option value="rounded">Rounded</option><option value="serif">Serif</option><option value="italic">Italic</option></select></div><div class="form-field"><label for="scale">Μέγεθος</label><select data-scale-select="" id="scale"><option value="compact">Compact</option><option selected="" value="standard">Standard</option><option value="wide">Wide</option></select></div></div>
-<div class="form-field"><label>Κύριο χρώμα</label><div class="color-swatches"><button aria-label="Turquoise" aria-pressed="true" class="color-swatch" data-color-choice="#00b1b7" style="background:#00b1b7" type="button"></button><button aria-label="Blue" aria-pressed="false" class="color-swatch" data-color-choice="#0a2989" style="background:#0a2989" type="button"></button><button aria-label="White" aria-pressed="false" class="color-swatch" data-color-choice="#f4f6f8" style="background:#f4f6f8" type="button"></button><button aria-label="Black" aria-pressed="false" class="color-swatch" data-color-choice="#111827" style="background:#111827" type="button"></button><button aria-label="Silver" aria-pressed="false" class="color-swatch" data-color-choice="#8da2b8" style="background:#8da2b8" type="button"></button><button aria-label="Pink" aria-pressed="false" class="color-swatch" data-color-choice="#e5a6c4" style="background:#e5a6c4" type="button"></button></div><input aria-label="Custom κύριο χρώμα" data-color-input="" style="margin-top:12px;width:100%;height:43px;border:1px solid #d5dee8;border-radius:10px;padding:4px;background:white" type="color" value="#00b1b7"/></div>
-<div class="form-field"><label>Χρώμα περιγράμματος / δεύτερης στρώσης</label><div class="color-swatches"><button aria-label="Blue accent" aria-pressed="true" class="color-swatch" data-accent-choice="#0a2989" style="background:#0a2989" type="button"></button><button aria-label="Turquoise accent" aria-pressed="false" class="color-swatch" data-accent-choice="#00b1b7" style="background:#00b1b7" type="button"></button><button aria-label="Black accent" aria-pressed="false" class="color-swatch" data-accent-choice="#111827" style="background:#111827" type="button"></button><button aria-label="White accent" aria-pressed="false" class="color-swatch" data-accent-choice="#f4f6f8" style="background:#f4f6f8" type="button"></button><button aria-label="Silver accent" aria-pressed="false" class="color-swatch" data-accent-choice="#8da2b8" style="background:#8da2b8" type="button"></button></div><input aria-label="Custom χρώμα περιγράμματος" data-accent-input="" style="margin-top:12px;width:100%;height:43px;border:1px solid #d5dee8;border-radius:10px;padding:4px;background:white" type="color" value="#0a2989"/></div>
-<div class="b2b-note">Η εικόνα δεξιά είναι οπτική προεπισκόπηση της ιδέας. Δεν αποτυπώνει με ακρίβεια ανοχές, πάχη, τελική υφή ή πραγματική εκτυπώσιμη γεωμετρία.</div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px"><span class="caption">Χωρίς αυτόματη παραγωγή αρχείου ή checkout.</span><button class="btn btn--primary" data-preview-quote="" type="button">Ζήτησε προσφορά με αυτή την επιλογή ↗</button></div>
-</div>
-<div class="customizer-preview reveal"><span class="eyebrow">02 / Live preview</span><div class="preview-stage" style="margin-top:14px"><div class="preview-model model--keychain" data-preview-model="" style="--model-color:#00b1b7;--model-accent:#0a2989"><span aria-hidden="true" class="model-ring"></span><div class="model-face"><span class="preview-name" data-preview-name="">ΜΑΡΙΑ</span><span class="preview-subline" data-preview-subline="">MADE FOR YOU</span></div></div></div><div class="preview-output"><span class="preview-status" data-preview-status="">Classic keychain · turquoise / blue</span><span class="caption" style="color:#a9bbd0">Concept preview</span></div><p class="preview-caption">Η προεπισκόπηση αλλάζει άμεσα με κάθε επιλογή. Το τελικό σχέδιο ελέγχεται από το 3DPrintCraft πριν δοθεί τιμή και ξεκινήσει η παραγωγή.</p><div style="border-top:1px solid rgba(255,255,255,.14);margin-top:20px;padding-top:18px"><span class="eyebrow">03 / Έλεγχος πριν την παραγωγή</span><p style="color:#c1ccda;font-size:.86rem">Για κάθε αίτημα ελέγχουμε χαρακτήρες, γραμματοσειρά, αναλογίες, πάχη, σημεία σύνδεσης, διαστάσεις και δυνατότητα FDM εκτύπωσης. Η μακέτα δεν είναι CAD validation ούτε τελικό STL render.</p></div></div>
-</div>
-<div class="feature-grid" style="margin-top:45px"><article class="feature-card reveal"><div class="feature-icon">▱</div><h3>Layered Crest</h3><p>Πολυεπίπεδο badge με εξωτερικό περίγραμμα, εσωτερικό panel και κεντρική επιγραφή.</p></article><article class="feature-card reveal"><div class="feature-icon">◌</div><h3>Orbit Desk Sign</h3><p>Επιτραπέζια πινακίδα με διακοσμητικό orbit ring, δεύτερη γραμμή και διχρωμία.</p></article><article class="feature-card reveal"><div class="feature-icon">⌂</div><h3>Architectural Arch</h3><p>Σύνθετη αψίδα με πλαίσιο, ανάγλυφες λεπτομέρειες και κεντρική τυπογραφία.</p></article></div>
-</div></section></main>
-<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img alt="Λογότυπο 3DPrintCraft" class="brand-logo" src="assets/img/3dprintcraft-logo.png"/></a><p>Custom design previews για προσωποποιημένα 3D printed αντικείμενα.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="shop.html">Shop</a><a href="services/3d-printing.html">Custom 3D printing</a></div></div><div><h4>Επικοινωνία</h4><div class="footer-links"><a href="contact.html">Email</a><a href="community.html">Instagram</a></div></div><div><h4>Άλλες λύσεις</h4><a class="footer-business-link" href="business/index.html">Για επαγγελματίες ↗</a></div></div><div class="footer-bottom"><span>© 2026 3DPrintCraft</span><span>Visual concept only · No automatic STL generation</span></div></div></footer>
-<script defer="" src="assets/js/site.js"></script></body></html>
+  <div class="container studio">
+    <div class="studio-stage">
+      <div class="viewer" data-studio-viewer tabindex="0" role="img" aria-label="Ζωντανή 3D προεπισκόπηση του σχεδίου σου. Βελάκια για περιστροφή, συν και πλην για μεγέθυνση.">
+        <span class="studio-dims" data-dims aria-live="polite"></span>
+        <p class="viewer-status">Φόρτωση 3D…</p>
+      </div>
+      <!-- Flat preview, shown only when the device cannot draw 3D. -->
+      <div class="studio-fallback" data-studio-fallback hidden>
+        <span class="studio-fallback__tag" data-fb-text>ΜΑΡΙΑ</span>
+        <p class="field-hint">Επίπεδη προεπισκόπηση: η συσκευή σου δεν υποστηρίζει 3D.</p>
+      </div>
+    </div>
+
+    <div class="studio-panel">
+      <section class="studio-step" aria-labelledby="st1">
+        <h2 id="st1"><span>01</span> Σχέδιο</h2>
+        <div class="template-grid" role="radiogroup" aria-labelledby="st1">
+          <button type="button" class="template-choice" role="radio" aria-checked="true" data-template data-value="keychain"><strong>Μπρελόκ</strong><small>Βάση στο περίγραμμα + γράμματα</small></button>
+          <button type="button" class="template-choice" role="radio" aria-checked="false" data-template data-value="crest"><strong>Έμβλημα</strong><small>Ασπίδα σε τρεις στρώσεις</small></button>
+          <button type="button" class="template-choice" role="radio" aria-checked="false" data-template data-value="desk"><strong>Πινακίδα Orbit</strong><small>Στέκεται στο γραφείο</small></button>
+          <button type="button" class="template-choice" role="radio" aria-checked="false" data-template data-value="arch"><strong>Αψίδα</strong><small>Για πόρτα ή ράφι</small></button>
+        </div>
+      </section>
+
+      <section class="studio-step" aria-labelledby="st2">
+        <h2 id="st2"><span>02</span> Κείμενο</h2>
+        <div class="field">
+          <label for="studio-text">Όνομα ή κύριο κείμενο <span class="counter muted" data-text-count>5 / 12</span></label>
+          <input class="input" id="studio-text" type="text" value="ΜΑΡΙΑ" maxlength="12" autocomplete="off" spellcheck="false" data-studio-text aria-describedby="text-hint text-error">
+          <p class="field-hint" id="text-hint">Ελληνικά ή λατινικά, με τόνους. Ο αριθμός χαρακτήρων αλλάζει ανά σχέδιο.</p>
+          <p class="field-error" id="text-error" data-text-error aria-live="polite"></p>
+        </div>
+        <div class="field" data-sub-field hidden>
+          <label for="studio-sub">Δεύτερη γραμμή (προαιρετικά)</label>
+          <input class="input" id="studio-sub" type="text" maxlength="18" autocomplete="off" data-studio-sub>
+        </div>
+      </section>
+
+      <section class="studio-step" aria-labelledby="st3">
+        <h2 id="st3"><span>03</span> Γραμματοσειρά</h2>
+        <div class="chip-row" role="radiogroup" aria-labelledby="st3">
+          <button type="button" class="chip font-choice" role="radio" aria-checked="true" data-font data-value="inter-tight" style="font-family:'Inter Tight';font-weight:800">Geometric</button>
+          <button type="button" class="chip font-choice" role="radio" aria-checked="false" data-font data-value="comfortaa" style="font-family:'Comfortaa';font-weight:700">Rounded</button>
+          <button type="button" class="chip font-choice" role="radio" aria-checked="false" data-font data-value="literata" style="font-family:'Literata';font-weight:700">Serif</button>
+        </div>
+      </section>
+
+      <section class="studio-step" aria-labelledby="st4">
+        <h2 id="st4"><span>04</span> Μέγεθος</h2>
+        <div class="chip-row" role="radiogroup" aria-labelledby="st4">
+          <button type="button" class="chip" role="radio" aria-checked="false" data-size data-value="s">Μικρό</button>
+          <button type="button" class="chip" role="radio" aria-checked="true" data-size data-value="m">Μεσαίο</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-size data-value="l">Μεγάλο</button>
+        </div>
+        <p class="field-hint">Οι διαστάσεις φαίνονται πάνω αριστερά στην προεπισκόπηση.</p>
+      </section>
+
+      <section class="studio-step" aria-labelledby="st5">
+        <h2 id="st5"><span>05</span> Χρώματα</h2>
+        <fieldset class="option-group"><legend>Βάση <output></output></legend><div class="swatches" data-colour-group="base"><!-- @swatches base --><button type="button" class="swatch" data-colour="stone" aria-pressed="false" aria-label="Λευκό πέτρας" title="Λευκό πέτρας" style="background:#ECEAE2"></button><button type="button" class="swatch" data-colour="graphite" aria-pressed="false" aria-label="Γραφίτης" title="Γραφίτης" style="background:#2B2E36"></button><button type="button" class="swatch" data-colour="cobalt" aria-pressed="false" aria-label="Κοβάλτιο" title="Κοβάλτιο" style="background:#2F5BFF"></button><button type="button" class="swatch" data-colour="black" aria-pressed="false" aria-label="Μαύρο" title="Μαύρο" style="background:#16171B"></button><button type="button" class="swatch" data-colour="lilac" aria-pressed="false" aria-label="Λιλά" title="Λιλά" style="background:#B79CE8"></button><button type="button" class="swatch" data-colour="red" aria-pressed="false" aria-label="Κόκκινο" title="Κόκκινο" style="background:#D2333A"></button><button type="button" class="swatch" data-colour="teal" aria-pressed="false" aria-label="Τιρκουάζ" title="Τιρκουάζ" style="background:#17A3A3"></button><button type="button" class="swatch" data-colour="sand" aria-pressed="false" aria-label="Άμμος" title="Άμμος" style="background:#D8C29E"></button><button type="button" class="swatch" data-colour="terracotta" aria-pressed="false" aria-label="Τερακότα" title="Τερακότα" style="background:#D98B62"></button><button type="button" class="swatch" data-colour="forest" aria-pressed="false" aria-label="Πράσινο δάσους" title="Πράσινο δάσους" style="background:#1F5E43"></button><!-- /@swatches --></div></fieldset>
+        <fieldset class="option-group"><legend>Δεύτερη στρώση <output></output></legend><div class="swatches" data-colour-group="accent"><!-- @swatches accent --><button type="button" class="swatch" data-colour="stone" aria-pressed="false" aria-label="Λευκό πέτρας" title="Λευκό πέτρας" style="background:#ECEAE2"></button><button type="button" class="swatch" data-colour="graphite" aria-pressed="false" aria-label="Γραφίτης" title="Γραφίτης" style="background:#2B2E36"></button><button type="button" class="swatch" data-colour="cobalt" aria-pressed="false" aria-label="Κοβάλτιο" title="Κοβάλτιο" style="background:#2F5BFF"></button><button type="button" class="swatch" data-colour="black" aria-pressed="false" aria-label="Μαύρο" title="Μαύρο" style="background:#16171B"></button><button type="button" class="swatch" data-colour="lilac" aria-pressed="false" aria-label="Λιλά" title="Λιλά" style="background:#B79CE8"></button><button type="button" class="swatch" data-colour="red" aria-pressed="false" aria-label="Κόκκινο" title="Κόκκινο" style="background:#D2333A"></button><button type="button" class="swatch" data-colour="teal" aria-pressed="false" aria-label="Τιρκουάζ" title="Τιρκουάζ" style="background:#17A3A3"></button><button type="button" class="swatch" data-colour="sand" aria-pressed="false" aria-label="Άμμος" title="Άμμος" style="background:#D8C29E"></button><button type="button" class="swatch" data-colour="terracotta" aria-pressed="false" aria-label="Τερακότα" title="Τερακότα" style="background:#D98B62"></button><button type="button" class="swatch" data-colour="forest" aria-pressed="false" aria-label="Πράσινο δάσους" title="Πράσινο δάσους" style="background:#1F5E43"></button><!-- /@swatches --></div></fieldset>
+        <fieldset class="option-group"><legend>Γράμματα <output></output></legend><div class="swatches" data-colour-group="letters"><!-- @swatches letters --><button type="button" class="swatch" data-colour="stone" aria-pressed="false" aria-label="Λευκό πέτρας" title="Λευκό πέτρας" style="background:#ECEAE2"></button><button type="button" class="swatch" data-colour="graphite" aria-pressed="false" aria-label="Γραφίτης" title="Γραφίτης" style="background:#2B2E36"></button><button type="button" class="swatch" data-colour="cobalt" aria-pressed="false" aria-label="Κοβάλτιο" title="Κοβάλτιο" style="background:#2F5BFF"></button><button type="button" class="swatch" data-colour="black" aria-pressed="false" aria-label="Μαύρο" title="Μαύρο" style="background:#16171B"></button><button type="button" class="swatch" data-colour="lilac" aria-pressed="false" aria-label="Λιλά" title="Λιλά" style="background:#B79CE8"></button><button type="button" class="swatch" data-colour="red" aria-pressed="false" aria-label="Κόκκινο" title="Κόκκινο" style="background:#D2333A"></button><button type="button" class="swatch" data-colour="teal" aria-pressed="false" aria-label="Τιρκουάζ" title="Τιρκουάζ" style="background:#17A3A3"></button><button type="button" class="swatch" data-colour="sand" aria-pressed="false" aria-label="Άμμος" title="Άμμος" style="background:#D8C29E"></button><button type="button" class="swatch" data-colour="terracotta" aria-pressed="false" aria-label="Τερακότα" title="Τερακότα" style="background:#D98B62"></button><button type="button" class="swatch" data-colour="forest" aria-pressed="false" aria-label="Πράσινο δάσους" title="Πράσινο δάσους" style="background:#1F5E43"></button><!-- /@swatches --></div></fieldset>
+      </section>
+
+      <section class="studio-step" aria-labelledby="st6">
+        <h2 id="st6"><span>06</span> Η επιλογή σου</h2>
+        <dl class="config-summary" data-summary></dl>
+        <p class="notice">Δεν δημιουργείται αρχείο STL/3MF και δεν γίνεται παραγγελία. Στέλνεις τις επιλογές σου, εμείς ελέγχουμε πάχη και αναλογίες και σου απαντάμε με τιμή.</p>
+        <div class="studio-actions">
+          <button class="btn btn--primary" type="button" data-studio-request>Ζήτησε προσφορά με αυτό το σχέδιο</button>
+          <button class="btn btn--ghost" type="button" data-studio-reset>Επαναφορά</button>
+        </div>
+        <p class="field-hint" role="status" data-studio-status></p>
+      </section>
+    </div>
+  </div>
+
+  <dialog data-confirm aria-labelledby="confirm-title">
+    <div class="dialog-body">
+      <h2 id="confirm-title">Επιβεβαίωσε το σχέδιό σου</h2>
+      <ul data-confirm-list style="padding-left:1.2em;display:grid;gap:4px"></ul>
+      <label style="display:flex;gap:12px;align-items:flex-start;font-size:.95rem;min-height:44px">
+        <input type="checkbox" data-confirm-agree style="width:22px;height:22px;margin-top:2px;flex:0 0 22px">
+        <span>Καταλαβαίνω ότι η 3D εικόνα είναι ενδεικτική και ότι το 3DPrintCraft θα ελέγξει το σχέδιο και θα μου στείλει τιμή πριν από οποιαδήποτε χρέωση.</span>
+      </label>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="contact.html?from=custom-studio" data-confirm-send aria-disabled="true">Συνέχεια στο αίτημα</a>
+        <button class="btn btn--ghost" type="button" data-confirm-add disabled>Πρόσθεσε στη λίστα</button>
+        <button class="text-link" type="button" data-confirm-close style="background:none;border:0;cursor:pointer">Άκυρο</button>
+      </div>
+    </div>
+  </dialog>
+</main>
+<!-- @footer consumer -->
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <p class="footer-statement">Ideas take <span>form.</span></p>
+        <a class="footer-business" href="./business/index.html">Είσαι επαγγελματίας; Business λύσεις <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-cols">
+        <div><h2>Shop</h2><a href="./shop.html">Όλα τα προϊόντα</a><a href="./shop.html?category=personal">Ονόματα & μπρελόκ</a><a href="./shop.html?category=home">Σπίτι & δώρα</a><a href="./shop.html?category=lighting">Φωτισμός</a></div>
+        <div><h2>Δημιούργησε</h2><a href="./customizer.html">Custom Studio</a><a href="./services/3d-printing.html">Εκτύπωση δικού σου αρχείου</a></div>
+        <div><h2>Studio</h2><a href="./index.html#scene-making">Πώς φτιάχνεται</a><a href="./community.html">Portfolio & community</a><a href="./contact.html">Επικοινωνία</a></div>
+        <div><h2>Βοήθεια</h2><a href="./contact.html#faq">Συχνές ερωτήσεις</a><a href="./contact.html">Ζήτησε προσφορά</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-brand"><img src="./assets/img/logo-96.webp" width="48" height="48" alt="" loading="lazy"> © 2026 3DPrintCraft · Πάτρα, Ελλάδα</span>
+      <span>Έκδοση επίδειξης V6 · οι φόρμες δεν στέλνουν δεδομένα · χωρίς online πληρωμές</span>
+    </div>
+  </div>
+</footer>
+<div class="drawer-overlay" data-drawer-overlay></div>
+<aside class="drawer" data-drawer role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
+  <div class="drawer-head"><h2 id="drawer-title">Λίστα αιτήματος</h2><button class="icon-btn" type="button" data-drawer-close aria-label="Κλείσιμο λίστας">×</button></div>
+  <div class="drawer-items" data-drawer-items></div>
+  <div class="drawer-foot">
+    <a class="btn btn--primary" href="./contact.html?from=list" data-drawer-send>Στείλε τη λίστα για προσφορά <span class="arrow" aria-hidden="true">↗</span></a>
+    <p>Δεν γίνεται χρέωση. Σου απαντάμε με τιμή, χρόνο παράδοσης και μεταφορικά πριν από οποιαδήποτε πληρωμή.</p>
+  </div>
+</aside>
+<!-- /@footer -->
+</body>
+</html>

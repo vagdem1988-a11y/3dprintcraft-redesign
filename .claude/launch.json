@@ -8,6 +8,12 @@
       "port": 4331
     },
     {
+      "name": "v6",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "serve", "v6", "-l", "4340", "--no-clipboard"],
+      "port": 4340
+    },
+    {
       "name": "current",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["--yes", "serve", "current", "-l", "4322", "--no-clipboard"],

@@ -1,0 +1,42 @@
+# Cloudflare Pages / Netlify header rules for V6.
+#
+# The CSP is strict because V6 loads nothing from another origin: no CDN, no
+# analytics, no web fonts from Google, no embeds. Three.js, GSAP and the fonts
+# are bundled or self-hosted. Two deliberate allowances:
+#   style-src 'unsafe-inline'  the markup uses style="" (swatch colours, small
+#                              layout tweaks) and the scripts set CSS variables
+#   img-src data: blob:        Three.js can upload textures from in-memory data
+# No page has an executable inline <script>. The JSON-LD blocks are
+# type="application/ld+json", which the browser never runs, so CSP ignores them.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# esbuild names shared chunks by content hash: a changed file gets a new name.
+/assets/js/app/chunks/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Entry scripts, the stylesheet and boot.js keep fixed names, so the browser
+# must check them on every visit (a cheap 304 when unchanged).
+/assets/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Photos, renders and fonts change rarely; a week is a safe middle ground.
+/assets/img/*
+  Cache-Control: public, max-age=604800
+/assets/fonts/*
+  Cache-Control: public, max-age=604800
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate

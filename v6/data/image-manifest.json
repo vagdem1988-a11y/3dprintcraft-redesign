@@ -1,0 +1,467 @@
+{
+  "pexels-12268465": {
+    "w": 2400,
+    "h": 3600,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "pexels-15584332": {
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "pexels-20877032": {
+    "w": 2400,
+    "h": 3600,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "pexels-20877033": {
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "pexels-20877039": {
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "pexels-37122005": {
+    "w": 2364,
+    "h": 3942,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "pexels-39994675": {
+    "w": 2400,
+    "h": 3474,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "pexels-39994676": {
+    "w": 2400,
+    "h": 3598,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "pexels-6763943": {
+    "w": 2400,
+    "h": 3600,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "pexels-6763944": {
+    "w": 2400,
+    "h": 1600,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "01-hopscotch-keychain": {
+    "w": 896,
+    "h": 1110,
+    "widths": [
+      640
+    ]
+  },
+  "02-dr8-keychains": {
+    "w": 1024,
+    "h": 881,
+    "widths": [
+      640
+    ]
+  },
+  "03-mannequin-coasters": {
+    "w": 900,
+    "h": 1188,
+    "widths": [
+      640
+    ]
+  },
+  "04-pendant-lamp-warm": {
+    "w": 872,
+    "h": 760,
+    "widths": [
+      640
+    ]
+  },
+  "05-pendant-lamp-white": {
+    "w": 1201,
+    "h": 1600,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "06-scalino-keychain": {
+    "w": 1079,
+    "h": 739,
+    "widths": [
+      640
+    ]
+  },
+  "07-nfc-stand-milu": {
+    "w": 1600,
+    "h": 1394,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "08-nfc-stand-elia": {
+    "w": 1484,
+    "h": 1201,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "09-nomik-keychain": {
+    "w": 1439,
+    "h": 1075,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "10-kate-camera-keychain": {
+    "w": 1439,
+    "h": 1413,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "11-john-anchor-keychain": {
+    "w": 1440,
+    "h": 1414,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "12-logo-bag-tag": {
+    "w": 1341,
+    "h": 1600,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "13-spooky-f4-phantom-keychain": {
+    "w": 1439,
+    "h": 1402,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "14-ngk-anchor-keychain": {
+    "w": 1424,
+    "h": 1563,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "15-zeta-heart-keychain": {
+    "w": 1425,
+    "h": 1030,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "16-christiana-keychain": {
+    "w": 1439,
+    "h": 1051,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "17-artogefsis-andrikopoulos-keychain": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "18-artichoke-coffee-keychain": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "19-cayo-bar-keychain": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "20-margarita-keychain": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "21-minifox-keychain": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "22-vellence-keychain": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "23-mannequin-bobiras-coaster": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "24-ntivanaki-nfc-stand": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "25-captain-america-phone-stand": {
+    "w": 1354,
+    "h": 1600,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "26-nametag-335sqn": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "27-love-hearts-decor": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "28-rose-bear-gift": {
+    "w": 922,
+    "h": 1152,
+    "widths": [
+      640
+    ]
+  },
+  "29-retro-console-keychain": {
+    "w": 1600,
+    "h": 2848,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "05-pendant-lamp-white-01": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "05-pendant-lamp-white-02": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "05-pendant-lamp-white-03": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "07-nfc-stand-milu-01": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "07-nfc-stand-milu-02": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "08-nfc-stand-elia-01": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "08-nfc-stand-elia-02": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "08-nfc-stand-elia-03": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "12-logo-bag-tag-01": {
+    "w": 1178,
+    "h": 1584,
+    "widths": [
+      640
+    ]
+  },
+  "12-logo-bag-tag-02": {
+    "w": 1178,
+    "h": 1584,
+    "widths": [
+      640
+    ]
+  },
+  "12-logo-bag-tag-03": {
+    "w": 1178,
+    "h": 1584,
+    "widths": [
+      640
+    ]
+  },
+  "12-logo-bag-tag-04": {
+    "w": 1178,
+    "h": 1584,
+    "widths": [
+      640
+    ]
+  },
+  "12-logo-bag-tag-05": {
+    "w": 1178,
+    "h": 1584,
+    "widths": [
+      640
+    ]
+  },
+  "12-logo-bag-tag-06": {
+    "w": 1178,
+    "h": 1584,
+    "widths": [
+      640
+    ]
+  },
+  "12-logo-bag-tag-07": {
+    "w": 1178,
+    "h": 1584,
+    "widths": [
+      640
+    ]
+  },
+  "12-logo-bag-tag-08": {
+    "w": 1178,
+    "h": 1584,
+    "widths": [
+      640
+    ]
+  },
+  "12-logo-bag-tag-09": {
+    "w": 1178,
+    "h": 1584,
+    "widths": [
+      640
+    ]
+  },
+  "15-zeta-heart-keychain-01": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "15-zeta-heart-keychain-02": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "15-zeta-heart-keychain-03": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "15-zeta-heart-keychain-04": {
+    "w": 1744,
+    "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "_readme": "Single source of truth for the consumer catalogue. `npm run build` turns this into products/*.html, the shop grid and the homepage rail. No prices on purpose: none were confirmed by the owner, and the brief forbids inventing them. photoStatus 'real' = the studio's own photos; 'technique' = real photos of the same technique on another object; 'none' = 3D preview only. Every 3D model is a procedural preview, not a CAD file.",
+  "categories": [
+    { "id": "personal", "name": "Ονόματα & μπρελόκ", "lead": "Το όνομά σου, τα αρχικά σου, ένα σύμβολο που σου μοιάζει." },
+    { "id": "home", "name": "Σπίτι & δώρα", "lead": "Αντικείμενα για το γραφείο, την πόρτα, το τραπέζι — και για δώρο." },
+    { "id": "lighting", "name": "Φωτισμός", "lead": "Φωτιστικά που δείχνουν τις στρώσεις τους όταν ανάβουν." }
+  ],
+  "colours": [
+    { "id": "stone", "name": "Λευκό πέτρας", "hex": "#ECEAE2" },
+    { "id": "graphite", "name": "Γραφίτης", "hex": "#2B2E36" },
+    { "id": "cobalt", "name": "Κοβάλτιο", "hex": "#2F5BFF" },
+    { "id": "black", "name": "Μαύρο", "hex": "#16171B" },
+    { "id": "lilac", "name": "Λιλά", "hex": "#B79CE8" },
+    { "id": "red", "name": "Κόκκινο", "hex": "#D2333A" },
+    { "id": "teal", "name": "Τιρκουάζ", "hex": "#17A3A3" },
+    { "id": "sand", "name": "Άμμος", "hex": "#D8C29E" },
+    { "id": "terracotta", "name": "Τερακότα", "hex": "#D98B62" },
+    { "id": "forest", "name": "Πράσινο δάσους", "hex": "#1F5E43" },
+    { "id": "translucent", "name": "Ημιδιάφανο λευκό", "hex": "#F4EFE4" }
+  ],
+  "products": [
+    {
+      "slug": "personalized-keychain",
+      "name": "Μπρελόκ με όνομα",
+      "nameEn": "Personalized name keychain",
+      "category": "personal",
+      "tag": "Προσωποποίηση",
+      "model": "keychain",
+      "modelOptions": { "text": "ΖΩΗ", "base": "black", "letters": "lilac" },
+      "customizer": "keychain",
+      "photoStatus": "real",
+      "photos": [
+        { "src": "15-zeta-heart-keychain-01", "alt": "Μπρελόκ ZETA με λιλά γράμματα πάνω σε μαύρη βάση και μεταλλικό κρίκο" },
+        { "src": "15-zeta-heart-keychain-03", "alt": "Το μπρελόκ ZETA στο χέρι, για να φαίνεται το μέγεθος" },
+        { "src": "16-christiana-keychain", "alt": "Μπρελόκ Christiana με κόκκινα καλλιγραφικά γράμματα" },
+        { "src": "20-margarita-keychain", "alt": "Μπρελόκ Μαργαρίτα σε λευκή βάση με μαύρα γράμματα και λουλούδι" },
+        { "src": "09-nomik-keychain", "alt": "Μπρελόκ nomik σε τιρκουάζ, χωρίς βάση, μόνο τα γράμματα" }
+      ],
+      "colours": ["black", "stone", "graphite", "cobalt", "lilac", "red", "teal", "sand"],
+      "summary": "Δύο στρώσεις: μια βάση που ακολουθεί το περίγραμμα των γραμμάτων και τα γράμματα από πάνω, σε δεύτερο χρώμα.",
+      "description": [
+        "Γράφεις το όνομα, διαλέγεις γραμματοσειρά και δύο χρώματα. Τυπώνεται σε δύο στρώσεις, ώστε τα γράμματα να ξεχωρίζουν στην αφή και στο φως.",
+        "Ελληνικά και λατινικά, με τόνους. Πριν την εκτύπωση ελέγχουμε ότι κάθε γράμμα έχει αρκετό πάχος για να αντέξει στην καθημερινή χρήση."
+      ],
+      "specs": [["Υλικό", "PLA"], ["Στρώσεις", "Βάση + ανάγλυφα γράμματα"], ["Μήκος", "50–80 mm, ανάλογα με το όνομα"], ["Κρίκος", "Μεταλλικός, περιλαμβάνεται"]]
+    },
+    {
+      "slug": "layered-crest",
+      "name": "Πολυεπίπεδο έμβλημα",
+      "nameEn": "Layered crest",
+      "category": "personal",
+      "tag": "Layered",
+      "model": "crest",
+      "modelOptions": { "text": "Κ·Μ", "base": "graphite", "letters": "stone", "accent": "cobalt" },
+      "customizer": "crest",
+      "photoStatus": "technique",
+      "photoNote": "Οι φωτογραφίες δείχνουν την ίδια πολυεπίπεδη τεχνική σε άλλο αντικείμενο: το bag tag του 3DPrintCraft. Το έμβλημα σε σχήμα ασπίδας υπάρχει προς το παρόν μόνο ως 3D προεπισκόπηση.",
+      "photos": [
+        { "src": "12-logo-bag-tag-07", "alt": "Λεπτομέρεια πολυεπίπεδου 3D printed tag: μπλε, λευκή και μαύρη στρώση" },
+        { "src": "12-logo-bag-tag-05", "alt": "Κοντινό στα ανάγλυφα γράμματα του tag, φαίνονται οι στρώσεις εκτύπωσης" },
+        { "src": "12-logo-bag-tag-01", "alt": "Ολόκληρο το στρογγυλό πολυεπίπεδο tag με το λογότυπο 3DPrintCraft" }
+      ],
+      "colours": ["graphite", "black", "stone", "cobalt", "forest", "red"],
+      "summary": "Ασπίδα σε τρεις στρώσεις — περίγραμμα, σώμα, κεντρικό πάνελ — με αρχικά ή σύντομο μήνυμα.",
+      "description": [
+        "Για ομάδες, συλλόγους, οικογένειες ή ένα δώρο με αρχικά. Κάθε στρώση τυπώνεται σε δικό της χρώμα, οπότε το βάθος φαίνεται χωρίς βαφή.",
+        "Ταιριάζει σε τσάντα, ράφι ή τοίχο. Το σχήμα είναι σταθερό· αλλάζουν τα αρχικά, η δεύτερη γραμμή και τα χρώματα."
+      ],
+      "specs": [["Υλικό", "PLA"], ["Στρώσεις", "3 χρώματα"], ["Ύψος", "60–100 mm"], ["Χρήση", "Τσάντα, κλειδιά ή διακόσμηση"]]
+    },
+    {
+      "slug": "orbit-desk-sign",
+      "name": "Επιτραπέζια πινακίδα Orbit",
+      "nameEn": "Orbit desk sign",
+      "category": "home",
+      "tag": "Γραφείο",
+      "model": "desk",
+      "modelOptions": { "text": "ΕΛΕΝΗ", "subline": "STUDIO", "base": "stone", "letters": "graphite", "accent": "cobalt" },
+      "customizer": "desk",
+      "photoStatus": "none",
+      "photos": [],
+      "colours": ["stone", "graphite", "cobalt", "black", "sand", "forest"],
+      "summary": "Πινακίδα για το γραφείο με ανάγλυφο όνομα, δεύτερη γραμμή και διακοσμητική τροχιά.",
+      "description": [
+        "Στέκεται μόνη της στο γραφείο ή στη ρεσεψιόν. Το όνομα είναι ανάγλυφο, η τροχιά πίσω του τυπώνεται σε τρίτο χρώμα.",
+        "Δεν έχουμε ακόμα φωτογραφία από τυπωμένο κομμάτι, γι’ αυτό βλέπεις μόνο την 3D προεπισκόπηση."
+      ],
+      "specs": [["Υλικό", "PLA"], ["Πλάτος", "120–200 mm"], ["Βάση", "Ενσωματωμένη, στέκεται μόνη της"], ["Κείμενο", "Όνομα + δεύτερη γραμμή"]]
+    },
+    {
+      "slug": "architectural-arch",
+      "name": "Αψίδα με όνομα",
+      "nameEn": "Architectural arch",
+      "category": "home",
+      "tag": "Σπίτι",
+      "model": "arch",
+      "modelOptions": { "text": "ΣΠΙΤΙ", "subline": "EST. 2026", "base": "graphite", "letters": "stone", "accent": "sand" },
+      "customizer": "arch",
+      "photoStatus": "none",
+      "photos": [],
+      "colours": ["graphite", "stone", "sand", "terracotta", "forest", "black"],
+      "summary": "Αψιδωτό πλαίσιο με βάθος, για πόρτα, είσοδο ή ράφι.",
+      "description": [
+        "Μια καμπύλη αψίδα με εσωτερικό πλαίσιο και πάνελ για το όνομα. Οι καθαρές γραμμές της ταιριάζουν σε μοντέρνο και σε παραδοσιακό χώρο.",
+        "Μόνο 3D προεπισκόπηση προς το παρόν — δεν υπάρχει ακόμα φωτογραφία τυπωμένου κομματιού."
+      ],
+      "specs": [["Υλικό", "PLA"], ["Πλάτος", "150–250 mm"], ["Τοποθέτηση", "Τοίχος ή ράφι"], ["Κείμενο", "Όνομα + δεύτερη γραμμή"]]
+    },
+    {
+      "slug": "coaster-set",
+      "name": "Σετ σουβέρ με βάση",
+      "nameEn": "Coaster set with holder",
+      "category": "home",
+      "tag": "Τραπέζι",
+      "model": "coaster",
+      "modelOptions": { "base": "stone", "accent": "black" },
+      "photoStatus": "real",
+      "photos": [
+        { "src": "03-mannequin-coasters", "alt": "Στοίβα από λευκά σουβέρ με μαύρο σχέδιο χειλιών μέσα σε μαύρη στρογγυλή βάση" },
+        { "src": "23-mannequin-bobiras-coaster", "alt": "Λευκό σουβέρ με τυπογραφικό σχέδιο, φτιαγμένο για το Mannequin" }
+      ],
+      "colours": ["stone", "black", "graphite", "cobalt", "terracotta"],
+      "summary": "Στοίβα σουβέρ σε ανοιχτή βάση, με ανάγλυφο σχέδιο ή λογότυπο σε δεύτερο χρώμα.",
+      "description": [
+        "Οι φωτογραφίες είναι από σετ που φτιάξαμε για το Mannequin. Το δικό σου σετ παίρνει δικό σου σχέδιο — αρχικά, μοτίβο ή λογότυπο.",
+        "Το σχέδιο είναι ανάγλυφο, τυπωμένο μαζί με το σουβέρ, άρα δεν ξεβάφει."
+      ],
+      "specs": [["Υλικό", "PLA"], ["Διάμετρος", "Περίπου 95 mm"], ["Σετ", "Σουβέρ + βάση"], ["Σχέδιο", "Δικό σου ή από τη βιβλιοθήκη μας"]]
+    },
+    {
+      "slug": "pendant-lamp",
+      "name": "Κρεμαστό φωτιστικό",
+      "nameEn": "Pendant lamp",
+      "category": "lighting",
+      "tag": "Φωτισμός",
+      "model": "pendant",
+      "modelOptions": { "base": "translucent" },
+      "photoStatus": "real",
+      "photos": [
+        { "src": "04-pendant-lamp-warm", "alt": "Αναμμένο κρεμαστό φωτιστικό σε κωνικό σχήμα με ζεστό φως που περνάει από τις στρώσεις" },
+        { "src": "05-pendant-lamp-white", "alt": "Λευκό οβάλ κρεμαστό φωτιστικό με λεπτές οριζόντιες ραβδώσεις" },
+        { "src": "05-pendant-lamp-white-02", "alt": "Κοντινό στις ραβδώσεις του λευκού φωτιστικού" },
+        { "src": "05-pendant-lamp-white-03", "alt": "Το λευκό φωτιστικό αναμμένο σε σαλόνι" }
+      ],
+      "colours": ["translucent", "stone", "sand"],
+      "summary": "Ημιδιάφανο καπέλο φωτιστικού: όταν ανάβει, οι στρώσεις της εκτύπωσης γίνονται το σχέδιο.",
+      "description": [
+        "Τυπωμένο σε ημιδιάφανο υλικό, σε ένα συνεχές σπιράλ. Το φως περνάει από κάθε στρώση και δίνει ζεστή, απαλή διάχυση.",
+        "Το ηλεκτρολογικό μέρος (ντουί, καλώδιο) και η λάμπα LED συζητιούνται ξεχωριστά — ζήτα προσφορά για το σύνολο."
+      ],
+      "specs": [["Υλικό", "Ημιδιάφανο PLA ή PETG"], ["Λάμπα", "Μόνο LED"], ["Σχήματα", "Κώνος ή οβάλ"], ["Ηλεκτρολογικά", "Κατόπιν συνεννόησης"]]
+    },
+    {
+      "slug": "lithophane-lamp",
+      "name": "Φωτιστικό lithophane",
+      "nameEn": "Lithophane lamp",
+      "category": "lighting",
+      "tag": "Με φωτογραφία",
+      "model": "lithophane",
+      "modelOptions": { "base": "translucent", "accent": "graphite" },
+      "photoStatus": "none",
+      "photos": [],
+      "colours": ["translucent", "graphite", "black"],
+      "summary": "Η φωτογραφία σου τυπωμένη σε ανάγλυφο: σκοτεινή όταν είναι σβηστό, εμφανίζεται όταν ανάβει.",
+      "description": [
+        "Το lithophane είναι εικόνα από πάχος υλικού: όπου είναι παχύτερο φαίνεται σκούρο, όπου είναι λεπτότερο περνάει περισσότερο φως.",
+        "Στείλε μας τη φωτογραφία σου και θα σου πούμε αν βγαίνει καλή — δεν ταιριάζουν όλες. Η 3D προεπισκόπηση δείχνει ένα αφηρημένο μοτίβο, όχι φωτογραφία."
+      ],
+      "specs": [["Υλικό", "Λευκό PLA για το πάνελ"], ["Σχήμα", "Κύλινδρος σε βάση"], ["Εικόνα", "Η δική σου φωτογραφία, μετά από έλεγχο"], ["Φως", "LED"]]
+    },
+    {
+      "slug": "rose-bear",
+      "name": "Αρκουδάκι από τριαντάφυλλα",
+      "nameEn": "Rose bear gift",
+      "category": "home",
+      "tag": "Δώρο",
+      "model": null,
+      "photoStatus": "real",
+      "photos": [
+        { "src": "28-rose-bear-gift", "alt": "Κόκκινο αρκουδάκι φτιαγμένο από μικρά 3D printed τριαντάφυλλα, σε κουτί με κόκκινη κορδέλα" }
+      ],
+      "colours": ["red"],
+      "summary": "Ένα αρκουδάκι από εκατοντάδες μικρά τριαντάφυλλα, σε κουτί δώρου.",
+      "description": [
+        "Κάθε τριαντάφυλλο τυπώνεται ξεχωριστά και συναρμολογείται με το χέρι. Έρχεται έτοιμο σε κουτί δώρου.",
+        "Η διαθεσιμότητα και τα χρώματα επιβεβαιώνονται πριν την παραγγελία."
+      ],
+      "specs": [["Υλικό", "PLA"], ["Συσκευασία", "Κουτί δώρου"], ["Συναρμολόγηση", "Στο χέρι"]]
+    },
+    {
+      "slug": "love-hearts",
+      "name": "Διακοσμητικές καρδιές",
+      "nameEn": "Love hearts decor",
+      "category": "home",
+      "tag": "Δώρο",
+      "model": null,
+      "photoStatus": "real",
+      "photos": [
+        { "src": "27-love-hearts-decor", "alt": "Κόκκινες 3D printed καρδιές και η λέξη Love σε γραφή, πάνω σε ροζ φόντο με τριαντάφυλλα" }
+      ],
+      "colours": ["red", "stone", "lilac"],
+      "summary": "Καρδιές και καλλιγραφικές λέξεις για τραπέζι, κουτί δώρου ή εκδήλωση.",
+      "description": [
+        "Λεπτές καλλιγραφικές λέξεις και καρδιές, για στολισμό τραπεζιού, κουτιά δώρων ή μια πρόταση γάμου.",
+        "Η λέξη μπορεί να αλλάξει — γράψε μας τι θέλεις να λέει."
+      ],
+      "specs": [["Υλικό", "PLA"], ["Χρήση", "Διακόσμηση, δώρο, εκδήλωση"]]
+    }
+  ],
+  "business": [
+    {
+      "slug": "nfc-stand",
+      "name": "NFC stand για κριτικές και social",
+      "model": "nfc",
+      "modelOptions": { "base": "forest", "letters": "stone", "text": "ELIA" },
+      "photos": [
+        { "src": "08-nfc-stand-elia-01", "alt": "Πράσινο NFC stand ELIA Mageireio με εικονίδια Facebook, Google, Instagram, TikTok και την ένδειξη TAP" },
+        { "src": "07-nfc-stand-milu", "alt": "NFC stand σε τερακότα με εικονίδια social δικτύων και ένδειξη TAP" },
+        { "src": "24-ntivanaki-nfc-stand", "alt": "Λευκό NFC stand για κριτικές Google πάνω σε πάγκο, ένα κινητό ακουμπά για να το σκανάρει" },
+        { "src": "08-nfc-stand-elia-02", "alt": "Το πλάι του stand: φαίνονται οι στρώσεις της εκτύπωσης" }
+      ]
+    }
+  ]
+}
