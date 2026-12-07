@@ -100,7 +100,7 @@ function render() {
   const send = $('[data-drawer-send]');
   send?.setAttribute('aria-disabled', String(n === 0));
   if (!list.length) {
-    box.replaceChildren(el('p', { className: 'empty-state', textContent: 'Η λίστα σου είναι άδεια. Πρόσθεσε προϊόντα από το Shop ή ένα σχέδιο από το Custom Studio.' }));
+    box.replaceChildren(el('p', { className: 'empty-state', textContent: 'Η λίστα σου είναι άδεια. Πρόσθεσε προϊόντα από το κατάστημα ή ένα σχέδιο από το Στούντιο σχεδίασης.' }));
     return;
   }
   box.replaceChildren(...list.map(item => {
@@ -110,7 +110,7 @@ function render() {
     const step = d => el('button', { type: 'button', textContent: d > 0 ? '+' : '−', onclick: () => { item.qty += d; if (item.qty < 1) list = list.filter(i => i !== item); save(); } });
     const minus = step(-1); minus.setAttribute('aria-label', `Μείωση ποσότητας για ${item.name}`);
     const plus = step(1); plus.setAttribute('aria-label', `Αύξηση ποσότητας για ${item.name}`);
-    const img = el('img', { src: item.img || siteUrl('assets/img/logo-96.webp').href, alt: '', width: 64, height: 64, loading: 'lazy' });
+    const img = el('img', { src: item.img || siteUrl('assets/img/logo-badge-96.webp').href, alt: '', width: 64, height: 64, loading: 'lazy' });
     const details = [item.colour ? `Χρώμα: ${colourName(item.colour)}` : '', item.configLabel || ''].filter(Boolean).join(' · ');
     return el('div', { className: 'drawer-line' }, img,
       el('div', {},
@@ -177,7 +177,7 @@ if (summary) {
   } else if (from === 'custom-studio') {
     try {
       const c = JSON.parse(sessionStorage.getItem('3dpc-v6-custom') || 'null');
-      if (c) { title = 'Το σχέδιό σου από το Custom Studio'; lines.push(...c.lines); }
+      if (c) { title = 'Το σχέδιό σου από το Στούντιο σχεδίασης'; lines.push(...c.lines); }
     } catch { /* ignore */ }
   }
   if (lines.length) {

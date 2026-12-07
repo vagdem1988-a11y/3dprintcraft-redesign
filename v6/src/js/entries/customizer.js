@@ -1,4 +1,4 @@
-// Custom Studio — deterministic personalisation.
+// Στούντιο σχεδίασης — deterministic personalisation.
 //
 // "Deterministic" means: the same choices always produce exactly the same preview, because
 // the preview is computed from the choices by code (fonts → outlines → extrusion), with no

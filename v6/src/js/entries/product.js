@@ -41,7 +41,7 @@ const viewers = new Map();
 async function mount(root) {
   if (viewers.has(root)) return viewers.get(root);
   const status = $('.viewer-status', root);
-  if (!webgl) { if (status) status.textContent = 'Η 3D προβολή δεν υποστηρίζεται σε αυτή τη συσκευή. Δες τις φωτογραφίες ή το σχέδιο στο Custom Studio.'; return null; }
+  if (!webgl) { if (status) status.textContent = 'Η 3D προβολή δεν υποστηρίζεται σε αυτή τη συσκευή. Δες τις φωτογραφίες ή το σχέδιο στο Στούντιο σχεδίασης.'; return null; }
   const promise = import('../three/viewer.js').then(async ({ ProductViewer, attachViewerControls }) => {
     const v = new ProductViewer(root, { model: root.dataset.viewer, options: JSON.parse(root.dataset.options || '{}') });
     await v.init();

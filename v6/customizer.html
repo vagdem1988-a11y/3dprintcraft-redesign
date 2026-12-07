@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Custom Studio — Σχεδίασε το δικό σου σε 3D · 3DPrintCraft</title>
-  <meta name="description" content="Γράψε ένα όνομα, διάλεξε σχέδιο, γραμματοσειρά, μέγεθος και χρώματα, και δες το αμέσως σε 3D με πραγματικά ανάγλυφα γράμματα. Ζήτησε προσφορά με τις επιλογές σου.">
+  <title>Σχεδίασε δώρο με το όνομά σου σε 3D | 3DPrintCraft</title>
+  <meta name="description" content="Γράψε ένα όνομα, διάλεξε σχέδιο, γραμματοσειρά, μέγεθος και χρώματα και δες το αμέσως σε 3D με ανάγλυφα γράμματα. Ζήτησε προσφορά με τις επιλογές σου.">
   <!-- @head -->
   <meta name="theme-color" content="#252831">
   <link rel="icon" href="./favicon.png" type="image/png" sizes="48x48">
@@ -13,11 +13,13 @@
   <meta property="og:site_name" content="3DPrintCraft">
   <meta property="og:locale" content="el_GR">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Custom Studio — Σχεδίασε το δικό σου σε 3D · 3DPrintCraft">
-  <meta property="og:description" content="Γράψε ένα όνομα, διάλεξε σχέδιο, γραμματοσειρά, μέγεθος και χρώματα, και δες το αμέσως σε 3D με πραγματικά ανάγλυφα γράμματα. Ζήτησε προσφορά με τις επιλογές σου.">
+  <meta property="og:title" content="Σχεδίασε δώρο με το όνομά σου σε 3D | 3DPrintCraft">
+  <meta property="og:description" content="Γράψε ένα όνομα, διάλεξε σχέδιο, γραμματοσειρά, μέγεθος και χρώματα και δες το αμέσως σε 3D με ανάγλυφα γράμματα. Ζήτησε προσφορά με τις επιλογές σου.">
   <meta property="og:url" content="https://3dprintcraft.gr/customizer">
   <meta property="og:image" content="https://3dprintcraft.gr/assets/img/og-default.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Σχεδίασε δώρο με το όνομά σου σε 3D | 3DPrintCraft">
+  <meta name="twitter:description" content="Γράψε ένα όνομα, διάλεξε σχέδιο, γραμματοσειρά, μέγεθος και χρώματα και δες το αμέσως σε 3D με ανάγλυφα γράμματα. Ζήτησε προσφορά με τις επιλογές σου.">
   <link rel="preload" href="./assets/fonts/web/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/web/inter-tight-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/css/v6.css">
@@ -33,10 +35,10 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="./index.html" aria-label="3DPrintCraft — αρχική">
-      <img src="./assets/img/logo-96.webp" width="44" height="44" alt="">
-      <span><span class="brand-name">3DPrint<span>Craft</span></span><span class="brand-sub">Studio · Πάτρα</span></span>
+      <img src="./assets/img/logo-badge-96.webp" srcset="./assets/img/logo-badge-96.webp 1x, ./assets/img/logo-badge-192.webp 2x" width="44" height="44" alt="">
+      <span><span class="brand-name">3DPrint<span>Craft</span></span><span class="brand-sub">Στούντιο · Πάτρα</span></span>
     </a>
-    <nav class="nav" aria-label="Κύρια πλοήγηση"><a href="./shop.html">Shop</a><a href="./customizer.html" aria-current="page">Custom Studio</a><a href="./services/3d-printing.html">3D εκτύπωση</a><a href="./index.html#scene-making">Πώς φτιάχνεται</a><a href="./contact.html">Επικοινωνία</a></nav>
+    <nav class="nav" aria-label="Κύρια πλοήγηση"><a href="./shop.html">Κατάστημα</a><a href="./customizer.html" aria-current="page">Στούντιο σχεδίασης</a><a href="./services/3d-printing.html">3D εκτύπωση</a><a href="./index.html#scene-making">Πώς φτιάχνεται</a><a href="./contact.html">Επικοινωνία</a></nav>
     <div class="header-actions">
       <a class="btn btn--primary btn--small header-cta" href="./customizer.html">Φτιάξε το δικό σου <span class="arrow" aria-hidden="true">↗</span></a>
        <button class="list-trigger" type="button" data-drawer-open aria-haspopup="dialog"><span class="visually-hidden" data-list-label>0 αντικείμενα στη λίστα</span><span aria-hidden="true">Λίστα</span> <span class="list-count" data-list-count data-empty="true" aria-hidden="true">0</span></button>
@@ -45,8 +47,8 @@
   </div>
 </header>
 <nav class="mobile-nav" id="mobile-nav" aria-label="Μενού" data-mobile-nav hidden>
-  <a href="./shop.html">Shop <span aria-hidden="true">→</span></a>
-  <a href="./customizer.html" aria-current="page">Custom Studio <span aria-hidden="true">→</span></a>
+  <a href="./shop.html">Κατάστημα <span aria-hidden="true">→</span></a>
+  <a href="./customizer.html" aria-current="page">Στούντιο σχεδίασης <span aria-hidden="true">→</span></a>
   <a href="./services/3d-printing.html">3D εκτύπωση <span aria-hidden="true">→</span></a>
   <a href="./index.html#scene-making">Πώς φτιάχνεται <span aria-hidden="true">→</span></a>
   <a href="./contact.html">Επικοινωνία <span aria-hidden="true">→</span></a>
@@ -56,8 +58,8 @@
 <main id="main">
   <section class="page-hero" style="padding-bottom:32px">
     <div class="container">
-      <nav aria-label="Διαδρομή"><ol class="breadcrumb"><li><a href="index.html">Αρχική</a></li><li aria-current="page">Custom Studio</li></ol></nav>
-      <p class="eyebrow">Custom Studio</p>
+      <nav aria-label="Διαδρομή"><ol class="breadcrumb"><li><a href="index.html">Αρχική</a></li><li aria-current="page">Στούντιο σχεδίασης</li></ol></nav>
+      <p class="eyebrow">Στούντιο σχεδίασης</p>
       <h1 class="h1">Το όνομά σου. Σε δικό σου σχέδιο.</h1>
       <p class="lead">Οι επιλογές αλλάζουν το 3D μοντέλο αμέσως. Ό,τι βλέπεις είναι ενδεικτική προεπισκόπηση: πριν την εκτύπωση ελέγχουμε κάθε σχέδιο με το χέρι.</p>
     </div>
@@ -104,9 +106,9 @@
       <section class="studio-step" aria-labelledby="st3">
         <h2 id="st3"><span>03</span> Γραμματοσειρά</h2>
         <div class="chip-row" role="radiogroup" aria-labelledby="st3">
-          <button type="button" class="chip font-choice" role="radio" aria-checked="true" data-font data-value="inter-tight" style="font-family:'Inter Tight';font-weight:800">Geometric</button>
-          <button type="button" class="chip font-choice" role="radio" aria-checked="false" data-font data-value="comfortaa" style="font-family:'Comfortaa';font-weight:700">Rounded</button>
-          <button type="button" class="chip font-choice" role="radio" aria-checked="false" data-font data-value="literata" style="font-family:'Literata';font-weight:700">Serif</button>
+          <button type="button" class="chip font-choice" role="radio" aria-checked="true" data-font data-value="inter-tight" style="font-family:'Inter Tight';font-weight:800">Γεωμετρική</button>
+          <button type="button" class="chip font-choice" role="radio" aria-checked="false" data-font data-value="comfortaa" style="font-family:'Comfortaa';font-weight:700">Στρογγυλεμένη</button>
+          <button type="button" class="chip font-choice" role="radio" aria-checked="false" data-font data-value="literata" style="font-family:'Literata';font-weight:700">Με πατούρες</button>
         </div>
       </section>
 
@@ -161,19 +163,19 @@
   <div class="container">
     <div class="footer-top">
       <div>
-        <p class="footer-statement">Ideas take <span>form.</span></p>
-        <a class="footer-business" href="./business/index.html">Είσαι επαγγελματίας; Business λύσεις <span aria-hidden="true">↗</span></a>
+        <p class="footer-statement">Οι ιδέες παίρνουν <span>μορφή.</span></p>
+        <a class="footer-business" href="./business/index.html">Είσαι επαγγελματίας; Λύσεις για επιχειρήσεις <span aria-hidden="true">↗</span></a>
       </div>
       <div class="footer-cols">
-        <div><h2>Shop</h2><a href="./shop.html">Όλα τα προϊόντα</a><a href="./shop.html?category=personal">Ονόματα &amp; μπρελόκ</a><a href="./shop.html?category=home">Σπίτι &amp; δώρα</a><a href="./shop.html?category=lighting">Φωτισμός</a></div>
-        <div><h2>Δημιούργησε</h2><a href="./customizer.html">Custom Studio</a><a href="./services/3d-printing.html">Εκτύπωση δικού σου αρχείου</a></div>
-        <div><h2>Studio</h2><a href="./index.html#scene-making">Πώς φτιάχνεται</a><a href="./community.html">Portfolio &amp; community</a><a href="./contact.html">Επικοινωνία</a></div>
+        <div><h2>Κατάστημα</h2><a href="./shop.html">Όλα τα προϊόντα</a><a href="./shop.html?category=personal">Ονόματα &amp; μπρελόκ</a><a href="./shop.html?category=home">Σπίτι &amp; δώρα</a><a href="./shop.html?category=lighting">Φωτισμός</a></div>
+        <div><h2>Δημιούργησε</h2><a href="./customizer.html">Στούντιο σχεδίασης</a><a href="./services/3d-printing.html">Εκτύπωση δικού σου αρχείου</a></div>
+        <div><h2>Το εργαστήριο</h2><a href="./index.html#scene-making">Πώς φτιάχνεται</a><a href="./community.html">Δουλειές &amp; κοινότητα</a><a href="./contact.html">Επικοινωνία</a></div>
         <div><h2>Βοήθεια</h2><a href="./contact.html#faq">Συχνές ερωτήσεις</a><a href="./contact.html">Ζήτησε προσφορά</a></div>
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="footer-brand"><img src="./assets/img/logo-96.webp" width="48" height="48" alt="" loading="lazy"> © 2026 3DPrintCraft · Πάτρα, Ελλάδα</span>
-      <span>Έκδοση επίδειξης V6 · οι φόρμες δεν στέλνουν δεδομένα · χωρίς online πληρωμές</span>
+      <span class="footer-brand"><img src="./assets/img/logo-badge-96.webp" width="48" height="48" alt="" loading="lazy"> © 2026 3DPrintCraft · Πάτρα, Ελλάδα</span>
+      <span>Έκδοση επίδειξης · οι φόρμες δεν στέλνουν δεδομένα · χωρίς πληρωμές μέσω διαδικτύου</span>
     </div>
   </div>
 </footer>

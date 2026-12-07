@@ -25,9 +25,9 @@ fs.writeFileSync(path.join(OUT, 'models.html'), page('<div id="stage" class="vie
 fs.writeFileSync(path.join(OUT, 'og.html'), page(`
 <div id="og" style="width:1200px;height:630px;display:grid;grid-template-columns:520px 1fr;background:#F1F0EA;position:relative;overflow:hidden">
   <div style="padding:56px;display:grid;align-content:space-between">
-    <img src="../../assets/img/logo-192.webp" width="88" height="88" alt="" style="border-radius:20px">
-    <div><p style="font:800 104px/0.9 'Inter Tight',sans-serif;letter-spacing:-.04em;color:#252831;margin:0">IDEAS<br>TAKE<br>FORM<span style="color:#2F5BFF">.</span></p>
-    <p style="font:600 22px/1.3 'Inter',sans-serif;color:#5b5f6a;margin:20px 0 0">3D printing studio · Πάτρα</p></div>
+    <img src="../../assets/img/logo-badge-192.webp" width="96" height="96" alt="">
+    <div><p style="font:800 76px/0.95 'Inter Tight',sans-serif;letter-spacing:-.04em;color:#252831;margin:0">ΟΙ ΙΔΕΕΣ<br>ΠΑΙΡΝΟΥΝ<br>ΜΟΡΦΗ<span style="color:#2F5BFF">.</span></p>
+    <p style="font:600 22px/1.3 'Inter',sans-serif;color:#5b5f6a;margin:20px 0 0">Στούντιο 3D εκτύπωσης · Πάτρα</p></div>
   </div>
   <div id="stage" class="viewer" style="height:630px;border-radius:0;background:transparent"></div>
 </div>`, '.viewer-hud,.viewer-label{display:none}'));

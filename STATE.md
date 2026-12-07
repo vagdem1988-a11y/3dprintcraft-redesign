@@ -1,14 +1,17 @@
 # 3DPrintCraft: state
 
 Present tense. Rewritten at the end of every session. Settled choices live in `DECISIONS.md`.
-Last updated: 6 December 2026.
+Last updated: 7 December 2026.
 
 ## Live now
 
 - The live site is untouched. Nothing in this repo is deployed.
 - `v6/` holds the V6 "Infinite Workshop" build: a static site with a 3D homepage, shop, 7 product pages, Custom Studio, and B2B pages.
 - Last full run: static checks passed; browser tests **116 passed, 0 failed** (`v6/TEST-REPORT.md`).
-- The name keychain now has a one-piece, rounded base (the owner's request on 6 Dec).
+- The name keychain now has a one-piece, rounded base (the owner's request on 6 Dec), and its ring threads the hole (7 Dec).
+- Favicon and header logo: the round badge only, as a 3D coin; the tab icon turns once every 12 s (7 Dec).
+- Copy is Greek throughout; hero reads «Οι ιδέες παίρνουν μορφή.» (7 Dec).
+- SEO pass done with the seo-audit skill: titles, descriptions, Twitter tags, Service schema (7 Dec).
 - GitHub repo: `vagdem1988-a11y/3dprintcraft-redesign` (already existed, set as `origin`).
 
 ## Waiting on the owner

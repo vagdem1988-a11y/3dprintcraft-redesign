@@ -8,6 +8,7 @@
 //        favicon.png                       48×48 still (front face), transparent corners
 //        assets/img/favicon-spin.png       strip of FRAMES × 64 px frames, read by src/js/lib/favicon-spin.js
 //        assets/img/apple-touch-icon.png   180×180 on Stone (iOS fills transparency with black)
+//        assets/img/logo-badge-{96,192}.webp  header / footer / share-image logo, transparent
 import fs from 'node:fs';
 import path from 'node:path';
 import * as esbuild from 'esbuild';
@@ -60,6 +61,8 @@ try {
   await sharp(png(still)).resize(156, 156)
     .extend({ top: 12, bottom: 12, left: 12, right: 12, background: '#F1F0EA' })
     .flatten({ background: '#F1F0EA' }).png().toFile(path.join(ROOT, 'assets/img/apple-touch-icon.png'));
+  // The same badge for the header and footer logo (shown at 44–48 px; 96 and 192 cover 2× and 4× screens).
+  for (const w of [96, 192]) await sharp(png(still)).resize(w, w).webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(ROOT, `assets/img/logo-badge-${w}.webp`));
   await sharp(png(still)).png().toFile(path.join(OUT, 'still-384.png')); // for review only
 
   if (errors.length) { errors.forEach(e => console.log('✗ ' + e)); process.exitCode = 1; }

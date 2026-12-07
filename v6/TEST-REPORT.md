@@ -1,6 +1,6 @@
 # Test report: 3DPrintCraft V6
 
-Run on 6 December 2026, Windows 11, Node, Playwright 1.65.2 (Chromium 1255, WebKit 2388).
+Run on 7 December 2026, Windows 11, Node, Playwright 1.65.2 (Chromium 1255, WebKit 2388).
 Every figure below comes from that run. Nothing here is estimated.
 
 ## Result
@@ -9,8 +9,8 @@ Every figure below comes from that run. Nothing here is estimated.
 |---|---|---|
 | Model renders | `node tools/render-models.mjs` | 8 renders + `og-default.jpg` written |
 | Build | `node tools/build.mjs` | 19 pages built |
-| Static checks | `node tools/check.mjs` | **Passed.** 19 pages, 1001 internal references, 18 sitemap URLs |
-| Browser tests | `node tools/test-browser.mjs` | **116 passed, 0 failed** in 229 s |
+| Static checks | `node tools/check.mjs` | **Passed.** 19 pages, 1039 internal references, 18 sitemap URLs |
+| Browser tests | `node tools/test-browser.mjs` | **116 passed, 0 failed** in 237 s |
 
 To run all of it again, use `npm run verify`.
 

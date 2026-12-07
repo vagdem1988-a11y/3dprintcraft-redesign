@@ -81,16 +81,16 @@ const firstImg = (p, r) => p.photos.length ? `${r}assets/img/photos/${p.photos[0
 
 /* ---------- 3. Partials ---------- */
 const CONSUMER_NAV = [
-  ['shop', 'shop.html', 'Shop'],
-  ['studio', 'customizer.html', 'Custom Studio'],
+  ['shop', 'shop.html', 'Κατάστημα'],
+  ['studio', 'customizer.html', 'Στούντιο σχεδίασης'],
   ['printing', 'services/3d-printing.html', '3D εκτύπωση'],
   ['making', 'index.html#scene-making', 'Πώς φτιάχνεται'],
   ['contact', 'contact.html', 'Επικοινωνία'],
 ];
 const BUSINESS_NAV = [
   ['business', 'business/index.html', 'Επισκόπηση'],
-  ['nfc', 'business/services/nfc-gadgets.html', 'NFC Gadgets'],
-  ['web', 'business/services/web-design.html', 'Web & Digital'],
+  ['nfc', 'business/services/nfc-gadgets.html', 'Αντικείμενα NFC'],
+  ['web', 'business/services/web-design.html', 'Ιστοσελίδες'],
   ['b-contact', 'business/index.html#contact', 'Επικοινωνία'],
 ];
 function header(kind, current, r) {
@@ -98,18 +98,18 @@ function header(kind, current, r) {
   const nav = (biz ? BUSINESS_NAV : CONSUMER_NAV).map(([id, href, label]) => `<a href="${r}${href}"${id === current ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
   const brandHref = biz ? `${r}business/index.html` : `${r}index.html`;
   const actions = biz
-    ? `<a class="btn btn--primary btn--small header-cta" href="${r}business/index.html#contact">Συζήτησε το project <span class="arrow" aria-hidden="true">↗</span></a>`
+    ? `<a class="btn btn--primary btn--small header-cta" href="${r}business/index.html#contact">Συζήτησε το έργο σου <span class="arrow" aria-hidden="true">↗</span></a>`
     : `<a class="btn btn--primary btn--small header-cta" href="${r}customizer.html">Φτιάξε το δικό σου <span class="arrow" aria-hidden="true">↗</span></a>
        <button class="list-trigger" type="button" data-drawer-open aria-haspopup="dialog"><span class="visually-hidden" data-list-label>0 αντικείμενα στη λίστα</span><span aria-hidden="true">Λίστα</span> <span class="list-count" data-list-count data-empty="true" aria-hidden="true">0</span></button>`;
   return `<a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
 <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 <header class="site-header${biz ? ' site-header--business on-dark' : ''}">
   <div class="container header-inner">
-    <a class="brand" href="${brandHref}" aria-label="3DPrintCraft${biz ? ' Business' : ''} — αρχική">
-      <img src="${r}assets/img/logo-96.webp" width="44" height="44" alt="">
-      <span><span class="brand-name">3DPrint<span>Craft</span></span><span class="brand-sub">${biz ? 'Business solutions' : 'Studio · Πάτρα'}</span></span>
+    <a class="brand" href="${brandHref}" aria-label="3DPrintCraft${biz ? ' για επιχειρήσεις' : ''} — αρχική">
+      <img src="${r}assets/img/logo-badge-96.webp" srcset="${r}assets/img/logo-badge-96.webp 1x, ${r}assets/img/logo-badge-192.webp 2x" width="44" height="44" alt="">
+      <span><span class="brand-name">3DPrint<span>Craft</span></span><span class="brand-sub">${biz ? 'Λύσεις για επιχειρήσεις' : 'Στούντιο · Πάτρα'}</span></span>
     </a>
-    <nav class="nav" aria-label="${biz ? 'Πλοήγηση business' : 'Κύρια πλοήγηση'}">${nav}</nav>
+    <nav class="nav" aria-label="${biz ? 'Πλοήγηση επιχειρήσεων' : 'Κύρια πλοήγηση'}">${nav}</nav>
     <div class="header-actions">
       ${actions}
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Άνοιγμα μενού" data-menu-toggle><span class="bars" aria-hidden="true"></span></button>
@@ -118,34 +118,34 @@ function header(kind, current, r) {
 </header>
 <nav class="mobile-nav${biz ? ' mobile-nav--business' : ''}" id="mobile-nav" aria-label="Μενού" data-mobile-nav hidden>
   ${(biz ? BUSINESS_NAV : CONSUMER_NAV).map(([id, href, label]) => `<a href="${r}${href}"${id === current ? ' aria-current="page"' : ''}>${esc(label)} <span aria-hidden="true">→</span></a>`).join('\n  ')}
-  ${biz ? `<a class="btn btn--primary" href="${r}business/index.html#contact">Συζήτησε το project</a>` : `<a class="btn btn--primary" href="${r}customizer.html">Φτιάξε το δικό σου</a>`}
+  ${biz ? `<a class="btn btn--primary" href="${r}business/index.html#contact">Συζήτησε το έργο σου</a>` : `<a class="btn btn--primary" href="${r}customizer.html">Φτιάξε το δικό σου</a>`}
 </nav>`;
 }
 function footer(kind, r) {
   const biz = kind === 'business';
   const cols = biz
-    ? [['Business', [['business/index.html', 'Επισκόπηση'], ['business/services/nfc-gadgets.html', 'NFC Gadgets'], ['business/services/web-design.html', 'Web & Digital']]],
-       ['Παραγωγή', [['business/index.html#solutions', 'Branded 3D αντικείμενα'], ['business/index.html#process', 'Πώς δουλεύουμε']]],
-       ['Επικοινωνία', [['business/index.html#contact', 'Brief για project'], ['community.html', 'Portfolio']]],
-       ['Για ιδιώτες', [['index.html', 'Δώρα & προσωποποίηση'], ['shop.html', 'Shop']]]]
-    : [['Shop', [['shop.html', 'Όλα τα προϊόντα'], ['shop.html?category=personal', 'Ονόματα & μπρελόκ'], ['shop.html?category=home', 'Σπίτι & δώρα'], ['shop.html?category=lighting', 'Φωτισμός']]],
-       ['Δημιούργησε', [['customizer.html', 'Custom Studio'], ['services/3d-printing.html', 'Εκτύπωση δικού σου αρχείου']]],
-       ['Studio', [['index.html#scene-making', 'Πώς φτιάχνεται'], ['community.html', 'Portfolio & community'], ['contact.html', 'Επικοινωνία']]],
+    ? [['Επιχειρήσεις', [['business/index.html', 'Επισκόπηση'], ['business/services/nfc-gadgets.html', 'Αντικείμενα NFC'], ['business/services/web-design.html', 'Ιστοσελίδες']]],
+       ['Παραγωγή', [['business/index.html#solutions', '3D αντικείμενα με λογότυπο'], ['business/index.html#process', 'Πώς δουλεύουμε']]],
+       ['Επικοινωνία', [['business/index.html#contact', 'Περιγραφή έργου'], ['community.html', 'Δουλειές μας']]],
+       ['Για ιδιώτες', [['index.html', 'Δώρα & προσωποποίηση'], ['shop.html', 'Κατάστημα']]]]
+    : [['Κατάστημα', [['shop.html', 'Όλα τα προϊόντα'], ['shop.html?category=personal', 'Ονόματα & μπρελόκ'], ['shop.html?category=home', 'Σπίτι & δώρα'], ['shop.html?category=lighting', 'Φωτισμός']]],
+       ['Δημιούργησε', [['customizer.html', 'Στούντιο σχεδίασης'], ['services/3d-printing.html', 'Εκτύπωση δικού σου αρχείου']]],
+       ['Το εργαστήριο', [['index.html#scene-making', 'Πώς φτιάχνεται'], ['community.html', 'Δουλειές & κοινότητα'], ['contact.html', 'Επικοινωνία']]],
        ['Βοήθεια', [['contact.html#faq', 'Συχνές ερωτήσεις'], ['contact.html', 'Ζήτησε προσφορά']]]];
   return `<footer class="site-footer on-dark">
   <div class="container">
     <div class="footer-top">
       <div>
-        <p class="footer-statement">${biz ? 'Αντικείμενα που <span>δουλεύουν</span> για την επιχείρησή σου.' : 'Ideas take <span>form.</span>'}</p>
-        ${biz ? '' : `<a class="footer-business" href="${r}business/index.html">Είσαι επαγγελματίας; Business λύσεις <span aria-hidden="true">↗</span></a>`}
+        <p class="footer-statement">${biz ? 'Αντικείμενα που <span>δουλεύουν</span> για την επιχείρησή σου.' : 'Οι ιδέες παίρνουν <span>μορφή.</span>'}</p>
+        ${biz ? '' : `<a class="footer-business" href="${r}business/index.html">Είσαι επαγγελματίας; Λύσεις για επιχειρήσεις <span aria-hidden="true">↗</span></a>`}
       </div>
       <div class="footer-cols">
         ${cols.map(([h, links]) => `<div><h2>${esc(h)}</h2>${links.map(([href, l]) => `<a href="${r}${href}">${esc(l)}</a>`).join('')}</div>`).join('\n        ')}
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="footer-brand"><img src="${r}assets/img/logo-96.webp" width="48" height="48" alt="" loading="lazy"> © 2026 3DPrintCraft · Πάτρα, Ελλάδα</span>
-      <span>Έκδοση επίδειξης V6 · οι φόρμες δεν στέλνουν δεδομένα · χωρίς online πληρωμές</span>
+      <span class="footer-brand"><img src="${r}assets/img/logo-badge-96.webp" width="48" height="48" alt="" loading="lazy"> © 2026 3DPrintCraft · Πάτρα, Ελλάδα</span>
+      <span>Έκδοση επίδειξης · οι φόρμες δεν στέλνουν δεδομένα · χωρίς πληρωμές μέσω διαδικτύου</span>
     </div>
   </div>
 </footer>`;
@@ -161,6 +161,15 @@ function drawer(r) {
   </div>
 </aside>`;
 }
+/** Search-result description for a product: its summary plus where and how it is made,
+ *  kept to the 120–160 characters search engines show (cut at a word if longer). */
+function productDescription(p) {
+  const tail = ' Κατά παραγγελία, με 3D εκτύπωση στην Πάτρα. Δες το σε 3D και ζήτησε προσφορά.';
+  let s = p.summary.trim().replace(/\.?$/, '.') + tail;
+  if ([...s].length > 160) s = s.slice(0, 158).replace(/\s+\S*$/, '') + '…';
+  return s;
+}
+
 function head(file, html) {
   const r = rootOf(file);
   const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '3DPrintCraft';
@@ -179,6 +188,8 @@ function head(file, html) {
   <meta property="og:url" content="${cleanUrl(file)}">
   <meta property="og:image" content="${SITE}/${ogImage}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${title}">
+  <meta name="twitter:description" content="${desc}">
   <link rel="preload" href="${r}assets/fonts/web/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${r}assets/fonts/web/inter-tight-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${r}assets/css/v6.css">
@@ -235,7 +246,7 @@ function productPage(p) {
         material: p.specs.find(s => s[0] === 'Υλικό')?.[1] },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Αρχική', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE}/shop` },
+        { '@type': 'ListItem', position: 2, name: 'Κατάστημα', item: `${SITE}/shop` },
         { '@type': 'ListItem', position: 3, name: p.name, item: cleanUrl(file) }] },
     ],
   };
@@ -268,7 +279,7 @@ function productPage(p) {
   const body = `
 <main id="main">
   <div class="container">
-    <nav aria-label="Διαδρομή"><ol class="breadcrumb" style="margin-top:24px"><li><a href="${r}index.html">Αρχική</a></li><li><a href="${r}shop.html">Shop</a></li><li><a href="${r}shop.html?category=${cat.id}">${esc(cat.name)}</a></li><li aria-current="page">${esc(p.name)}</li></ol></nav>
+    <nav aria-label="Διαδρομή"><ol class="breadcrumb" style="margin-top:24px"><li><a href="${r}index.html">Αρχική</a></li><li><a href="${r}shop.html">Κατάστημα</a></li><li><a href="${r}shop.html?category=${cat.id}">${esc(cat.name)}</a></li><li aria-current="page">${esc(p.name)}</li></ol></nav>
     <div class="pdp">
       <div class="pdp-media">
         ${tabs}
@@ -301,7 +312,7 @@ function productPage(p) {
   </div>
   <section class="related" aria-labelledby="related-title">
     <div class="container">
-      <div class="btn-row" style="justify-content:space-between;margin-bottom:32px"><h2 class="h3" id="related-title">Ίσως σου αρέσουν επίσης</h2><a class="text-link" href="${r}shop.html">Όλο το Shop →</a></div>
+      <div class="btn-row" style="justify-content:space-between;margin-bottom:32px"><h2 class="h3" id="related-title">Ίσως σου αρέσουν επίσης</h2><a class="text-link" href="${r}shop.html">Όλο το κατάστημα →</a></div>
       <div class="product-grid">${related.map((x, i) => productCard(x, r, i)).join('\n')}</div>
     </div>
   </section>
@@ -311,8 +322,8 @@ function productPage(p) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(p.name)} — 3DPrintCraft</title>
-  <meta name="description" content="${esc(p.summary)}">
+  <title>${esc(p.name)} — 3D εκτύπωση | 3DPrintCraft</title>
+  <meta name="description" content="${esc(productDescription(p))}">
   ${hasPhotos ? `<!-- og:image ${photoAt(p.photos[0].src)} -->` : hasRender(p.model) ? `<!-- og:image ${renderPath(p.model)} -->` : ''}
   <!-- @head --><!-- /@head -->
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>

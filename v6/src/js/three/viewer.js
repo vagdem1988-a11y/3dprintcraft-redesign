@@ -1,4 +1,4 @@
-// Interactive product viewer, used on product pages, the Custom Studio and the NFC page.
+// Interactive product viewer, used on product pages, the Στούντιο σχεδίασης and the NFC page.
 //
 // Input model (deliberate, see README "Touch"):
 //   • horizontal drag turns the product; vertical swipes still scroll the page on phones

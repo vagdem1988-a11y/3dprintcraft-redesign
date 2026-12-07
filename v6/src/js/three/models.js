@@ -363,7 +363,7 @@ async function lithophane(o, clip) {
     group,
     parts: [
       { object: base, explode: V(0, -0.5, 0), label: 'Βάση με LED' },
-      { object: shell, explode: V(0, 0.3, 0), label: 'Πάνελ lithophane' },
+      { object: shell, explode: V(0, 0.3, 0), label: 'Πάνελ λιθοφάνειας' },
       { object: cap, explode: V(0, 0.8, 0), label: 'Δαχτυλίδι' },
     ],
     roles: { accent: [m.base] },
@@ -410,7 +410,7 @@ async function nfc(o, clip) {
     group,
     parts: [
       { object: foot, explode: V(0, -0.4, 0), label: 'Βάση' },
-      { object: plate, explode: V(0, 0, -0.3), label: 'Πλάκα με NFC chip από πίσω' },
+      { object: plate, explode: V(0, 0, -0.3), label: 'Πλάκα με τσιπ NFC από πίσω' },
       { object: letters, explode: V(0, 0, 0.5), label: 'Επωνυμία' },
     ],
     roles: { base: [m.base], letters: [m.letters] },

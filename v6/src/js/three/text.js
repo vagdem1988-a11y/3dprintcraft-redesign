@@ -4,9 +4,9 @@ import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { siteUrl } from '../lib/env.js';
 
 export const FONTS = {
-  'inter-tight': { label: 'Geometric', css: "'Inter Tight', sans-serif", note: 'Καθαρή, έντονη, σύγχρονη' },
-  comfortaa: { label: 'Rounded', css: "'Comfortaa', sans-serif", note: 'Στρογγυλή, φιλική' },
-  literata: { label: 'Serif', css: "'Literata', serif", note: 'Κλασική, με πατούρες' },
+  'inter-tight': { label: 'Γεωμετρική', css: "'Inter Tight', sans-serif", note: 'Καθαρή, έντονη, σύγχρονη' },
+  comfortaa: { label: 'Στρογγυλεμένη', css: "'Comfortaa', sans-serif", note: 'Στρογγυλή, φιλική' },
+  literata: { label: 'Με πατούρες', css: "'Literata', serif", note: 'Κλασική, με πατούρες' },
 };
 
 const loader = new FontLoader();
