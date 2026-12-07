@@ -73,6 +73,7 @@ img { height: auto; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 750; line-height: 1.02; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+figure { margin: 0; } /* browsers indent <figure> by 40px a side, which squeezes photos on phones */
 p { margin: 0; text-wrap: pretty; }
 ul { margin: 0; padding: 0; }
 ::selection { background: var(--cobalt); color: var(--white); }
@@ -375,12 +376,15 @@ ul { margin: 0; padding: 0; }
 html:not(.webgl) .print-stage, .no-world .print-stage { display: none; }
 html:not(.webgl) .making, .no-world .making { background: var(--graphite); }
 
-/* Scene 05 — making */
-.making-grid { display: grid; gap: var(--s2); margin-top: var(--s5); }
-.making-card { border-radius: var(--radius-lg); overflow: hidden; background: var(--graphite-2); position: relative; }
-.making-card img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
-.making-card figcaption { position: absolute; left: 12px; bottom: 12px; right: 12px; padding: 10px 14px; border-radius: 12px; background: rgb(37 40 49 / .82); color: var(--stone); font-size: .88rem; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.making-card figcaption b { color: var(--cobalt-soft); font-weight: 600; }
+/* Scene 05 — making. Photo on top, caption underneath: the text never covers the picture.
+   Phones: one wide photo, then pairs. Tablets: pairs. Desktop: one tall photo beside a 2×2 block. */
+.making-grid { display: grid; gap: var(--s2); margin-top: var(--s5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.making-card { margin: 0; display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden; background: var(--graphite-2); }
+.making-card img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 1 / 1; }
+.making-card:first-child { grid-column: 1 / -1; }
+.making-card:first-child img { aspect-ratio: 4 / 3; }
+.making-card figcaption { padding: 12px 16px 16px; color: #C4C6CC; font-size: .9rem; line-height: 1.45; }
+.making-card figcaption b { display: block; color: var(--stone); font-weight: 600; }
 .materials { display: grid; gap: var(--s2); margin-top: var(--s5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .material { padding: var(--s3); border-radius: var(--radius); border: 1px solid rgb(255 255 255 / .12); }
 .material h3 { font-size: 1.3rem; margin-bottom: 6px; color: var(--stone); }
@@ -391,10 +395,12 @@ html:not(.webgl) .making, .no-world .making { background: var(--graphite); }
 .print-hud { position: absolute; right: 0; bottom: 16px; display: grid; gap: 6px; font: 600 var(--step--1)/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: #C4C6CC; text-align: right; }
 .print-hud output { color: var(--stone); font-variant-numeric: tabular-nums; }
 @media (min-width: 760px) {
-  .making-grid { grid-template-columns: 1.3fr 1fr 1fr; }
-  .making-grid .making-card:first-child { grid-row: span 2; }
-  .making-grid .making-card:first-child img { aspect-ratio: auto; height: 100%; }
   .materials { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .making-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+  .making-card:first-child { grid-column: auto; grid-row: span 2; }
+  .making-card:first-child img { aspect-ratio: auto; flex: 1; min-height: 0; height: 100%; }
 }
 
 /* Scene 06 — closing loop */

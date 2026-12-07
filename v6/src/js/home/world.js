@@ -63,60 +63,160 @@ function copyPose(target, src, k) {
   }
 }
 
-/* ---------------- The printer (Scene 05), built in code ---------------- */
+/* ---------------- The printer (Scene 05), built in code ----------------
+   An open-frame "CoreXY" printer, the kind the studio runs: the print head moves left-right and
+   front-back on the top frame at a fixed height, and the bed sinks one layer at a time. Light
+   stone body and aluminium frame, so it reads against the dark scene; cobalt only for accents. */
+
+// A faint pool of light on the floor under the printer, so it stands somewhere rather than floats.
+function floorGlow() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d');
+  const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,0.13)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.05)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.001;
+  return m;
+}
+
+// A tube whose path is rewritten every frame without allocating: the filament's PTFE tube.
+function liveTube(segments, radial, radius, material) {
+  const stride = radial + 1;
+  const pos = new Float32Array((segments + 1) * stride * 3), nor = new Float32Array(pos.length);
+  const idx = [];
+  for (let i = 0; i < segments; i++) for (let j = 0; j < radial; j++) {
+    const a = i * stride + j, b = a + stride;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  geo.setIndex(idx);
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.frustumCulled = false;
+  const curve = new THREE.CubicBezierCurve3(V(), V(), V(), V());
+  const P = V(), T = V(), N = V(), B = V(), n = V(), UP = V(0, 1, 0), X = V(1, 0, 0);
+  return {
+    mesh, curve,
+    update() {
+      for (let i = 0; i <= segments; i++) {
+        const u = i / segments;
+        curve.getPoint(u, P); curve.getTangent(u, T);
+        B.crossVectors(T, Math.abs(T.y) > 0.95 ? X : UP).normalize();
+        N.crossVectors(B, T).normalize();
+        for (let j = 0; j <= radial; j++) {
+          const a = (j / radial) * Math.PI * 2;
+          n.copy(N).multiplyScalar(Math.cos(a)).addScaledVector(B, Math.sin(a));
+          const k = (i * stride + j) * 3;
+          nor[k] = n.x; nor[k + 1] = n.y; nor[k + 2] = n.z;
+          pos[k] = P.x + n.x * radius; pos[k + 1] = P.y + n.y * radius; pos[k + 2] = P.z + n.z * radius;
+        }
+      }
+      geo.attributes.position.needsUpdate = true;
+      geo.attributes.normal.needsUpdate = true;
+    },
+  };
+}
+
 function buildPrinter() {
   const g = new THREE.Group();
-  const frameMat = filament('graphite', { finish: 'matte' });
-  const accent = filament('cobalt');
+  const core = new THREE.Group(); g.add(core);        // the printer itself
+  const shelf = new THREE.Group(); g.add(shelf);      // spare spools beside it (hidden in narrow windows)
+  const body = filament('stone', { finish: 'matte' });
+  const alu = new THREE.MeshStandardMaterial({ color: 0x9aa0aa, metalness: 0.85, roughness: 0.36 });
   const steel = filament('metal', { finish: 'metal' });
-  const box = (w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * 0.2), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
-  box(3.3, 0.26, 2.7, frameMat, 0, 0.13, 0);
-  box(0.13, 3.2, 0.13, frameMat, -1.5, 1.85, -0.2);
-  box(0.13, 3.2, 0.13, frameMat, 1.5, 1.85, -0.2);
-  box(3.13, 0.13, 0.13, frameMat, 0, 3.45, -0.2);
-  const bed = box(2.4, 0.06, 2.2, filament('black', { finish: 'matte' }), 0, 0.34, 0);
-  const gantry = new THREE.Group(); g.add(gantry);
-  const beam = new THREE.Mesh(new RoundedBoxGeometry(3.0, 0.1, 0.12, 2, 0.02), steel); beam.position.z = -0.2; gantry.add(beam);
-  const head = new THREE.Group(); gantry.add(head);
-  const body = new THREE.Mesh(new RoundedBoxGeometry(0.36, 0.42, 0.32, 2, 0.05), frameMat); body.castShadow = true; head.add(body);
-  const stripe = new THREE.Mesh(new RoundedBoxGeometry(0.37, 0.06, 0.33, 2, 0.02), accent); stripe.position.y = 0.08; head.add(stripe);
-  const nozzle = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.12, 16), steel); nozzle.rotation.x = Math.PI; nozzle.position.y = -0.27; head.add(nozzle);
-  head.position.z = -0.05;
+  const carbon = new THREE.MeshStandardMaterial({ color: 0x1b1d22, metalness: 0.2, roughness: 0.42 });
+  const glass = new THREE.MeshStandardMaterial({ color: 0x0d0e11, metalness: 0.1, roughness: 0.12 });
+  const pei = new THREE.MeshStandardMaterial({ color: 0xb8925a, metalness: 0.55, roughness: 0.62 });
+  const glowCobalt = new THREE.MeshBasicMaterial({ color: 0x4f78ff });
+  const glowWarm = new THREE.MeshBasicMaterial({ color: 0xfff1dc });
+  const glowHot = new THREE.MeshBasicMaterial({ color: 0xffa35c });
+  const shade = m => { m.castShadow = m.receiveShadow = true; return m; };
+  const box = (parent, w, h, d, mat, x, y, z, r = 0.2) => { const m = shade(new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * r), mat)); m.position.set(x, y, z); parent.add(m); return m; };
+  const cyl = (parent, r, h, mat, x, y, z, seg = 24) => { const m = shade(new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), mat)); m.position.set(x, y, z); parent.add(m); return m; };
 
-  // The object being printed: a ribbed vase, printed in one continuous spiral ("vase mode").
+  /* Body: plinth with a screen and feet. */
+  const PX = 1.45, PZ = 1.3, BASE = 0.5, TOP = 3.5;
+  box(core, 3.2, BASE, 2.9, body, 0, BASE / 2 + 0.06, 0, 0.12);
+  [[-1.35, -1.2], [1.35, -1.2], [-1.35, 1.2], [1.35, 1.2]].forEach(([x, z]) => cyl(core, 0.1, 0.06, carbon, x, 0.03, z, 16));
+  const screen = box(core, 0.95, 0.3, 0.04, glass, 0.8, 0.33, 1.46, 0.3);
+  const track = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.035), new THREE.MeshBasicMaterial({ color: 0x3a3f4a }));
+  track.position.set(0, -0.06, 0.021); screen.add(track);
+  const barGeo = new THREE.PlaneGeometry(0.78, 0.035); barGeo.translate(0.39, 0, 0);
+  const bar = new THREE.Mesh(barGeo, glowCobalt); bar.position.set(-0.39, -0.06, 0.022); screen.add(bar);
+  const dot = new THREE.Mesh(new THREE.CircleGeometry(0.025, 16), glowCobalt); dot.position.set(-0.36, 0.06, 0.021); screen.add(dot);
+  box(core, 0.7, 0.025, 0.02, glowCobalt, -0.95, 0.2, 1.465, 0.3); // status light strip
+
+  /* Frame: four aluminium posts and a top ring, with a warm light bar under the front edge. */
+  [[-PX, -PZ], [PX, -PZ], [-PX, PZ], [PX, PZ]].forEach(([x, z]) => box(core, 0.13, TOP - BASE, 0.13, alu, x, (TOP + BASE) / 2 + 0.06, z, 0.1));
+  const ringY = TOP + 0.06;
+  [-PZ, PZ].forEach(z => box(core, PX * 2 + 0.13, 0.13, 0.13, alu, 0, ringY, z, 0.1));
+  [-PX, PX].forEach(x => box(core, 0.13, 0.13, PZ * 2, alu, x, ringY, 0, 0.1));
+  box(core, PX * 2 - 0.3, 0.025, 0.05, glowWarm, 0, ringY - 0.08, PZ - 0.06, 0.3);
+
+  /* Z axis: two lead screws at the back carry the bed. */
+  [-0.9, 0.9].forEach(x => cyl(core, 0.035, TOP - BASE, steel, x, (TOP + BASE) / 2 + 0.06, -PZ + 0.12, 12));
+
+  /* Bed: carrier, textured sheet, and the vase being printed on it. */
+  const bed = new THREE.Group(); core.add(bed);
+  box(bed, 2.5, 0.07, 2.3, carbon, 0, 0, 0, 0.3);
+  box(bed, 2.36, 0.016, 2.16, pei, 0, 0.043, 0, 0.4);
+  [-0.9, 0.9].forEach(x => box(bed, 0.22, 0.06, 0.3, carbon, x, 0, -1.2, 0.3)); // arms to the lead screws
   const H = 1.5, pts = [];
   for (let i = 0; i <= 120; i++) { const t = i / 120; pts.push(new THREE.Vector2(0.28 + 0.34 * Math.sin(t * Math.PI * 0.85 + 0.25) + 0.01 * Math.sin(t * 160), t * H)); }
   pts.unshift(new THREE.Vector2(0, 0));
   const clip = new THREE.Plane(V(0, -1, 0), 0);
-  const vaseMat = filament('cobalt', { clip: [clip] });
-  const vase = new THREE.Mesh(new THREE.LatheGeometry(pts, 96), vaseMat);
-  vase.castShadow = true; vase.position.y = 0.37;
-  bed.add(vase); vase.position.set(0, 0.03, 0);
+  const vase = shade(new THREE.Mesh(new THREE.LatheGeometry(pts, 96), filament('cobalt', { clip: [clip] })));
+  vase.position.y = 0.052; bed.add(vase);
+  const skirt = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.012, 6, 96), filament('cobalt'));
+  skirt.rotation.x = Math.PI / 2; skirt.position.y = 0.056; bed.add(skirt);
 
-  // Filament spools: the material presentation.
-  const spool = colour => {
+  /* Motion system at the top: a carbon beam riding on the side rails, the head riding on the beam. */
+  const HEADY = 3.05;
+  const gantry = new THREE.Group(); gantry.position.y = HEADY + 0.06; core.add(gantry);
+  box(gantry, PX * 2 - 0.1, 0.08, 0.08, carbon, 0, 0, 0, 0.3);
+  [-PX + 0.1, PX - 0.1].forEach(x => box(gantry, 0.16, 0.16, 0.24, carbon, x, 0.04, 0, 0.25));
+  const head = new THREE.Group(); head.position.y = -0.06; gantry.add(head);
+  box(head, 0.46, 0.52, 0.42, body, 0, 0.02, 0, 0.18);
+  const fan = cyl(head, 0.15, 0.03, filament('cobalt'), 0, 0.04, 0.215, 32); fan.rotation.x = Math.PI / 2;
+  const hub = cyl(head, 0.05, 0.035, carbon, 0, 0.04, 0.23, 16); hub.rotation.x = Math.PI / 2;
+  cyl(head, 0.045, 0.1, carbon, 0, 0.32, 0, 12); // where the tube enters
+  box(head, 0.2, 0.1, 0.18, steel, 0, -0.3, 0, 0.15); // heater block
+  const nozzle = shade(new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.12, 16), steel)); nozzle.rotation.x = Math.PI; nozzle.position.y = -0.41; head.add(nozzle);
+  const hot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 8), glowHot); hot.position.y = -0.47; head.add(hot);
+  const TIP = HEADY - 0.47; // world height of the nozzle tip, relative to the printer
+
+  /* The spool that feeds it, on the right side, and its tube to the head. */
+  const spool = (colour, parent) => {
     const s = new THREE.Group();
-    const flange = new THREE.CylinderGeometry(0.48, 0.48, 0.04, 48);
-    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.3, 48), filament(colour, { finish: 'matte' }));
-    const f1 = new THREE.Mesh(flange, filament('black', { finish: 'matte' })); f1.position.y = 0.17;
+    const flange = new THREE.CylinderGeometry(0.48, 0.48, 0.035, 48);
+    const wound = shade(new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.3, 48), filament(colour, { finish: 'matte' })));
+    const f1 = shade(new THREE.Mesh(flange, carbon)); f1.position.y = 0.17;
     const f2 = f1.clone(); f2.position.y = -0.17;
-    s.add(core, f1, f2); s.rotation.x = Math.PI / 2;
-    s.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    return s;
+    const holeRim = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.38, 24), body);
+    s.add(wound, f1, f2, holeRim);
+    parent.add(s); return s;
   };
-  const top = spool('cobalt'); top.position.set(1.0, 3.95, -0.2); top.rotation.set(0, Math.PI / 2, 0); top.rotateX(Math.PI / 2); g.add(top);
-  const spools = ['stone', 'graphite', 'cobalt'].map((c, i) => { const s = spool(c); s.position.set(-2.6 + i * 0.05, 0.48 + i * 0.0, 1.1 - i * 1.05); s.rotation.set(0, 0.4, Math.PI / 2); g.add(s); return s; });
+  const feed = spool('cobalt', core);
+  feed.rotation.z = Math.PI / 2; feed.position.set(PX + 0.36, 2.25, -0.35);
+  cyl(core, 0.05, 0.5, alu, PX + 0.2, 2.25, -0.35, 12).rotation.z = Math.PI / 2; // holder arm
+  const tube = liveTube(36, 8, 0.028, new THREE.MeshStandardMaterial({ color: 0xf4efe4, roughness: 0.3, transparent: true, opacity: 0.8 }));
+  core.add(tube.mesh);
 
-  // Filament path from the top spool to the head.
-  const lineGeo = new THREE.BufferGeometry().setFromPoints([V(), V(), V()]);
-  const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x2f5bff }));
-  g.add(line);
+  /* Spare spools beside the printer: the materials, standing on the floor. */
+  ['stone', 'lilac', 'red'].forEach((c, i) => {
+    const s = spool(c, shelf);
+    s.rotation.set(Math.PI / 2, 0, 0.3);
+    s.position.set(-2.35 - (i % 2) * 0.25, 0.48, 0.95 - i * 0.95);
+  });
 
   let printing = 0; // seconds into the current print
   const CYCLE = 15, N = 240;
-  const tmp = V();
+  const headW = V(), topW = V();
   return {
-    group: g, spools,
+    group: g, shelf,
     update(dt, t, animate) {
       if (animate) printing = (printing + dt) % (CYCLE + 1.5);
       else printing = CYCLE * 0.62; // reduced motion: a still frame, mid-print
@@ -124,17 +224,24 @@ function buildPrinter() {
       const h = p * H;
       const theta = t * 5.2;
       const r = 0.28 + 0.34 * Math.sin(p * Math.PI * 0.85 + 0.25);
-      bed.position.z = animate ? Math.sin(theta) * r : 0.2;
-      head.position.x = animate ? Math.cos(theta) * r : r;
-      gantry.position.y = 0.34 + 0.03 + h + 0.4;
-      vase.localToWorld(tmp.set(0, h, 0));
-      clip.constant = tmp.y;
-      top.rotation.y += animate ? dt * 0.6 : 0;
-      const a = top.position.clone().add(V(-0.2, -0.3, 0));
-      const b = head.position.clone().add(V(0, 0.25, 0)); gantry.localToWorld(b); g.worldToLocal(b);
-      const pos = lineGeo.attributes.position;
-      pos.setXYZ(0, a.x, a.y, a.z); pos.setXYZ(1, (a.x + b.x) / 2, a.y + 0.15, (a.z + b.z) / 2); pos.setXYZ(2, b.x, b.y, b.z);
-      pos.needsUpdate = true;
+      // CoreXY: the head traces the vase wall at a fixed height; the bed sinks as layers stack up.
+      gantry.position.z = animate ? Math.sin(theta) * r : 0.3;
+      head.position.x = animate ? Math.cos(theta) * r : r * 0.9;
+      bed.position.y = TIP - 0.06 - h;
+      // Clipping planes are in world space: find where the top of the print is in the world now.
+      vase.updateWorldMatrix(true, false);
+      clip.constant = vase.localToWorld(topW.set(0, h, 0)).y;
+      bar.scale.x = Math.max(0.001, p);
+      hot.visible = p < 1;
+      feed.rotation.x += animate ? dt * 0.5 : 0;
+      // Tube: leaves the top of the spool, arcs over, drops into the head.
+      head.getWorldPosition(headW); core.worldToLocal(headW);
+      const c = tube.curve;
+      c.v0.set(PX + 0.36, 2.25 + 0.42, -0.35);
+      c.v1.set(PX + 0.36, 3.9, -0.35);
+      c.v2.set(headW.x + 0.3, headW.y + 1.0, headW.z);
+      c.v3.set(headW.x, headW.y + 0.36, headW.z);
+      tube.update();
       return { layer: Math.min(N, Math.floor(p * N)), total: N, pct: Math.round(p * 100) };
     },
   };
@@ -260,11 +367,35 @@ export async function startWorld() {
     universe.userData.count = ids.length;
   }
 
-  /* --- Printer (Scene 05), built lazily too --- */
+  /* --- Printer (Scene 05), built lazily too ---
+     It lives on layer 1, which the main camera does not see. A second camera (layer 1 only) draws it
+     into the page's .print-stage window each frame, framed to fit that window. So it scrolls with
+     the page like any element, and the text panels above and below can never crop it. */
   let printer = null;
   const printerHolder = new THREE.Group();
   scene.add(printerHolder);
-  function ensurePrinter() { if (!printer) { printer = buildPrinter(); printerHolder.add(printer.group); printerHolder.position.set(0, -1.45, 0); } }
+  const stageEl = document.querySelector('.print-stage');
+  const pcam = new THREE.PerspectiveCamera(26, 1, 0.1, 80);
+  pcam.layers.set(1);
+  Object.values(lights).forEach(l => l.layers.enable(1)); // the same studio light, in both passes
+  const fitWide = new THREE.Box3(), fitNarrow = new THREE.Box3();
+  function ensurePrinter() {
+    if (printer) return;
+    printer = buildPrinter();
+    printerHolder.add(printer.group);
+    const catcher = shadowCatcher(9, 0.5);
+    catcher.material.color.set(0x000000); // a graphite shadow would vanish on the graphite floor
+    catcher.position.y = 0.002;
+    printerHolder.add(catcher, floorGlow());
+    printerHolder.scale.setScalar(0.78);
+    printerHolder.position.set(0, -1.4, 0);
+    printerHolder.traverse(o => o.layers.set(1));
+    printerHolder.updateMatrixWorld(true);
+    fitWide.setFromObject(printer.group);
+    printer.shelf.visible = false; printer.group.remove(printer.shelf);
+    fitNarrow.setFromObject(printer.group);
+    printer.group.add(printer.shelf);
+  }
 
   const floaters = buildFloaters();
   scene.add(floaters.group);
@@ -324,6 +455,10 @@ export async function startWorld() {
         animation: tween, invalidateOnRefresh: true, anticipatePin: 1,
         onUpdate: s => { p.uni = s.progress; markActive(); },
       });
+      // This pin is (re)created whenever the window crosses 960px (a tablet turned sideways), so it
+      // ends up last in ScrollTrigger's list. Put the list back in page order, or the triggers below
+      // measure before the pin's extra height exists and the 3D shows the wrong scene.
+      ScrollTrigger.sort();
       return () => { universeEl.classList.remove('is-pinned'); st.kill(); tween.kill(); gsap.set(rail, { clearProps: 'x' }); };
     }
     const onRail = () => { p.uni = rail.scrollLeft / Math.max(1, rail.scrollWidth - rail.clientWidth); markActive(); };
@@ -449,15 +584,6 @@ export async function startWorld() {
       });
     }
 
-    // Printer
-    printerHolder.visible = cur.printer > 0.01;
-    if (printer && printerHolder.visible) {
-      printerHolder.scale.setScalar(Math.max(0.0001, cur.printer));
-      const r = printer.update(dt, t, motion);
-      if (hudLayer) hudLayer.textContent = `${r.layer} / ${r.total}`;
-      if (hudPct) hudPct.textContent = `${r.pct}%`;
-    }
-
     // Recurring layer chips
     floaters.group.visible = cur.floaters > 0.01;
     floaters.items.forEach((m, i) => {
@@ -468,6 +594,72 @@ export async function startWorld() {
     });
 
     renderer.render(scene, camera);
+    if (printer && cur.printer > 0.01) renderPrinter(dt, t);
+  }
+
+  /* ---------------- Second pass: the printer, inside its window ---------------- */
+  const dir = V(), right = V(), up = V(), rel = V(), center = V(), UPW = V(0, 1, 0);
+  const corners = Array.from({ length: 8 }, () => V());
+  const ext = [0, 0, 0, 0];
+  // Where the box's corners land on screen, in units of the half-frame (±1 = the window's edges).
+  function extentsAt(d, tanH, tanV) {
+    ext[0] = ext[2] = Infinity; ext[1] = ext[3] = -Infinity;
+    for (const c of corners) {
+      rel.subVectors(c, center);
+      const zc = d - rel.dot(dir);
+      const sx = rel.dot(right) / (zc * tanH), sy = rel.dot(up) / (zc * tanV);
+      ext[0] = Math.min(ext[0], sx); ext[1] = Math.max(ext[1], sx);
+      ext[2] = Math.min(ext[2], sy); ext[3] = Math.max(ext[3], sy);
+    }
+    return ext;
+  }
+  function renderPrinter(dt, t) {
+    const r = stageEl.getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= H || r.width < 10 || r.height < 10) return;
+    const res = printer.update(dt, t, motion);
+    if (hudLayer) hudLayer.textContent = `${res.layer} / ${res.total}`;
+    if (hudPct) hudPct.textContent = `${res.pct}%`;
+
+    // Narrow windows (phones) drop the spare spools so the printer itself stays large.
+    const aspect = r.width / r.height;
+    const wide = aspect > 1.25;
+    printer.shelf.visible = wide;
+    const box = wide ? fitWide : fitNarrow;
+    box.getCenter(center);
+    let i = 0;
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners[i++].set(x, y, z);
+
+    // The camera swings from the right towards the front as the window crosses the screen.
+    const u = clamp((H - r.top) / (H + r.height));
+    const az = (motion ? lerp(0.85, -0.1, u) : 0.45) + pointer.x * 0.1;
+    const el = 0.32 - pointer.y * 0.05;
+    dir.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+    right.crossVectors(UPW, dir).normalize();
+    up.crossVectors(dir, right);
+
+    // Fit: the nearest distance at which the whole box stays inside 88% of the window.
+    pcam.aspect = aspect;
+    const tanV = Math.tan(THREE.MathUtils.degToRad(pcam.fov / 2)), tanH = tanV * aspect;
+    const M = 0.88;
+    let lo = box.getSize(rel).length() * 0.55, hi = 80;
+    for (let k = 0; k < 14; k++) {
+      const mid = (lo + hi) / 2;
+      const e = extentsAt(mid, tanH, tanV);
+      if (Math.max((e[1] - e[0]) / 2, (e[3] - e[2]) / 2) > M) lo = mid; else hi = mid;
+    }
+    const e = extentsAt(hi, tanH, tanV);
+    pcam.position.copy(center).addScaledVector(dir, hi);
+    pcam.lookAt(center);
+    // Centre what the box covers on screen, not the box's middle (the view is from above).
+    pcam.setViewOffset(r.width, r.height, ((e[0] + e[1]) / 2) * r.width / 2, -((e[2] + e[3]) / 2) * r.height / 2, r.width, r.height);
+
+    const sx = Math.max(0, r.left), sy = Math.max(0, H - r.bottom);
+    renderer.setViewport(r.left, H - r.bottom, r.width, r.height);
+    renderer.setScissor(sx, sy, Math.min(W, r.right) - sx, Math.min(H, H - r.top) - sy);
+    renderer.setScissorTest(true);
+    renderer.render(scene, pcam);
+    renderer.setScissorTest(false);
+    renderer.setViewport(0, 0, W, H);
   }
 
   const loop = new RenderLoop(renderer, { onFrame: frame });

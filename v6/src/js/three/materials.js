@@ -27,12 +27,17 @@ function layerLines() {
 }
 
 const cache = new Map();
+// THREE.Plane has no id of its own. Give each one a number, so two clipped materials of the same
+// colour (the hero keychain and the printer's vase, say) never share one plane by accident.
+const planeIds = new WeakMap();
+let planeSeq = 0;
+const planeId = p => { if (!planeIds.has(p)) planeIds.set(p, ++planeSeq); return planeIds.get(p); };
 /**
  * @param {string} id    colour id from the catalogue, or a hex string
  * @param {object} opts  { finish: 'matte'|'satin'|'metal'|'glow', clip: Plane[] }
  */
 export function filament(id, { finish = 'satin', clip = null, opacity = 1 } = {}) {
-  const key = `${id}|${finish}|${clip ? clip.map(p => p.uuid).join() : ''}|${opacity}`;
+  const key = `${id}|${finish}|${clip ? clip.map(planeId).join() : ''}|${opacity}`;
   if (cache.has(key)) return cache.get(key);
   const hex = colourHex(id);
   let mat;
