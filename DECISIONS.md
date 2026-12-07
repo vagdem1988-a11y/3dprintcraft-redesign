@@ -3,6 +3,21 @@
 Settled choices, with what was rejected and why. A rejected option comes back only with new evidence.
 Newest first. Present-tense status lives in `STATE.md`.
 
+## 7 Dec 2026: audience switch, socials, making, collection, footer loop (`v6/`)
+
+| Decision | Rejected | Why |
+|---|---|---|
+| **Reversal:** the header links to the studio's two social accounts, Instagram `@3dprintcraft` and TikTok `@3d.print_craft`, as round icon buttons (official Simple Icons shapes) | The earlier rule "no external links, handles as plain text" | Owner asked for real social links next to the e-shop (7 Dec). `check.mjs` allows exactly these two URLs and still fails any other external link |
+| TikTok handle is `@3d.print_craft` | `@3dprintcraft` | `@3dprintcraft` on TikTok belongs to a Malta studio. `@3d.print_craft` links back to the owner's Instagram |
+| «Για ιδιώτες / Για επιχειρήσεις» switch under the header, on every page | A toggle only in the footer; a dropdown | Owner wanted a business visitor to switch at the top, and to get back to consumer easily |
+| Full nav from 1320 px, menu button below; header socials from 600 px | Nav from 1100 px | Measured: the Greek nav plus icons needs ~1,250 px. At 1,024 px the old header overflowed |
+| «Τα έργα μας» replaces «Οι δουλειές μας» | | Owner's wording (7 Dec) |
+| Making photos: caption under the photo, never over it | Caption overlaid on the photo | Owner: the captions covered the images. Mock-up option A chosen |
+| The making printer is drawn in its own pass into the `.print-stage` window, with a camera fitted to that window every frame | Keeping it in the shared full-screen view | In the shared view the printer stayed still while its window scrolled, so the text panels cropped it, and it was taller than the window |
+| Printer redesigned as an open-frame CoreXY: stone body, aluminium frame, sinking bed | The graphite bed-slinger | Graphite on the graphite background disappeared. The owner said the 3D looked poor |
+| Collection (04): real portfolio photos float in the 3D space, plus the NFC stand turning with scroll | Procedural models only; photos only | Owner's choice (7 Dec); the NFC stand is the one object picked to turn |
+| Footer loop: the business homepage continues below the consumer footer on the same page; the address changes to `/business/` on entering; the business page ends leading back to consumer | Jumping to the business page on overscroll | Owner's choice (7 Dec). Normal scroll, Back and links keep working |
+
 ## 6 Dec 2026: V6 "Infinite Workshop" build (`v6/`)
 
 | Decision | Rejected | Why |

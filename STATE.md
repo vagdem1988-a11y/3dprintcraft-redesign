@@ -12,6 +12,9 @@ Last updated: 7 December 2026.
 - Favicon and header logo: the round badge only, as a 3D coin; the tab icon turns once every 12 s (7 Dec).
 - Copy is Greek throughout; hero reads «Οι ιδέες παίρνουν μορφή.» (7 Dec).
 - SEO pass done with the seo-audit skill: titles, descriptions, Twitter tags, Service schema (7 Dec).
+- Header: «Για ιδιώτες / Για επιχειρήσεις» switch under it; Instagram and TikTok icons beside the e-shop button; «Τα έργα μας» (7 Dec).
+- Making section (05): captions under the photos; new printer drawn inside its own window, never cropped (7 Dec).
+- **In progress (7 Dec):** collection (04) with real photos in 3D and the NFC stand turning; the footer loop into the business page. Both are decided in `DECISIONS.md` but not built yet.
 - GitHub repo: `vagdem1988-a11y/3dprintcraft-redesign` (already existed, set as `origin`).
 
 ## Waiting on the owner
