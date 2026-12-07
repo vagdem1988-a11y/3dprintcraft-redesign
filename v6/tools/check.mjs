@@ -3,7 +3,7 @@
 //  1. HTML validity (html-validate, recommended rules minus a few deliberate choices)
 //  2. Every internal link, script, stylesheet, image and srcset entry points at a real file,
 //     and every #anchor exists on the target page
-//  3. No <a href> leaves the site (the brief: never link to the old live site, no externals)
+//  3. No <a href> leaves the site (never the old live site), except the two social accounts
 //  4. Every page: lang, one <h1>, <title>, meta description, canonical (unless noindex), alt on images
 //  5. Every JSON-LD block parses, and Product schema carries no offers/prices/reviews
 //  6. No price strings anywhere in the pages
@@ -73,7 +73,9 @@ for (const f of pages) {
   for (const [kind, ref] of refs) {
     if (/^(mailto:|tel:|data:|javascript:)/.test(ref)) { if (ref.startsWith('javascript:')) fail(f, `javascript: URL ${ref}`); continue; }
     if (/^https?:\/\//.test(ref)) {
-      if (kind === 'a') fail(f, `external link ${ref}`);
+      // The only allowed external links: the studio's own social accounts (owner's request, 7 Dec 2026).
+      const SOCIAL_OK = ['https://www.instagram.com/3dprintcraft/', 'https://www.tiktok.com/@3d.print_craft'];
+      if (kind === 'a') { if (!SOCIAL_OK.includes(ref)) fail(f, `external link ${ref}`); }
       else if (!/^https:\/\/3dprintcraft\.gr\//.test(ref)) fail(f, `external ${kind} ${ref}`);
       continue; // canonical / og URLs point at the future production domain
     }

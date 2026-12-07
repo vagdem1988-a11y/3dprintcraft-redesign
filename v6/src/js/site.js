@@ -22,7 +22,7 @@ if (toggle && mobileNav) {
   toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mobileNav.hidden) { set(false); toggle.focus(); } });
   mobileNav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
-  matchMedia('(min-width: 960px)').addEventListener('change', e => { if (e.matches) set(false); });
+  matchMedia('(min-width: 1320px)').addEventListener('change', e => { if (e.matches) set(false); }); // = CSS nav breakpoint
 }
 
 /* ---------- Scroll progress ---------- */

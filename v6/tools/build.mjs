@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as esbuild from 'esbuild';
+import { siInstagram, siTiktok } from 'simple-icons';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SITE = 'https://3dprintcraft.gr';
@@ -82,7 +83,7 @@ const firstImg = (p, r) => p.photos.length ? `${r}assets/img/photos/${p.photos[0
 /* ---------- 3. Partials ---------- */
 const CONSUMER_NAV = [
   ['shop', 'shop.html', 'Κατάστημα'],
-  ['studio', 'customizer.html', 'Στούντιο σχεδίασης'],
+  ['studio', 'customizer.html', 'Στούντιο'], // short in the header; the page is «Στούντιο σχεδίασης»
   ['printing', 'services/3d-printing.html', '3D εκτύπωση'],
   ['making', 'index.html#scene-making', 'Πώς φτιάχνεται'],
   ['contact', 'contact.html', 'Επικοινωνία'],
@@ -93,6 +94,22 @@ const BUSINESS_NAV = [
   ['web', 'business/services/web-design.html', 'Ιστοσελίδες'],
   ['b-contact', 'business/index.html#contact', 'Επικοινωνία'],
 ];
+/* The studio's own social accounts (checked 7 Dec 2026: Instagram links to 3dprintcraft.gr,
+   TikTok links back to that Instagram). The only external links on the site, on purpose.
+   Icons: official brand shapes from Simple Icons (CC0), one colour via currentColor. */
+const SOCIAL = [
+  { label: 'Instagram', handle: '@3dprintcraft', href: 'https://www.instagram.com/3dprintcraft/', path: siInstagram.path },
+  { label: 'TikTok', handle: '@3d.print_craft', href: 'https://www.tiktok.com/@3d.print_craft', path: siTiktok.path },
+];
+const socialLinks = cls => SOCIAL.map(s => `<a class="${cls}" href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label} ${s.handle} (ανοίγει σε νέα καρτέλα)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="${s.path}"/></svg></a>`).join('');
+
+/* Private / business switch, right under the header on every page, so a business visitor never
+   has to scroll to the footer to change side — and can always get back. */
+function audienceSwitch(biz, r) {
+  const item = (on, href, label) => `<a href="${r}${href}"${on ? ' aria-current="page"' : ''}>${label}</a>`;
+  return `<nav class="audience${biz ? ' audience--business' : ''}" aria-label="Για ιδιώτες ή για επιχειρήσεις"><div class="container"><div class="audience__seg">${item(!biz, 'index.html', 'Για ιδιώτες')}${item(biz, 'business/index.html', 'Για επιχειρήσεις')}</div></div></nav>`;
+}
+
 function header(kind, current, r) {
   const biz = kind === 'business';
   const nav = (biz ? BUSINESS_NAV : CONSUMER_NAV).map(([id, href, label]) => `<a href="${r}${href}"${id === current ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
@@ -111,6 +128,7 @@ function header(kind, current, r) {
     </a>
     <nav class="nav" aria-label="${biz ? 'Πλοήγηση επιχειρήσεων' : 'Κύρια πλοήγηση'}">${nav}</nav>
     <div class="header-actions">
+      <span class="header-social">${socialLinks('social-btn')}</span>
       ${actions}
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Άνοιγμα μενού" data-menu-toggle><span class="bars" aria-hidden="true"></span></button>
     </div>
@@ -119,18 +137,20 @@ function header(kind, current, r) {
 <nav class="mobile-nav${biz ? ' mobile-nav--business' : ''}" id="mobile-nav" aria-label="Μενού" data-mobile-nav hidden>
   ${(biz ? BUSINESS_NAV : CONSUMER_NAV).map(([id, href, label]) => `<a href="${r}${href}"${id === current ? ' aria-current="page"' : ''}>${esc(label)} <span aria-hidden="true">→</span></a>`).join('\n  ')}
   ${biz ? `<a class="btn btn--primary" href="${r}business/index.html#contact">Συζήτησε το έργο σου</a>` : `<a class="btn btn--primary" href="${r}customizer.html">Φτιάξε το δικό σου</a>`}
-</nav>`;
+  <div class="mobile-social">${socialLinks('social-btn')}</div>
+</nav>
+${audienceSwitch(biz, r)}`;
 }
 function footer(kind, r) {
   const biz = kind === 'business';
   const cols = biz
     ? [['Επιχειρήσεις', [['business/index.html', 'Επισκόπηση'], ['business/services/nfc-gadgets.html', 'Αντικείμενα NFC'], ['business/services/web-design.html', 'Ιστοσελίδες']]],
        ['Παραγωγή', [['business/index.html#solutions', '3D αντικείμενα με λογότυπο'], ['business/index.html#process', 'Πώς δουλεύουμε']]],
-       ['Επικοινωνία', [['business/index.html#contact', 'Περιγραφή έργου'], ['community.html', 'Δουλειές μας']]],
+       ['Επικοινωνία', [['business/index.html#contact', 'Περιγραφή έργου'], ['community.html', 'Τα έργα μας']]],
        ['Για ιδιώτες', [['index.html', 'Δώρα & προσωποποίηση'], ['shop.html', 'Κατάστημα']]]]
     : [['Κατάστημα', [['shop.html', 'Όλα τα προϊόντα'], ['shop.html?category=personal', 'Ονόματα & μπρελόκ'], ['shop.html?category=home', 'Σπίτι & δώρα'], ['shop.html?category=lighting', 'Φωτισμός']]],
        ['Δημιούργησε', [['customizer.html', 'Στούντιο σχεδίασης'], ['services/3d-printing.html', 'Εκτύπωση δικού σου αρχείου']]],
-       ['Το εργαστήριο', [['index.html#scene-making', 'Πώς φτιάχνεται'], ['community.html', 'Δουλειές & κοινότητα'], ['contact.html', 'Επικοινωνία']]],
+       ['Το εργαστήριο', [['index.html#scene-making', 'Πώς φτιάχνεται'], ['community.html', 'Τα έργα μας'], ['contact.html', 'Επικοινωνία']]],
        ['Βοήθεια', [['contact.html#faq', 'Συχνές ερωτήσεις'], ['contact.html', 'Ζήτησε προσφορά']]]];
   return `<footer class="site-footer on-dark">
   <div class="container">
