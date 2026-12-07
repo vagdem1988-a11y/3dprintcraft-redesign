@@ -1,6 +1,7 @@
 // Everything every page needs, with no 3D: navigation, progress bar, reveals, the request list,
 // shop filters and the contact-page summary. Loaded on every page; ~6 KB minified.
 import { siteUrl, reducedMotion } from './lib/env.js';
+import { startFaviconSpin } from './lib/favicon-spin.js';
 import catalogue from '../../data/products.json';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -198,3 +199,6 @@ $$('[data-demo-form]').forEach(form => form.addEventListener('submit', e => {
   form.replaceWith(done);
   done.focus();
 }));
+
+/* ---------- Tab icon: the 3D badge turns once every few seconds ---------- */
+startFaviconSpin();

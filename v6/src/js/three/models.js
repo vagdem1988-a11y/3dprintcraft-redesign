@@ -71,7 +71,11 @@ async function keychain(o, clip) {
   const ringR = 0.27 * k;
   const ring = mesh(new THREE.TorusGeometry(ringR, 0.022 * k, 10, 64), ownFilament('metal', { finish: 'metal' }));
   ring.rotation.set(Math.PI / 2, 0.35, 0);
-  ring.position.set(tabX - ringR + holeR * 0.4, 0, baseD / 2);
+  // Thread the ring THROUGH the hole: find where the tilted ring's wire crosses the keychain
+  // (its local point at angle 0, where the wire runs straight through the base) and move the
+  // ring so that point sits in the hole, resting slightly against the hole's outer edge.
+  const crossing = new THREE.Vector3(ringR, 0, 0).applyEuler(ring.rotation);
+  ring.position.set(tabX - holeR * 0.3, 0, baseD / 2).sub(crossing);
 
   inner.add(base, letters, ring);
   const group = new THREE.Group(); group.add(inner);

@@ -8,6 +8,7 @@
     "fonts": "node tools/make-typefaces.mjs",
     "images": "node tools/optimize-images.mjs",
     "renders": "node tools/render-models.mjs",
+    "favicon": "node tools/render-favicon.mjs",
     "build": "node tools/build.mjs",
     "check": "node tools/check.mjs",
     "test": "node tools/test-browser.mjs",

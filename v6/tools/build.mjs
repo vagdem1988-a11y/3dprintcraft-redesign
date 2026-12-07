@@ -168,7 +168,7 @@ function head(file, html) {
   const noindex = /<meta name="robots" content="noindex/.test(html);
   const ogImage = html.match(/<!-- og:image (\S+) -->/)?.[1] ?? 'assets/img/og-default.jpg';
   return `<meta name="theme-color" content="#252831">
-  <link rel="icon" href="${r}favicon.png" type="image/png">
+  <link rel="icon" href="${r}favicon.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="${r}assets/img/apple-touch-icon.png">
   ${noindex ? '' : `<link rel="canonical" href="${cleanUrl(file)}">`}
   <meta property="og:site_name" content="3DPrintCraft">
