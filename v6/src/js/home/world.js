@@ -409,6 +409,7 @@ export async function startWorld() {
       photos.push(slot);
       photoCard(`assets/img/photos/${name}-640.webp`, texW).then(({ texture, aspect }) => {
         const mat = new THREE.MeshBasicMaterial({ map: texture, transparent: true, toneMapped: false, alphaTest: 0.02 });
+        slot.aspect = aspect; // width ÷ height, so each frame can keep the whole photo inside the stage
         slot.mesh = new THREE.Mesh(new THREE.PlaneGeometry(aspect, 1), mat); // 1 unit tall; scaled each frame
         const sMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false });
         // The shadow texture's rectangle fills 75% × 77.5% of it: size the plane so that equals the card.
@@ -629,15 +630,21 @@ export async function startWorld() {
         const d = ph.depth;
         // Slower than the page (speed < 1), so the photos read as being behind it.
         const sy = H * 1.3 - THREE.MathUtils.euclideanModulo(ph.fy * cycle + scrolled * d.speed + (motion ? t * 8 * d.speed : 0), cycle);
-        worldAtScreen(sL + ph.fx * sW, sy, d.z, ph.mesh.position);
-        const h = cardPx * d.s * (2 * camera.position.distanceTo(ph.mesh.position) * tanHalf) / H;
+        // Size on screen, then place by the edges: the whole photo stays inside the stage, never
+        // off the phone's edge or under the cards beside it on desktop.
+        const hPx = cardPx * d.s, wPx = hPx * ph.aspect;
+        worldAtScreen(sL + wPx / 2 + ph.fx * Math.max(0, sW - wPx), sy, d.z, ph.mesh.position);
+        const h = hPx * (2 * camera.position.distanceTo(ph.mesh.position) * tanHalf) / H;
         ph.mesh.scale.set(h, h, 1);
         ph.mesh.rotation.set(0, 0, ((ph.phase * 7) % 1 - 0.5) * 0.12 + (motion ? Math.sin(t * 0.3 + ph.phase) * 0.02 : 0));
         ph.shadow.scale.copy(ph.mesh.scale);
         ph.shadow.rotation.copy(ph.mesh.rotation);
         ph.shadow.position.set(ph.mesh.position.x + h * 0.04, ph.mesh.position.y - h * 0.07, d.z - 0.05);
-        // Fade out above the stage's top edge: the header (desktop) and the heading (phones) are there.
-        const fade = clamp((sy - (sTop - cardPx * 0.5)) / (cardPx * 0.6));
+        // Fade out by the photo's TOP edge, gone the moment it reaches the stage's top: the header
+        // (desktop) and the heading and hint line (phones) sit just above, and must stay clear.
+        // Mirrored at the bottom, by the BOTTOM edge: on phones the cards follow the stage band, and
+        // a photo drifting behind them would show in the gaps between cards.
+        const fade = Math.min(clamp((sy - hPx / 2 - sTop) / (hPx * 0.5)), clamp((sTop + sH - (sy + hPx / 2)) / (hPx * 0.5)));
         ph.mesh.material.opacity = ph.shadow.material.opacity = cur.universe * fade;
         ph.mesh.visible = ph.shadow.visible = fade > 0.01;
       }
