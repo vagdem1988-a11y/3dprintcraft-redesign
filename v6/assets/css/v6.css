@@ -410,6 +410,15 @@ html:not(.webgl) .making, .no-world .making { background: var(--graphite); }
   .making-card:first-child img { aspect-ratio: auto; flex: 1; min-height: 0; height: 100%; }
 }
 
+/* The loop between the two sides (src/js/lib/continuation.js): past one homepage's footer the
+   other side carries on. Opaque, so the homepage's fixed 3D canvas never shows through. */
+.continuation { position: relative; z-index: 1; background: var(--stone); }
+.continuation__bridge { background: var(--cobalt); color: var(--white); padding: var(--s6) 0; }
+.continuation__bridge .eyebrow { color: var(--white); }
+.continuation__bridge .eyebrow::before { background: var(--white); }
+.continuation__label { font: 750 clamp(2.2rem, 7vw, 5rem)/1 var(--font-display); letter-spacing: -.035em; margin: 12px 0 0; }
+.continuation__collection .rail { margin-top: var(--s4); }
+
 /* Scene 06 — closing loop */
 .closing .scene__inner { align-content: center; text-align: left; }
 .closing-title { font-size: clamp(3rem, 1rem + 9vw, 9rem); }

@@ -7,14 +7,15 @@ Last updated: 7 December 2026.
 
 - The live site is untouched. Nothing in this repo is deployed.
 - `v6/` holds the V6 "Infinite Workshop" build: a static site with a 3D homepage, shop, 7 product pages, Custom Studio, and B2B pages.
-- Last full run: static checks passed; browser tests **116 passed, 0 failed** (`v6/TEST-REPORT.md`).
+- Last full run: static checks passed; browser tests **118 passed, 0 failed** (`v6/TEST-REPORT.md`).
 - The name keychain now has a one-piece, rounded base (the owner's request on 6 Dec), and its ring threads the hole (7 Dec).
 - Favicon and header logo: the round badge only, as a 3D coin; the tab icon turns once every 12 s (7 Dec).
 - Copy is Greek throughout; hero reads «Οι ιδέες παίρνουν μορφή.» (7 Dec).
 - SEO pass done with the seo-audit skill: titles, descriptions, Twitter tags, Service schema (7 Dec).
 - Header: «Για ιδιώτες / Για επιχειρήσεις» switch under it; Instagram and TikTok icons beside the e-shop button; «Τα έργα μας» (7 Dec).
 - Making section (05): captions under the photos; new printer drawn inside its own window, never cropped (7 Dec).
-- **In progress (7 Dec):** collection (04) with real photos in 3D and the NFC stand turning; the footer loop into the business page. Both are decided in `DECISIONS.md` but not built yet.
+- Collection (04) scrolls vertically: sticky 3D stage with the NFC stand turning and portfolio photos rising; cards in a column beside it (7 Dec).
+- Footer loop: past the consumer footer the business homepage carries on (address `/business/`), and past the business footer the consumer cards carry on (7 Dec).
 - GitHub repo: `vagdem1988-a11y/3dprintcraft-redesign` (already existed, set as `origin`).
 
 ## Waiting on the owner
