@@ -321,48 +321,55 @@ ul { margin: 0; padding: 0; }
 .custom-steps li.is-active { border-color: var(--graphite); color: var(--graphite); background: var(--white); }
 .custom-steps li strong { display: block; color: var(--graphite); font-family: var(--font-display); font-size: 1.1rem; letter-spacing: -.02em; }
 
-/* Scene 04 — product universe rail */
-/* clip, not hidden: hides the pinned rail's off-screen cards without creating a scroll box,
-   so the pin, position: sticky and the cards' hover lift all keep working. */
-.universe { position: relative; overflow-x: clip; }
-.universe__head { padding-top: calc(var(--header-h) + 24px); }
-.rail-wrap { position: relative; }
-.rail {
-  display: flex; gap: var(--s2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-  padding: var(--s4) var(--gutter) var(--s5); margin-inline: calc(-1 * var(--gutter));
-  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
-}
-.rail::-webkit-scrollbar { display: none; }
+/* Scene 04 — the collection. Vertical on every screen (owner, 7 Dec 2026).
+   The stage is an empty window onto the 3D canvas: the NFC stand turns in it and the portfolio
+   photos rise behind it. Desktop: the stage sticks on the left while the cards scroll up on the
+   right. Phones: heading, stage, then the cards. Without 3D there is no stage, only the cards. */
+.universe { position: relative; overflow-x: clip; padding-bottom: var(--s6); }
+.collection { display: grid; gap: var(--s3); grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--header-h) + 24px); }
+.universe__head { display: grid; gap: 12px; }
+.rail-hint { color: var(--muted); font-size: var(--step--1); margin: 0; }
+.collection__stage { display: none; }
+.webgl .collection__stage { display: block; height: 44svh; min-height: 280px; }
+/* The cards choose their layout from the width the list actually gets (a container query), not the
+   window: compact rows in a narrow list (phones, the 960–1279px desktop column), full cards two or
+   more to a row in a wide one. */
+.rail { container-type: inline-size; display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.collection__all { justify-self: start; }
 .rail-card {
-  flex: 0 0 min(78vw, 340px); scroll-snap-align: start; position: relative;
-  display: grid; grid-template-rows: auto 1fr; border-radius: var(--radius-lg); overflow: hidden;
+  position: relative; display: grid; grid-template-columns: 38% minmax(0, 1fr); border-radius: var(--radius-lg); overflow: hidden;
   background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   border: 1px solid rgb(37 40 49 / .08); text-decoration: none; transition: transform .45s var(--ease), border-color .3s, box-shadow .45s var(--ease);
 }
-.rail-card:hover, .rail-card:focus-visible, .rail-card.is-active { transform: translateY(-6px); border-color: var(--graphite); box-shadow: var(--shadow); }
-.rail-card__media { aspect-ratio: 4 / 3; background: var(--stone-2); position: relative; overflow: hidden; }
+.rail-card:hover, .rail-card:focus-visible { transform: translateY(-6px); border-color: var(--graphite); box-shadow: var(--shadow); }
+.rail-card__media { aspect-ratio: 1 / 1; background: var(--stone-2); position: relative; overflow: hidden; }
 .rail-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .rail-card:hover .rail-card__media img { transform: scale(1.04); }
-.rail-card__body { padding: var(--s3); display: grid; gap: 8px; align-content: start; }
-.rail-card__body h3 { font-size: 1.45rem; }
-.rail-card__body p { color: var(--muted); font-size: .95rem; }
-.rail-card__num { position: absolute; top: 14px; left: 14px; font: 700 .75rem/1 var(--font-body); letter-spacing: .12em; padding: 6px 10px; border-radius: 99px; background: var(--graphite); color: var(--stone); }
-.rail-card__go { font-weight: 600; color: var(--cobalt); margin-top: 4px; }
-.rail-hint { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); color: var(--muted); font-size: var(--step--1); }
-.rail-controls { display: flex; gap: 8px; }
+.rail-card__body { padding: 14px 16px; display: grid; gap: 6px; align-content: center; }
+.rail-card__body h3 { font-size: 1.15rem; }
+.rail-card__body p { color: var(--muted); font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.rail-card__num { position: absolute; top: 10px; left: 10px; font: 700 .7rem/1 var(--font-body); letter-spacing: .12em; padding: 5px 8px; border-radius: 99px; background: var(--graphite); color: var(--stone); }
+.rail-card__go { font-weight: 600; color: var(--cobalt); font-size: .92rem; }
+/* The «3D προεπισκόπηση» label stays on every size: a render must never pass for a photo. */
+.rail-card .media-note { left: 6px; right: 6px; bottom: 6px; padding: 4px 6px; font-size: .62rem; text-align: center; }
 .icon-btn { width: 48px; height: 48px; display: inline-grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--stone-3); background: var(--white); cursor: pointer; font-size: 1.2rem; }
 .icon-btn:hover { border-color: var(--graphite); }
-@media (min-width: 960px) {
-  /* Desktop: the rail is pinned and driven by vertical scroll (GSAP). Phones keep native swipe. */
-  .universe.is-pinned .rail { overflow: visible; scroll-snap-type: none; }
-  .universe.is-pinned .rail-controls { display: none; }
-  .rail-card { flex-basis: 360px; }
+@container (min-width: 616px) {
+  /* Room for two cards a row: full cards, photo on top. */
+  .rail-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .rail-card__media { aspect-ratio: 4 / 3; }
+  .rail-card__body { padding: var(--s3); gap: 8px; align-content: start; }
+  .rail-card__body h3 { font-size: 1.35rem; }
+  .rail-card__body p { font-size: .95rem; -webkit-line-clamp: unset; }
+  .rail-card .media-note { left: 12px; right: auto; bottom: 12px; padding: 5px 10px; font-size: .72rem; }
 }
-
-/* Space where the floating 3D products sit, above the rail. Only when 3D runs. */
-.universe__space { display: none; }
-.webgl .universe__space { display: block; height: 38svh; }
-@media (min-width: 960px) { .webgl .universe__space { height: 34svh; } .universe { min-height: 100svh; } }
+@media (min-width: 960px) {
+  .webgl .collection { grid-template-columns: 5fr 6fr; column-gap: var(--s5); grid-template-areas: "stage head" "stage list" "stage all"; align-items: start; }
+  .webgl .universe__head { grid-area: head; }
+  .webgl .rail { grid-area: list; }
+  .webgl .collection__all { grid-area: all; }
+  .webgl .collection__stage { grid-area: stage; position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); min-height: 0; }
+}
 
 /* Scene 05 — making.
    The copy sits on solid graphite panels (always readable); between them the print stage is a

@@ -144,32 +144,25 @@
   </section>
 
   <!-- ============ SCENE 04 — PRODUCT UNIVERSE ============ -->
+  <!-- Vertical on every screen (owner, 7 Dec). Desktop: the 3D stage stays put on the left while
+       the cards scroll up on the right. Phones: heading, the stage, then the cards in one column. -->
   <section class="scene universe" id="scene-universe" aria-labelledby="universe-title">
-    <div class="container universe__head">
-      <p class="scene__index"><b>04</b> Η συλλογή</p>
-      <div class="btn-row" style="justify-content:space-between;align-items:end">
+    <div class="container collection">
+      <div class="universe__head">
+        <p class="scene__index"><b>04</b> Η συλλογή</p>
         <h2 class="h2" id="universe-title" style="max-width:14ch">Μικρά αντικείμενα. Ένα σύμπαν επιλογών.</h2>
-        <a class="text-link" href="shop.html">Όλο το κατάστημα →</a>
+        <p class="rail-hint">Κάθε κάρτα οδηγεί στη σελίδα του προϊόντος.</p>
       </div>
-    </div>
-    <div class="universe__space" aria-hidden="true"></div>
-    <div class="container rail-wrap">
-      <div class="rail-hint">
-        <span>Κάθε κάρτα οδηγεί στη σελίδα του προϊόντος.</span>
-        <div class="rail-controls">
-          <button class="icon-btn" type="button" data-rail-step="-1" aria-label="Προηγούμενο προϊόν">←</button>
-          <button class="icon-btn" type="button" data-rail-step="1" aria-label="Επόμενο προϊόν">→</button>
-        </div>
-      </div>
+      <div class="collection__stage" aria-hidden="true"></div>
       <div class="rail">
 <!-- @rail -->
 <a class="rail-card" href="./products/personalized-keychain.html" data-rail-card data-model="keychain" data-model-options="{&quot;text&quot;:&quot;ΖΩΗ&quot;,&quot;base&quot;:&quot;black&quot;,&quot;letters&quot;:&quot;lilac&quot;}">
-  <div class="rail-card__media"><img src="./assets/img/photos/15-zeta-heart-keychain-01-1200.webp" srcset="./assets/img/photos/15-zeta-heart-keychain-01-640.webp 640w, ./assets/img/photos/15-zeta-heart-keychain-01-1200.webp 1200w" sizes="(min-width: 960px) 360px, 78vw" width="1744" height="2336" alt="Μπρελόκ ZETA με λιλά γράμματα πάνω σε μαύρη βάση και μεταλλικό κρίκο" loading="lazy" decoding="async"></div>
+  <div class="rail-card__media"><img src="./assets/img/photos/15-zeta-heart-keychain-01-1200.webp" srcset="./assets/img/photos/15-zeta-heart-keychain-01-640.webp 640w, ./assets/img/photos/15-zeta-heart-keychain-01-1200.webp 1200w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="1744" height="2336" alt="Μπρελόκ ZETA με λιλά γράμματα πάνω σε μαύρη βάση και μεταλλικό κρίκο" loading="lazy" decoding="async"></div>
   <span class="rail-card__num">01</span>
   <div class="rail-card__body"><h3>Μπρελόκ με όνομα</h3><p>Δύο στρώσεις: μια βάση που ακολουθεί το περίγραμμα των γραμμάτων και τα γράμματα από πάνω, σε δεύτερο χρώμα.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
 </a>
 <a class="rail-card" href="./products/layered-crest.html" data-rail-card data-model="crest" data-model-options="{&quot;text&quot;:&quot;Κ·Μ&quot;,&quot;base&quot;:&quot;graphite&quot;,&quot;letters&quot;:&quot;stone&quot;,&quot;accent&quot;:&quot;cobalt&quot;}">
-  <div class="rail-card__media"><img src="./assets/img/photos/12-logo-bag-tag-07-640.webp" srcset="./assets/img/photos/12-logo-bag-tag-07-640.webp 640w" sizes="(min-width: 960px) 360px, 78vw" width="1178" height="1584" alt="Λεπτομέρεια πολυεπίπεδης ετικέτας: μπλε, λευκή και μαύρη στρώση" loading="lazy" decoding="async"></div>
+  <div class="rail-card__media"><img src="./assets/img/photos/12-logo-bag-tag-07-640.webp" srcset="./assets/img/photos/12-logo-bag-tag-07-640.webp 640w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="1178" height="1584" alt="Λεπτομέρεια πολυεπίπεδης ετικέτας: μπλε, λευκή και μαύρη στρώση" loading="lazy" decoding="async"></div>
   <span class="rail-card__num">02</span>
   <div class="rail-card__body"><h3>Πολυεπίπεδο έμβλημα</h3><p>Ασπίδα σε τρεις στρώσεις — περίγραμμα, σώμα, κεντρικό πάνελ — με αρχικά ή σύντομο μήνυμα.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
 </a>
@@ -184,12 +177,12 @@
   <div class="rail-card__body"><h3>Αψίδα με όνομα</h3><p>Αψιδωτό πλαίσιο με βάθος, για πόρτα, είσοδο ή ράφι.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
 </a>
 <a class="rail-card" href="./products/coaster-set.html" data-rail-card data-model="coaster" data-model-options="{&quot;base&quot;:&quot;stone&quot;,&quot;accent&quot;:&quot;black&quot;}">
-  <div class="rail-card__media"><img src="./assets/img/photos/03-mannequin-coasters-640.webp" srcset="./assets/img/photos/03-mannequin-coasters-640.webp 640w" sizes="(min-width: 960px) 360px, 78vw" width="900" height="1188" alt="Στοίβα από λευκά σουβέρ με μαύρο σχέδιο χειλιών μέσα σε μαύρη στρογγυλή βάση" loading="lazy" decoding="async"></div>
+  <div class="rail-card__media"><img src="./assets/img/photos/03-mannequin-coasters-640.webp" srcset="./assets/img/photos/03-mannequin-coasters-640.webp 640w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="900" height="1188" alt="Στοίβα από λευκά σουβέρ με μαύρο σχέδιο χειλιών μέσα σε μαύρη στρογγυλή βάση" loading="lazy" decoding="async"></div>
   <span class="rail-card__num">05</span>
   <div class="rail-card__body"><h3>Σετ σουβέρ με βάση</h3><p>Στοίβα σουβέρ σε ανοιχτή βάση, με ανάγλυφο σχέδιο ή λογότυπο σε δεύτερο χρώμα.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
 </a>
 <a class="rail-card" href="./products/pendant-lamp.html" data-rail-card data-model="pendant" data-model-options="{&quot;base&quot;:&quot;translucent&quot;}">
-  <div class="rail-card__media"><img src="./assets/img/photos/04-pendant-lamp-warm-640.webp" srcset="./assets/img/photos/04-pendant-lamp-warm-640.webp 640w" sizes="(min-width: 960px) 360px, 78vw" width="872" height="760" alt="Αναμμένο κρεμαστό φωτιστικό σε κωνικό σχήμα με ζεστό φως που περνάει από τις στρώσεις" loading="lazy" decoding="async"></div>
+  <div class="rail-card__media"><img src="./assets/img/photos/04-pendant-lamp-warm-640.webp" srcset="./assets/img/photos/04-pendant-lamp-warm-640.webp 640w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="872" height="760" alt="Αναμμένο κρεμαστό φωτιστικό σε κωνικό σχήμα με ζεστό φως που περνάει από τις στρώσεις" loading="lazy" decoding="async"></div>
   <span class="rail-card__num">06</span>
   <div class="rail-card__body"><h3>Κρεμαστό φωτιστικό</h3><p>Ημιδιάφανο καπέλο φωτιστικού: όταν ανάβει, οι στρώσεις της εκτύπωσης γίνονται το σχέδιο.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
 </a>
@@ -199,17 +192,18 @@
   <div class="rail-card__body"><h3>Φωτιστικό λιθοφάνειας</h3><p>Η φωτογραφία σου τυπωμένη σε ανάγλυφο: σκοτεινή όταν είναι σβηστό, εμφανίζεται όταν ανάβει.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
 </a>
 <a class="rail-card" href="./products/rose-bear.html" data-rail-card>
-  <div class="rail-card__media"><img src="./assets/img/photos/28-rose-bear-gift-640.webp" srcset="./assets/img/photos/28-rose-bear-gift-640.webp 640w" sizes="(min-width: 960px) 360px, 78vw" width="922" height="1152" alt="Κόκκινο αρκουδάκι φτιαγμένο από μικρά τυπωμένα τριαντάφυλλα, σε κουτί με κόκκινη κορδέλα" loading="lazy" decoding="async"></div>
+  <div class="rail-card__media"><img src="./assets/img/photos/28-rose-bear-gift-640.webp" srcset="./assets/img/photos/28-rose-bear-gift-640.webp 640w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="922" height="1152" alt="Κόκκινο αρκουδάκι φτιαγμένο από μικρά τυπωμένα τριαντάφυλλα, σε κουτί με κόκκινη κορδέλα" loading="lazy" decoding="async"></div>
   <span class="rail-card__num">08</span>
   <div class="rail-card__body"><h3>Αρκουδάκι από τριαντάφυλλα</h3><p>Ένα αρκουδάκι από εκατοντάδες μικρά τριαντάφυλλα, σε κουτί δώρου.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
 </a>
 <a class="rail-card" href="./products/love-hearts.html" data-rail-card>
-  <div class="rail-card__media"><img src="./assets/img/photos/27-love-hearts-decor-640.webp" srcset="./assets/img/photos/27-love-hearts-decor-640.webp 640w" sizes="(min-width: 960px) 360px, 78vw" width="922" height="1152" alt="Κόκκινες τυπωμένες καρδιές και η λέξη Love σε γραφή, πάνω σε ροζ φόντο με τριαντάφυλλα" loading="lazy" decoding="async"></div>
+  <div class="rail-card__media"><img src="./assets/img/photos/27-love-hearts-decor-640.webp" srcset="./assets/img/photos/27-love-hearts-decor-640.webp 640w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="922" height="1152" alt="Κόκκινες τυπωμένες καρδιές και η λέξη Love σε γραφή, πάνω σε ροζ φόντο με τριαντάφυλλα" loading="lazy" decoding="async"></div>
   <span class="rail-card__num">09</span>
   <div class="rail-card__body"><h3>Διακοσμητικές καρδιές</h3><p>Καρδιές και καλλιγραφικές λέξεις για τραπέζι, κουτί δώρου ή εκδήλωση.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
 </a>
 <!-- /@rail -->
       </div>
+      <a class="text-link collection__all" href="shop.html">Όλο το κατάστημα →</a>
     </div>
   </section>
 

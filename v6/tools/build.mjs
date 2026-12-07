@@ -237,7 +237,8 @@ function shopGrid(r) {
 }
 function rail(r) {
   return catalogue.products.map((p, i) => {
-    const media = productMedia(p, r, '(min-width: 960px) 360px, 78vw');
+    // Card widths: phones 38% of the row, tablets half the row, desktop a column of the right half.
+    const media = productMedia(p, r, '(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw');
     const opts = p.model ? ` data-model="${p.model}" data-model-options="${esc(JSON.stringify(p.modelOptions || {}))}"` : '';
     return `<a class="rail-card" href="${r}products/${p.slug}.html" data-rail-card${opts}>
   <div class="rail-card__media">${media.html}${media.kind === 'render' ? '<span class="media-note">3D προεπισκόπηση</span>' : ''}</div>

@@ -88,19 +88,16 @@ const PORTFOLIO = [
   '28-rose-bear-gift', '12-logo-bag-tag-02', '24-ntivanaki-nfc-stand', '21-minifox-keychain',
   '05-pendant-lamp-white-01', '18-artichoke-coffee-keychain', '23-mannequin-bobiras-coaster', '29-retro-console-keychain',
 ];
-// Six lanes at different depths and heights (y is relative to the band's centre). Far lanes hold
-// bigger cards so they still read, and drift slower: that difference in speed is the depth.
-// Kept within the band (measured at 1440 × 900): higher lanes ran behind the heading, lower ones
-// behind the hint line above the rail, and text over a photo is hard to read.
-const LANES = [
-  { z: -1.2, y: 0.35, h: 1.5, dx: 0 },
-  { z: -4.5, y: -0.75, h: 1.7, dx: 0.6 },
-  { z: -2.6, y: 0.75, h: 1.4, dx: -0.4 },
-  { z: -7.0, y: -0.1, h: 2.0, dx: 0.3 },
-  { z: -1.8, y: -0.55, h: 1.3, dx: -0.2 },
-  { z: -5.5, y: 0.9, h: 1.7, dx: 0.5 },
+// The photos rise through the stage as the page scrolls down, slower than the page itself, so they
+// read as being behind it. Three depths: the farther a card, the smaller and slower it is.
+// Positions are in screen terms (fraction of the stage's width, phase in the vertical cycle), so the
+// same layout works in a tall desktop column and a short phone band.
+const DEPTHS = [
+  { z: -1.0, s: 1.0, speed: 0.55 },
+  { z: -3.2, s: 0.8, speed: 0.38 },
+  { z: -6.0, s: 0.66, speed: 0.24 },
 ];
-const PHOTO_GAP = 2.3; // world units between neighbouring cards along the strip
+const FX = [0.14, 0.84, 0.46, 0.9, 0.22, 0.64, 0.06, 0.74, 0.36, 0.96, 0.16, 0.56];
 
 // A photo with rounded corners, as a texture. Resolves with its aspect ratio.
 function photoCard(url, texW) {
@@ -392,13 +389,13 @@ export async function startWorld() {
   }
 
   /* --- The collection (Scene 04), built when the visitor gets close ---
-     Real portfolio photos float as cards at three depths and drift past as you scroll; the one
-     3D object, an NFC review stand, turns with the scroll inside the band above the product rail. */
+     Real portfolio photos rise through the stage at three depths as you scroll down; the one 3D
+     object, an NFC review stand, turns with the scroll in the middle of the stage. On desktop the
+     stage is sticky, so the stand stays put while the product cards scroll past it. */
   const universe = new THREE.Group();
   scene.add(universe);
-  const railCards = [...document.querySelectorAll('[data-rail-card]')];
-  const bandEl = document.querySelector('.universe__space');
-  const photos = [];          // { mesh, shadow, x, y, z, h, phase }
+  const stageBox = document.querySelector('.collection__stage');
+  const photos = [];          // { depth, fx, fy, phase, mesh, shadow }
   const nfcHolder = new THREE.Group();
   universe.add(nfcHolder);
   let nfcHeight = 1;
@@ -408,15 +405,14 @@ export async function startWorld() {
     const shadowTex = cardShadow();
     const texW = renderer.userData.tier === 'low' ? 384 : 512;
     PORTFOLIO.forEach((name, i) => {
-      const lane = LANES[i % LANES.length];
-      const slot = { x: i * PHOTO_GAP + lane.dx, y: lane.y, z: lane.z, h: lane.h, phase: i * 1.7, mesh: null, shadow: null };
+      const slot = { depth: DEPTHS[i % DEPTHS.length], fx: FX[i % FX.length], fy: i / PORTFOLIO.length, phase: i * 1.7, mesh: null, shadow: null };
       photos.push(slot);
       photoCard(`assets/img/photos/${name}-640.webp`, texW).then(({ texture, aspect }) => {
         const mat = new THREE.MeshBasicMaterial({ map: texture, transparent: true, toneMapped: false, alphaTest: 0.02 });
-        slot.mesh = new THREE.Mesh(new THREE.PlaneGeometry(slot.h * aspect, slot.h), mat);
+        slot.mesh = new THREE.Mesh(new THREE.PlaneGeometry(aspect, 1), mat); // 1 unit tall; scaled each frame
         const sMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false });
         // The shadow texture's rectangle fills 75% × 77.5% of it: size the plane so that equals the card.
-        slot.shadow = new THREE.Mesh(new THREE.PlaneGeometry(slot.h * aspect / 0.75, slot.h / 0.775), sMat);
+        slot.shadow = new THREE.Mesh(new THREE.PlaneGeometry(aspect / 0.75, 1 / 0.775), sMat);
         universe.add(slot.shadow, slot.mesh);
       }).catch(() => {}); // a missing photo leaves a gap, never an error
     });
@@ -483,16 +479,11 @@ export async function startWorld() {
     customLis.forEach((li, i) => li.classList.toggle('is-active', i === step));
     showCustom(step);
   }
-  function markActive() {
-    const n = railCards.length;
-    const idx = Math.round(p.uni * (n - 1));
-    railCards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
-  }
   const hudLayer = document.querySelector('[data-print-layer]');
   const hudPct = document.querySelector('[data-print-pct]');
 
   /* ---------------- Scroll → progress ---------------- */
-  const p = { toLayers: 0, layers: 0, toCustom: 0, custom: 0, toUniverse: 0, uni: 0, uniV: 0, toMaking: 0, making: 0, toLoop: 0 };
+  const p = { toLayers: 0, layers: 0, toCustom: 0, custom: 0, toUniverse: 0, uniV: 0, toMaking: 0, making: 0, toLoop: 0 };
   const motion = !reducedMotion();
   const q = v => (motion ? v : v > 0.5 ? 1 : 0); // reduced motion: jump between key poses, never glide
   const track = (sel, start, end, key, extra = {}) => ScrollTrigger.create({ trigger: sel, start, end, ...extra, onUpdate: s => { p[key] = q(s.progress); extra.onUpdate?.(s); }, onRefresh: s => { p[key] = q(s.progress); } });
@@ -502,35 +493,10 @@ export async function startWorld() {
   track('#scene-custom', 'top bottom', 'top top', 'toCustom', { onUpdate: s => { if (s.progress > 0.2) buildUniverse(); } });
   track('#scene-custom', 'top top', 'bottom bottom', 'custom', { onUpdate: s => setCustomStep(Math.min(2, Math.floor(s.progress * 3))) });
   track('#scene-universe', 'top bottom', 'top top', 'toUniverse', { onUpdate: s => { buildUniverse(); if (s.progress > 0.5) ensurePrinter(); } });
-  // Vertical progress through the whole collection, phones included (there the rail is a swipe):
-  // it drives the photo drift and the NFC stand's turn.
-  track('#scene-universe', 'top bottom', 'bottom top', 'uniV');
-
-  // Product rail: pinned and driven by vertical scroll on desktop; native swipe on phones.
-  const universeEl = document.querySelector('#scene-universe');
-  const rail = universeEl.querySelector('.rail');
-  const mm = gsap.matchMedia();
-  mm.add({ desktop: '(min-width: 960px)', motion: '(prefers-reduced-motion: no-preference)' }, ctx => {
-    if (ctx.conditions.desktop && ctx.conditions.motion) {
-      universeEl.classList.add('is-pinned');
-      const distance = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
-      const tween = gsap.to(rail, { x: () => -distance(), ease: 'none' });
-      const st = ScrollTrigger.create({
-        trigger: universeEl, start: 'top top', end: () => `+=${distance() + innerHeight * 0.3}`, pin: true, scrub: 0.6,
-        animation: tween, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: s => { p.uni = s.progress; markActive(); },
-      });
-      // This pin is (re)created whenever the window crosses 960px (a tablet turned sideways), so it
-      // ends up last in ScrollTrigger's list. Put the list back in page order, or the triggers below
-      // measure before the pin's extra height exists and the 3D shows the wrong scene.
-      ScrollTrigger.sort();
-      return () => { universeEl.classList.remove('is-pinned'); st.kill(); tween.kill(); gsap.set(rail, { clearProps: 'x' }); };
-    }
-    const onRail = () => { p.uni = rail.scrollLeft / Math.max(1, rail.scrollWidth - rail.clientWidth); markActive(); };
-    rail.addEventListener('scroll', onRail, { passive: true });
-    onRail();
-    return () => rail.removeEventListener('scroll', onRail);
-  });
+  // Progress through the whole collection, from its top entering to its bottom leaving. It drives
+  // the photos' rise and the NFC stand's turn. The collection scrolls vertically on every screen
+  // (owner, 7 Dec), so the page needs no pinned section here any more.
+  const uniST = track('#scene-universe', 'top bottom', 'bottom top', 'uniV');
 
   track('#scene-making', 'top bottom', 'top top', 'toMaking', { onUpdate: () => ensurePrinter() });
   track('#scene-making', 'top top', 'bottom bottom', 'making');
@@ -570,7 +536,7 @@ export async function startWorld() {
 
   /* ---------------- Frame ---------------- */
   // The world point on the plane z = zPlane that shows at screen pixel (px, py).
-  const ndc = V(), ray = V(), bandW = V();
+  const ndc = V(), ray = V();
   function worldAtScreen(px, py, zPlane, out) {
     ndc.set((px / W) * 2 - 1, 1 - (py / H) * 2, 0.5).unproject(camera);
     ray.subVectors(ndc, camera.position).normalize();
@@ -642,36 +608,44 @@ export async function startWorld() {
     customHolder.position.set(...cur.customPos);
     customHolder.rotation.set(0.08, -0.35 + (motion ? Math.sin(t * 0.5) * 0.25 : 0), 0);
 
-    // The collection: photos drift past, the NFC stand turns. Everything is placed relative to the
-    // band between the heading and the rail, so it moves with the section when the page scrolls.
+    // The collection: photos rise through the stage, the NFC stand turns in its middle. Both are
+    // placed from the stage's box on screen, so they follow it: still on desktop (the stage is
+    // sticky), scrolling with the band on phones.
     universe.visible = cur.universe > 0.01;
     if (universe.visible) {
       camera.updateMatrixWorld();
-      // Scroll arrives in wheel-sized steps; ease it so the drift and the turn stay smooth.
+      // Scroll arrives in wheel-sized steps; ease it so the rise and the turn stay smooth.
       spin = motion ? lerp(spin, p.uniV, 1 - Math.pow(0.004, dt)) : 0.35;
-      const band = bandEl?.getBoundingClientRect();
-      const bandH = band && band.height > 0 ? band.height : H * 0.35;
-      const bandY = band && band.height > 0 ? band.top + bandH / 2 : H * 0.45;
-      worldAtScreen(W / 2, bandY, 0, bandW);
-      const S = PORTFOLIO.length * PHOTO_GAP;
-      const drift = spin * S * 0.55 + (motion ? t * 0.06 : 0);
+      const st = stageBox?.getBoundingClientRect();
+      const ok = st && st.height > 0;
+      const sL = ok ? st.left : 0, sW = ok ? st.width : W;
+      const sTop = ok ? st.top : H * 0.3, sH = ok ? st.height : H * 0.4;
+      const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const scrolled = spin * Math.max(1, uniST.end - uniST.start); // px scrolled through the section
+      const cycle = H * 1.6;                 // one trip: from below the screen to above it
+      const cardPx = clamp(sW * 0.3, 90, 220); // a near card's height on screen
       for (const ph of photos) {
         if (!ph.mesh) continue;
-        const speed = 1 / (1 + -ph.z * 0.12); // far cards drift slower: parallax
-        const x = THREE.MathUtils.euclideanModulo(ph.x - drift * speed, S) - S / 2;
-        const y = bandW.y + ph.y + (motion ? Math.sin(t * 0.5 + ph.phase) * 0.06 : 0);
-        ph.mesh.position.set(x, y, ph.z);
-        ph.mesh.rotation.set(0, -x * 0.03, ((ph.phase * 7) % 1 - 0.5) * 0.1 + (motion ? Math.sin(t * 0.3 + ph.phase) * 0.02 : 0));
-        ph.shadow.position.set(x + 0.06, y - 0.12, ph.z - 0.05);
+        const d = ph.depth;
+        // Slower than the page (speed < 1), so the photos read as being behind it.
+        const sy = H * 1.3 - THREE.MathUtils.euclideanModulo(ph.fy * cycle + scrolled * d.speed + (motion ? t * 8 * d.speed : 0), cycle);
+        worldAtScreen(sL + ph.fx * sW, sy, d.z, ph.mesh.position);
+        const h = cardPx * d.s * (2 * camera.position.distanceTo(ph.mesh.position) * tanHalf) / H;
+        ph.mesh.scale.set(h, h, 1);
+        ph.mesh.rotation.set(0, 0, ((ph.phase * 7) % 1 - 0.5) * 0.12 + (motion ? Math.sin(t * 0.3 + ph.phase) * 0.02 : 0));
+        ph.shadow.scale.copy(ph.mesh.scale);
         ph.shadow.rotation.copy(ph.mesh.rotation);
-        ph.mesh.material.opacity = cur.universe;
-        ph.shadow.material.opacity = cur.universe;
+        ph.shadow.position.set(ph.mesh.position.x + h * 0.04, ph.mesh.position.y - h * 0.07, d.z - 0.05);
+        // Fade out above the stage's top edge: the header (desktop) and the heading (phones) are there.
+        const fade = clamp((sy - (sTop - cardPx * 0.5)) / (cardPx * 0.6));
+        ph.mesh.material.opacity = ph.shadow.material.opacity = cur.universe * fade;
+        ph.mesh.visible = ph.shadow.visible = fade > 0.01;
       }
-      // The stand fills ~80% of the band's height, in front of the photos, and turns 1¼ times
-      // across the section.
-      worldAtScreen(W / 2, bandY, 1.2, nfcHolder.position);
-      const perPx = (2 * camera.position.distanceTo(nfcHolder.position) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / H;
-      nfcHolder.scale.setScalar(Math.max(0.0001, (Math.min(bandH * 0.8, 340) * perPx / nfcHeight) * cur.universe));
+      // The stand: middle of the stage, in front of the photos, turning 1¼ times across the section.
+      worldAtScreen(sL + sW / 2, sTop + sH / 2, 1.2, nfcHolder.position);
+      const perPx = (2 * camera.position.distanceTo(nfcHolder.position) * tanHalf) / H;
+      const standPx = Math.min(sH * 0.55, sW * 0.7, 360);
+      nfcHolder.scale.setScalar(Math.max(0.0001, (standPx * perPx / nfcHeight) * cur.universe));
       nfcHolder.rotation.set(0.06, -0.9 + spin * Math.PI * 2.5 + (motion ? Math.sin(t * 0.6) * 0.05 : 0), 0);
     }
 

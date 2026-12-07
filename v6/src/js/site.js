@@ -2,6 +2,7 @@
 // shop filters and the contact-page summary. Loaded on every page; ~6 KB minified.
 import { siteUrl, reducedMotion } from './lib/env.js';
 import { startFaviconSpin } from './lib/favicon-spin.js';
+import { startContinuation } from './lib/continuation.js';
 import catalogue from '../../data/products.json';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -158,13 +159,6 @@ if (filterBtns.length) {
   apply(new URLSearchParams(location.search).get('category') || 'all', false);
 }
 
-/* ---------- Home: rail arrow buttons (phones and reduced motion) ---------- */
-const railEl = $('.rail');
-$$('[data-rail-step]').forEach(b => b.addEventListener('click', () => {
-  const card = railEl?.querySelector('.rail-card');
-  railEl?.scrollBy({ left: Number(b.dataset.railStep) * ((card?.offsetWidth || 300) + 16), behavior: reducedMotion() ? 'auto' : 'smooth' });
-}));
-
 /* ---------- Contact page: show what the visitor is asking about ---------- */
 const summary = $('[data-request-summary]');
 if (summary) {
@@ -189,7 +183,7 @@ if (summary) {
 }
 
 /* ---------- Demo forms: honest local confirmation, nothing leaves the browser ---------- */
-$$('[data-demo-form]').forEach(form => form.addEventListener('submit', e => {
+const bindDemoForm = form => form.addEventListener('submit', e => {
   e.preventDefault();
   if (!form.reportValidity()) return;
   const done = el('div', { className: 'confirmation', role: 'status', tabIndex: -1 },
@@ -198,7 +192,11 @@ $$('[data-demo-form]').forEach(form => form.addEventListener('submit', e => {
     el('a', { className: 'btn btn--dark', href: siteUrl('index.html').href, textContent: 'Πίσω στην αρχική' }));
   form.replaceWith(done);
   done.focus();
-}));
+});
+$$('[data-demo-form]').forEach(bindDemoForm);
+
+/* ---------- The loop between the two sides: the other homepage carries on below the footer ---------- */
+startContinuation({ bindForm: bindDemoForm });
 
 /* ---------- Tab icon: the 3D badge turns once every few seconds ---------- */
 startFaviconSpin();

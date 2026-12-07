@@ -141,14 +141,19 @@ async function flows() {
       expect(active >= 1, `active step ${active}`);
       return `step ${active + 1} active, ${await page.textContent('[data-custom-readout]')}`;
     });
-    await step('Scene 04 rail is pinned and moves on scroll (desktop)', async () => {
+    await step('Scene 04: the 3D stage stays put while the cards scroll up past it (desktop)', async () => {
       const top = await page.evaluate(() => document.getElementById('scene-universe').getBoundingClientRect().top + scrollY);
-      await scrollTo(page, top + 50); await settle(page, 800);
-      const x1 = await page.evaluate(() => document.querySelector('.rail').getBoundingClientRect().x + ' ' + getComputedStyle(document.querySelector('.rail')).transform);
-      await scrollTo(page, top + 1600); await settle(page, 1200);
-      const x2 = await page.evaluate(() => document.querySelector('.rail').getBoundingClientRect().x + ' ' + getComputedStyle(document.querySelector('.rail')).transform);
+      const read = () => page.evaluate(() => ({
+        stage: Math.round(document.querySelector('.collection__stage').getBoundingClientRect().top),
+        card: Math.round(document.querySelector('.rail-card').getBoundingClientRect().top),
+      }));
+      await scrollTo(page, top + 300); await settle(page, 800);
+      const a = await read();
+      await scrollTo(page, top + 900); await settle(page, 1200);
+      const b = await read();
       await page.screenshot({ path: path.join(SHOTS, '03-product-universe.png') });
-      expect(x1 !== x2, 'rail did not move');
+      expect(a.stage === b.stage && a.card - b.card > 500, `stage ${a.stage}→${b.stage}, first card ${a.card}→${b.card}`);
+      return `stage stays at ${b.stage}px; cards moved ${a.card - b.card}px`;
     });
     await step('Scene 05 print read-out runs', async () => {
       const top = await page.evaluate(() => document.getElementById('scene-making').offsetTop);
@@ -164,6 +169,21 @@ async function flows() {
       await settle(page, 800);
       const atEnd = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 4);
       expect(atEnd, 'wheel did not reach the bottom');
+    });
+    await step('Below the consumer footer the business homepage carries on, and the address follows', async () => {
+      await page.waitForSelector('.continuation #solutions', { timeout: 8000 });
+      const y = await page.evaluate(() => document.querySelector('.continuation #solutions').getBoundingClientRect().top + scrollY);
+      await scrollTo(page, y - 100); await settle(page, 600);
+      const r = await page.evaluate(() => ({
+        path: location.pathname, h1: document.querySelectorAll('h1').length,
+        biz: new URL(document.querySelector('.continuation a[href*="nfc-gadgets"]').href).pathname,
+        own: new URL(document.querySelector('.nav a').href).pathname, // a consumer link, resolved while the address is swapped
+      }));
+      await scrollTo(page, 0); await settle(page, 600);
+      const back = await page.evaluate(() => location.pathname);
+      expect(/\/business\/$/.test(r.path) && !/business/.test(back) && r.h1 === 1 && r.biz === '/business/services/nfc-gadgets.html' && !/business/.test(r.own),
+        JSON.stringify({ ...r, back }));
+      return `address ${r.path} inside, ${back} after scrolling up`;
     });
     await step('Loop link returns to the top and updates the URL hash', async () => {
       await page.click('#scene-loop a[href="#top"]');
@@ -228,15 +248,17 @@ async function flows() {
     await page.waitForFunction(() => document.documentElement.classList.contains('has-world'), null, { timeout: 20000 }).catch(() => {});
     await settle(page, 1500);
     await page.screenshot({ path: path.join(SHOTS, '02-home-mobile.png') });
-    await step('Rail scrolls sideways by itself on the phone (no pin)', async () => {
+    await step('Scene 04 scrolls vertically on the phone: cards stacked, nothing sideways', async () => {
       const top = await page.evaluate(() => document.getElementById('scene-universe').getBoundingClientRect().top + scrollY);
       await scrollTo(page, top); await settle(page, 600);
-      const pinned = await page.evaluate(() => document.querySelector('.universe').classList.contains('is-pinned'));
-      const before = await page.evaluate(() => document.querySelector('.rail').scrollLeft);
-      await page.evaluate(() => document.querySelector('.rail').scrollBy({ left: 400 }));
-      await settle(page, 600);
-      const after = await page.evaluate(() => document.querySelector('.rail').scrollLeft);
-      expect(!pinned && after > before, `pinned=${pinned} scrollLeft ${before}→${after}`);
+      const r = await page.evaluate(() => {
+        const rail = document.querySelector('.rail'), cards = [...rail.querySelectorAll('.rail-card')];
+        const a = cards[0].getBoundingClientRect(), b = cards[1].getBoundingClientRect();
+        return { sideways: rail.scrollWidth - rail.clientWidth, page: document.documentElement.scrollWidth - innerWidth, stacked: b.top >= a.bottom, h: Math.round(a.height) };
+      });
+      await page.screenshot({ path: path.join(SHOTS, '03-product-universe-mobile.png') });
+      expect(r.sideways <= 1 && r.page <= 0 && r.stacked, JSON.stringify(r));
+      return `cards stacked, ${r.h}px each, no sideways scroll`;
     });
     await step('Mobile menu opens, traps nothing, closes with Escape', async () => {
       await scrollTo(page, 0);
@@ -391,6 +413,21 @@ async function flows() {
     await step('Business pages carry no consumer request list', async () => {
       const n = await biz.page.locator('.list-trigger').count();
       expect(n === 0, `${n} list buttons`);
+    });
+    await step('Below the business footer the consumer collection carries on, and the address follows', async () => {
+      const { page: b } = biz;
+      await scrollTo(b, 1e6); await settle(b, 400);
+      await b.waitForSelector('.continuation .rail-card', { timeout: 8000 });
+      await b.evaluate(() => document.querySelector('.continuation .rail').scrollIntoView()); await settle(b, 600);
+      const r = await b.evaluate(() => ({
+        path: location.pathname, cards: document.querySelectorAll('.continuation .rail-card').length,
+        card: new URL(document.querySelector('.continuation .rail-card').href).pathname,
+        own: new URL(document.querySelector('.nav a').href).pathname, // a business link, resolved while the address is swapped
+      }));
+      await scrollTo(b, 0); await settle(b, 600);
+      const back = await b.evaluate(() => location.pathname);
+      expect(!/business/.test(r.path) && /business\/$|business\/index\.html$/.test(back) && r.cards >= 6 && /^\/products\//.test(r.card) && /^\/business\//.test(r.own), JSON.stringify({ ...r, back }));
+      return `address ${r.path} inside, ${back} after scrolling up; ${r.cards} cards`;
     });
     await biz.page.close();
     const nfc = await open(desktop, U('business/services/nfc-gadgets.html'));
