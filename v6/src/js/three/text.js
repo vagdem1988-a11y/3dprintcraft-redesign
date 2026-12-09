@@ -43,7 +43,9 @@ export function textShapes(font, text, size) {
     if (lines.length === 1) return own;
     const b = new THREE.Box2();
     own.forEach(s => s.getPoints(4).forEach(p => b.expandByPoint(p)));
-    const m = new THREE.Matrix3().makeTranslation(b.isEmpty() ? 0 : -(b.min.x + b.max.x) / 2, -i * size * 1.18);
+    const m = new THREE.Matrix3().makeTranslation(b.isEmpty() ? 0 : -(b.min.x + b.max.x) / 2, -i * size * 0.98);
+    // Tight on purpose: the base outline (mergedOutline) traces ONE outer edge, so the lines'
+    // margins must overlap and fuse into one piece. At 1.18 «CRAFT» got no base under it.
     return own.map(s => {
       const n = new THREE.Shape(s.getPoints(8).map(p => p.applyMatrix3(m)));
       n.holes = s.holes.map(h => new THREE.Path(h.getPoints(8).map(p => p.applyMatrix3(m))));
