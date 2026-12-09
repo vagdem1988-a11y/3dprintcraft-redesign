@@ -142,6 +142,16 @@ function header(kind, current, r) {
 ${audienceSwitch(biz, r)}`;
 }
 function footer(kind, r) {
+  // The business homepage ends on its contact form, so its footer is one short strip
+  // (owner, 9 Dec 2026); the consumer side then carries on below it (continuation.js).
+  if (kind === 'short') return `<footer class="site-footer site-footer--short on-dark">
+  <div class="container">
+    <span class="footer-brand"><img src="${r}assets/img/logo-badge-96.webp" width="40" height="40" alt="" loading="lazy"> © 2026 3DPrintCraft · Πάτρα</span>
+    <nav class="footer-short__links" aria-label="Σύνδεσμοι υποσέλιδου"><a href="${r}business/index.html#contact">Επικοινωνία</a><a href="${r}community.html">Τα έργα μας</a><a href="${r}index.html">Για ιδιώτες</a></nav>
+    <div class="footer-short__social">${socialLinks('social-btn')}</div>
+    <p class="footer-short__note">Έκδοση επίδειξης · οι φόρμες δεν στέλνουν δεδομένα</p>
+  </div>
+</footer>`;
   const biz = kind === 'business';
   const cols = biz
     ? [['Επιχειρήσεις', [['business/index.html', 'Επισκόπηση'], ['business/services/nfc-gadgets.html', 'Αντικείμενα NFC'], ['business/services/web-design.html', 'Ιστοσελίδες']]],

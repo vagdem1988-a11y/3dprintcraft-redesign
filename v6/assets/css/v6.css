@@ -711,6 +711,18 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
   .directions__bar span { transition: none; }
 }
 
+/* ---------- Short footer (business homepage, after the contact form) ---------- */
+.site-footer--short { padding-block: var(--s4); border-top: 1px solid rgb(255 255 255 / .08); }
+.site-footer--short .container { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+.site-footer--short .footer-brand img { width: 40px; height: 40px; }
+.footer-short__links { display: flex; flex-wrap: wrap; gap: 0 var(--s3); margin-inline-start: auto; }
+.footer-short__links a { display: inline-flex; align-items: center; min-height: 44px; color: #C9CBD1; text-decoration: none; font-weight: 600; }
+.footer-short__links a:hover { color: var(--stone); }
+.footer-short__social { display: flex; gap: var(--s1); }
+.footer-short__social .social-btn { border-color: rgb(255 255 255 / .18); }
+.footer-short__note { flex-basis: 100%; margin: 0; font-size: .8rem; color: #9A9DA6; }
+@media (max-width: 700px) { .footer-short__links { margin-inline-start: 0; } }
+
 /* ---------- Print ---------- */
 @media print {
   .site-header, .site-footer, .world, .drawer, .drawer-overlay, .scroll-progress { display: none !important; }

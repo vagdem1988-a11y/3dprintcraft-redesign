@@ -1,7 +1,7 @@
 # 3DPrintCraft: state
 
 Present tense. Rewritten at the end of every session. Settled choices live in `DECISIONS.md`.
-Last updated: 7 December 2026.
+Last updated: 9 December 2026.
 
 ## Live now
 
@@ -16,12 +16,16 @@ Last updated: 7 December 2026.
 - Making section (05): captions under the photos; new printer drawn inside its own window, never cropped (7 Dec).
 - Collection (04) scrolls vertically: sticky 3D stage with the NFC stand turning and portfolio photos rising; cards in a column beside it (7 Dec).
 - Footer loop: past the consumer footer the business homepage carries on (address `/business/`), and past the business footer the consumer cards carry on (7 Dec).
+- Hero keychain reads «3D PRINT / CRAFT»; the audience switch is centred (9 Dec).
+- Business homepage: four directions with a pinned index (objects with logo, NFC, websites, car parts); car-part samples from TikTok; short footer after the form, then the consumer side carries on (9 Dec).
 - GitHub repo: `vagdem1988-a11y/3dprintcraft-redesign` (already existed, set as `origin`).
 
 ## Waiting on the owner
 
 | Item | What to do |
 |---|---|
+| Tractor shift plate | Say whether the tractor-mounted plate in the TikTok video is the print or the original. If it is the print, the photo replaces the drawing |
+| Basket icon in the header | Approve the icon shape and the label change (asked 9 Dec) |
 | Push to GitHub | Say yes, and the local commits are pushed to `origin/main` |
 | AI atmosphere images P1, P3, P4, P5 | Paste the prompts from `v6/README.md` into ChatGPT, save the images as `p1.jpg` … `p5.jpg` in `v6/assets/img/src/ai/`, then run `npm run images` and `npm run build` in `v6/` |
 | Real product files | STL/3MF files would replace the procedural previews |

@@ -3,6 +3,18 @@
 Settled choices, with what was rejected and why. A rejected option comes back only with new evidence.
 Newest first. Present-tense status lives in `STATE.md`.
 
+## 9 Dec 2026: hero text, business directions, car parts, short footer (`v6/`)
+
+| Decision | Rejected | Why |
+|---|---|---|
+| Hero keychain reads «3D PRINT» over «CRAFT», each line centred, one base under both | «ΙΔΕΑ» | Owner's request (9 Dec). The base tracer follows one outer edge, so the lines sit close (0.98 × letter size) for their margins to fuse; at 1.18 «CRAFT» floated with no base (owner caught it) |
+| «Για ιδιώτες / Για επιχειρήσεις» switch centred | Left-aligned | Owner's request |
+| Business directions: **four**, the index pinned on the left while they scroll (layout A); on phones a one-line pinned strip «02 / 04 · …» with a progress bar | B stacking cards; C one photo stage; keeping three cards in a grid | Owner chose A from three mock-ups. It works like the homepage collection. B hides a card's text under the next on a phone |
+| Fourth direction: car parts, with samples cut from the studio's TikTok videos (BMW sunroof slider, VW T4 shift knob, tractor shift plate) | Ferrari and Hyundai N keychains; frames showing a brand logo | Other companies' logos do not belong on a client's sales page; frames were cropped below the logos and captions. No prices: the button goes to the contact form with the subject pre-selected |
+| Tractor plate shown as the clean drawing, captioned «σχέδιο» | The tractor-mounted photo | That photo may show the original worn plate, not the print. Owner to confirm; swap if it is the print |
+| Website direction shows a screenshot of this site, captioned as ours | No image; a made-up mock-up | Honest and real. Refresh it from `screenshots/01-home-desktop.png` when the homepage changes |
+| Business homepage ends on a short footer strip after the form, then the consumer side carries on; the service pages keep the full footer | Short footer everywhere | Owner's choice. Visitors landing on a service page from search still need the full links |
+
 ## 7 Dec 2026: audience switch, socials, making, collection, footer loop (`v6/`)
 
 | Decision | Rejected | Why |
