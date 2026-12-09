@@ -3,6 +3,7 @@
 import { siteUrl, reducedMotion } from './lib/env.js';
 import { startFaviconSpin } from './lib/favicon-spin.js';
 import { startContinuation } from './lib/continuation.js';
+import { startDirections } from './lib/directions.js';
 import catalogue from '../../data/products.json';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -196,6 +197,7 @@ const bindDemoForm = form => form.addEventListener('submit', e => {
 $$('[data-demo-form]').forEach(bindDemoForm);
 
 /* ---------- The loop between the two sides: the other homepage carries on below the footer ---------- */
+startDirections();
 startContinuation({ bindForm: bindDemoForm });
 
 /* ---------- Tab icon: the 3D badge turns once every few seconds ---------- */

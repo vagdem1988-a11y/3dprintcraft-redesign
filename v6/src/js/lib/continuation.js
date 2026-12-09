@@ -15,6 +15,7 @@
 //     ("./shop.html" would become "/business/shop.html"). So while it is changed, a <base> element
 //     pins resolution to the original address, and is removed again on the way back.
 import { reducedMotion } from './env.js';
+import { startDirections } from './directions.js';
 
 const ROUTES = {
   // Consumer homepage → business homepage.
@@ -149,6 +150,7 @@ export function startContinuation({ bindForm = () => {} } = {}) {
     region.insertAdjacentHTML('beforeend', route.end(u => new URL(u, original).href));
     footer.after(region);
     region.querySelectorAll('[data-demo-form]').forEach(bindForm);
+    startDirections(region); // the business directions' pinned index, if this route carries them
     region.querySelectorAll('.reveal, .reveal-mask').forEach(n => n.classList.add('is-in'));
   }
 

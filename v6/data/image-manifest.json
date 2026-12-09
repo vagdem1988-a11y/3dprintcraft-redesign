@@ -1,4 +1,32 @@
 {
+  "car-shift-knob": {
+    "w": 562,
+    "h": 562,
+    "widths": [
+      640
+    ]
+  },
+  "car-shift-pattern-render": {
+    "w": 562,
+    "h": 322,
+    "widths": [
+      640
+    ]
+  },
+  "car-shift-pattern-tractor": {
+    "w": 562,
+    "h": 322,
+    "widths": [
+      640
+    ]
+  },
+  "car-sunroof-slider": {
+    "w": 562,
+    "h": 562,
+    "widths": [
+      640
+    ]
+  },
   "pexels-12268465": {
     "w": 2400,
     "h": 3600,
@@ -459,6 +487,14 @@
   "15-zeta-heart-keychain-04": {
     "w": 1744,
     "h": 2336,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "web-3dprintcraft-home": {
+    "w": 1440,
+    "h": 900,
     "widths": [
       640,
       1200
