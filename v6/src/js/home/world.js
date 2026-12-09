@@ -484,7 +484,7 @@ export async function startWorld() {
   const hudPct = document.querySelector('[data-print-pct]');
 
   /* ---------------- Scroll → progress ---------------- */
-  const p = { toLayers: 0, layers: 0, toCustom: 0, custom: 0, toUniverse: 0, uniV: 0, toMaking: 0, making: 0, toLoop: 0 };
+  const p = { toLayers: 0, layers: 0, toCustom: 0, custom: 0, toUniverse: 0, uniV: 0, toMaking: 0, making: 0 };
   const motion = !reducedMotion();
   const q = v => (motion ? v : v > 0.5 ? 1 : 0); // reduced motion: jump between key poses, never glide
   const track = (sel, start, end, key, extra = {}) => ScrollTrigger.create({ trigger: sel, start, end, ...extra, onUpdate: s => { p[key] = q(s.progress); extra.onUpdate?.(s); }, onRefresh: s => { p[key] = q(s.progress); } });
@@ -501,7 +501,6 @@ export async function startWorld() {
 
   track('#scene-making', 'top bottom', 'top top', 'toMaking', { onUpdate: () => ensurePrinter() });
   track('#scene-making', 'top top', 'bottom bottom', 'making');
-  track('#scene-loop', 'top bottom', 'top top', 'toLoop');
 
 
   // "Try your name" field in Scene 03.
@@ -556,7 +555,6 @@ export async function startWorld() {
     target = mix(target, CUSTOM, p.toCustom);
     target = mix(target, UNIVERSE, p.toUniverse);
     target = mix(target, MAKING, p.toMaking);
-    target = mix(target, HERO, p.toLoop);
     // Ease toward the target: scroll stays 1:1, the 3D settles a beat later, never overshoots.
     copyPose(cur, target, motion ? 1 - Math.pow(0.0008, dt) : 1);
 

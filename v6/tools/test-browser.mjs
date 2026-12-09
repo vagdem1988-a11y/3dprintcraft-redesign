@@ -185,11 +185,6 @@ async function flows() {
         JSON.stringify({ ...r, back }));
       return `address ${r.path} inside, ${back} after scrolling up`;
     });
-    await step('Loop link returns to the top and updates the URL hash', async () => {
-      await page.click('#scene-loop a[href="#top"]');
-      await page.waitForFunction(() => scrollY < 50, null, { timeout: 8000 });
-      expect((await page.evaluate(() => location.hash)) === '#top', 'hash not #top');
-    });
     await step('Deep link #scene-making lands on the scene', async () => {
       const p2 = await desktop.newPage();
       await p2.goto(U('index.html#scene-making')); await settle(p2, 1200);

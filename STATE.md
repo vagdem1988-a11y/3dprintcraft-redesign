@@ -7,7 +7,7 @@ Last updated: 9 December 2026.
 
 - The live site is untouched. Nothing in this repo is deployed.
 - `v6/` holds the V6 "Infinite Workshop" build: a static site with a 3D homepage, shop, 7 product pages, Custom Studio, and B2B pages.
-- Last full run: static checks passed; browser tests **118 passed, 0 failed** (`v6/TEST-REPORT.md`).
+- Last full run: static checks passed; browser tests **117 passed, 0 failed** (`v6/TEST-REPORT.md`).
 - The name keychain now has a one-piece, rounded base (the owner's request on 6 Dec), and its ring threads the hole (7 Dec).
 - Favicon and header logo: the round badge only, as a 3D coin; the tab icon turns once every 12 s (7 Dec).
 - Copy is Greek throughout; hero reads «Οι ιδέες παίρνουν μορφή.» (7 Dec).
@@ -20,6 +20,9 @@ Last updated: 9 December 2026.
 - Business homepage: four directions with a pinned index (objects with logo, NFC, websites, car parts); car-part samples from TikTok; short footer after the form, then the consumer side carries on (9 Dec).
 - Header: the request list opens from a supermarket-trolley icon with a count badge (9 Dec).
 - Car parts (business, 04): one 3D part turning with scroll, chips to switch between three parts, the real print as a corner photo (9 Dec).
+- Homepage scene 06 (the loop) removed; scene 05 runs into the footer (9 Dec).
+- Websites (business, 03): pieces of this site in HTML (Google result, product card, phone) instead of a screenshot (9 Dec).
+- Preview: `tools/publish-pages.mjs` copies the built site, marked noindex, into the Pages repo for 3dprintcraft-demo.github.io (9 Dec).
 - GitHub repo: `vagdem1988-a11y/3dprintcraft-redesign` (already existed, set as `origin`).
 
 ## Waiting on the owner

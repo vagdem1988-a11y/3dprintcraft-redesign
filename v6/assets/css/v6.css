@@ -424,11 +424,6 @@ html:not(.webgl) .making, .no-world .making { background: var(--graphite); }
 .continuation__label { font: 750 clamp(2.2rem, 7vw, 5rem)/1 var(--font-display); letter-spacing: -.035em; margin: 12px 0 0; }
 .continuation__collection .rail { margin-top: var(--s4); }
 
-/* Scene 06 — closing loop */
-.closing .scene__inner { align-content: center; text-align: left; }
-.closing-title { font-size: clamp(3rem, 1rem + 9vw, 9rem); }
-.loop-note { margin-top: var(--s3); display: inline-flex; gap: 10px; align-items: center; color: var(--muted); font-size: var(--step--1); letter-spacing: .1em; text-transform: uppercase; }
-.loop-note::before { content: '↻'; font-size: 1.2rem; color: var(--cobalt); letter-spacing: 0; }
 
 /* Without WebGL (or with JS off) the scenes become a readable editorial page. */
 .no-world .scene, .no-world .scene__inner { min-height: auto; }
@@ -622,7 +617,6 @@ body.drawer-open { overflow: hidden; }
 /* AI image slots (only render once the owner's ChatGPT images exist; see README) */
 .figure--landscape { aspect-ratio: 4 / 3; }
 .figure--strip { aspect-ratio: 21 / 9; margin-top: var(--s5); }
-.figure--closing { width: min(420px, 80vw); aspect-ratio: 4 / 5; margin: 0 auto var(--s4); }
 .figure--ai figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 999px; background: rgb(37 40 49 / .78); color: #F1F0EA; font-size: .78rem; }
 .card-grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 .card { padding: var(--s4); border-radius: var(--radius-lg); background: var(--white); border: 1px solid rgb(37 40 49 / .07); display: grid; gap: 12px; align-content: start; }
@@ -697,6 +691,37 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .figure--screen img { object-position: top left; }
 .direction__body h3 { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; margin: 8px 0 12px; }
 .direction__body p { color: var(--muted); max-width: 46ch; }
+/* Websites (direction 03): real pieces of this site in HTML, not a screenshot (owner, 9 Dec).
+   Decorative and inert; they slide into place when the direction becomes active. */
+.webkit { margin: 0; }
+.webkit__stage { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: radial-gradient(circle at 30% 20%, #FFFFFF 0%, var(--stone-2) 70%); container-type: inline-size; }
+.webkit__stage > * { position: absolute; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .7s; }
+.webkit p { margin: 0; }
+.webkit__serp { left: 6%; top: 8%; width: 54%; padding: 3.2cqi 3.6cqi; border-radius: var(--radius); background: var(--white); box-shadow: 0 10px 30px rgb(37 40 49 / .1); font-family: var(--font-body); }
+.webkit__url { display: flex; align-items: center; gap: 1.6cqi; font-size: 2.3cqi; color: var(--muted); }
+.webkit__fav { display: grid; place-items: center; width: 4.6cqi; height: 4.6cqi; border-radius: 50%; background: var(--cobalt); color: var(--white); font: 800 1.8cqi/1 var(--font-display); }
+.webkit__title { margin-top: 1.6cqi !important; font-size: 3.2cqi; line-height: 1.2; color: #1a0dab; font-weight: 500; }
+.webkit__desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 1cqi !important; font-size: 2.2cqi; line-height: 1.4; color: var(--muted); }
+.webkit__card { left: 12%; bottom: 6%; width: 28%; border-radius: var(--radius); overflow: hidden; background: var(--white); box-shadow: 0 12px 32px rgb(37 40 49 / .14); }
+.webkit__card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.webkit__card-body { padding: 2.2cqi 2.4cqi 2.6cqi; display: grid; gap: 1.6cqi; }
+.webkit__name { font: 700 2.8cqi/1.1 var(--font-display); letter-spacing: -.02em; }
+.webkit__add { display: inline-flex; align-items: center; justify-content: center; gap: 1.2cqi; padding: 1.4cqi 2cqi; border-radius: var(--radius-pill); background: var(--graphite); color: var(--stone); font-size: 2.2cqi; font-weight: 600; }
+.webkit__add svg { width: 3cqi; height: 3cqi; }
+.webkit__phone { right: 7%; top: 9%; width: 30%; aspect-ratio: 9 / 18; padding: 1.4cqi; border-radius: 5cqi; background: var(--graphite); box-shadow: 0 18px 40px rgb(37 40 49 / .25); }
+.webkit__screen { height: 100%; border-radius: 3.8cqi; background: var(--stone); padding: 4cqi 2.6cqi; display: flex; flex-direction: column; gap: 2cqi; overflow: hidden; }
+.webkit__brand { font: 800 2.4cqi/1 var(--font-display); letter-spacing: -.03em; }
+.webkit__brand b { color: var(--cobalt); }
+.webkit__hero { font: 800 4.6cqi/.95 var(--font-display); letter-spacing: -.04em; text-transform: uppercase; }
+.webkit__hero b { color: var(--cobalt); }
+.webkit__screen img { width: 100%; aspect-ratio: 1; object-fit: contain; margin-top: auto; }
+.webkit__btn { align-self: flex-start; white-space: nowrap; padding: 1.6cqi 2.6cqi; border-radius: var(--radius-pill); background: var(--cobalt); color: var(--white); font-size: 1.9cqi; font-weight: 600; }
+.webkit figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+.directions.is-live .direction:not(.is-active) .webkit__serp { transform: translateY(-6%); opacity: .6; }
+.directions.is-live .direction:not(.is-active) .webkit__card { transform: translateY(10%); opacity: .6; }
+.directions.is-live .direction:not(.is-active) .webkit__phone { transform: translateX(8%) rotate(3deg); }
+@media (prefers-reduced-motion: reduce) { .webkit__stage > * { transition: none; transform: none !important; } }
+
 /* Car parts: one 3D part, chips to switch, the real print as a corner chip (photos alone without WebGL). */
 .parts__stage { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--stone-2); }
 .parts__viewer { display: none; }
