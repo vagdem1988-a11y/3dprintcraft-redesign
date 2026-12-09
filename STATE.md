@@ -5,7 +5,7 @@ Last updated: 9 December 2026.
 
 ## Live now
 
-- The real 3dprintcraft.gr is untouched. A preview of V6 is live at https://3dprintcraft-demo.github.io/ (hidden from search, `noindex`), published 9 Dec from commit f19a923. It replaced the agro store demo; organisation `agrostore-demo` is now `3dprintcraft-demo`. To republish: `npm run build`, then `node tools/publish-pages.mjs <clone of 3dprintcraft-demo/3dprintcraft-demo.github.io>`, commit and push there.
+- The real 3dprintcraft.gr is untouched. A preview of V6 is live at https://3dprintcraft-demo.github.io/ (hidden from search, `noindex`), last published 9 Dec from commit ad53fad (social icons beside the trolley on phones). It replaced the agro store demo; organisation `agrostore-demo` is now `3dprintcraft-demo`. To republish: `npm run build`, then `node tools/publish-pages.mjs <clone of 3dprintcraft-demo/3dprintcraft-demo.github.io>`, commit and push there.
 - `v6/` holds the V6 "Infinite Workshop" build: a static site with a 3D homepage, shop, 7 product pages, Custom Studio, and B2B pages.
 - Last full run: static checks passed; browser tests **117 passed, 0 failed** (`v6/TEST-REPORT.md`).
 - The name keychain now has a one-piece, rounded base (the owner's request on 6 Dec), and its ring threads the hole (7 Dec).
