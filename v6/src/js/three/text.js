@@ -25,7 +25,8 @@ export function loadFont(id = 'inter-tight') {
 export function supportedText(font, text) {
   const glyphs = font.data.glyphs;
   let ok = '', rejected = '';
-  for (const ch of text) (glyphs[ch] ? (ok += ch) : (rejected += ch));
+  // '\n' is a line break, not a glyph: kept for two-line names (only the hero uses one).
+  for (const ch of text) (glyphs[ch] || ch === '\n' ? (ok += ch) : (rejected += ch));
   return { ok, rejected };
 }
 
@@ -34,7 +35,21 @@ export function supportedText(font, text) {
  * Returns { shapes, width, height } in world units.
  */
 export function textShapes(font, text, size) {
-  const shapes = font.generateShapes(text || ' ', size);
+  // Several lines ("3D PRINT\nCRAFT"): cut each on its own, centre it, and stack them, because
+  // Three.js left-aligns the lines it cuts together.
+  const lines = (text || ' ').split('\n');
+  const shapes = lines.flatMap((line, i) => {
+    const own = font.generateShapes(line || ' ', size);
+    if (lines.length === 1) return own;
+    const b = new THREE.Box2();
+    own.forEach(s => s.getPoints(4).forEach(p => b.expandByPoint(p)));
+    const m = new THREE.Matrix3().makeTranslation(b.isEmpty() ? 0 : -(b.min.x + b.max.x) / 2, -i * size * 1.18);
+    return own.map(s => {
+      const n = new THREE.Shape(s.getPoints(8).map(p => p.applyMatrix3(m)));
+      n.holes = s.holes.map(h => new THREE.Path(h.getPoints(8).map(p => p.applyMatrix3(m))));
+      return n;
+    });
+  });
   const box = new THREE.Box2();
   shapes.forEach(s => s.getPoints(4).forEach(p => box.expandByPoint(p)));
   if (box.isEmpty()) box.set(new THREE.Vector2(0, 0), new THREE.Vector2(0, 0));

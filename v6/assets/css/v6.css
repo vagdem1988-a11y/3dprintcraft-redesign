@@ -193,6 +193,7 @@ ul { margin: 0; padding: 0; }
 
 /* Private / business switch: a quiet row under the header that scrolls away with the page. */
 .audience { position: relative; z-index: 2; padding-top: 12px; }
+.audience .container { display: flex; justify-content: center; }
 .audience__seg { display: inline-flex; padding: 4px; gap: 2px; border-radius: var(--radius-pill); background: rgb(37 40 49 / .07); }
 .audience__seg a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: var(--radius-pill); text-decoration: none; font-weight: 600; font-size: .92rem; color: #4A4E59; }
 .audience__seg a:hover { color: var(--graphite); background: rgb(37 40 49 / .06); }

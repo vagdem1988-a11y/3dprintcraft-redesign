@@ -337,7 +337,7 @@ export async function startWorld() {
   /* --- Hero keychain, with a clipping plane for the layer-by-layer print --- */
   const printLocal = new THREE.Plane(V(0, 0, -1), 0);
   const printWorld = new THREE.Plane();
-  const hero = await buildModel('keychain', { text: 'ΙΔΕΑ', base: 'graphite', letters: 'cobalt', scale: 1.25 }, [printWorld]);
+  const hero = await buildModel('keychain', { text: '3D PRINT\nCRAFT', base: 'graphite', letters: 'cobalt', scale: 0.95 }, [printWorld]);
   const heroHolder = new THREE.Group();
   heroHolder.add(hero.group);
   scene.add(heroHolder);

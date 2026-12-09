@@ -62,7 +62,7 @@ try {
   await tab.goto(`${server.url}/test-results/render/og.html`);
   await tab.waitForFunction(() => typeof window.renderModel === 'function');
   await tab.evaluate(() => document.fonts.ready);
-  await tab.evaluate(() => window.renderModel('keychain', { text: 'ΙΔΕΑ', base: 'graphite', letters: 'cobalt' }));
+  await tab.evaluate(() => window.renderModel('keychain', { text: '3D PRINT\nCRAFT', base: 'graphite', letters: 'cobalt' }));
   const og = await tab.locator('#og').screenshot();
   await sharp(og).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(ROOT, 'assets/img/og-default.jpg'));
   console.log('render og-default.jpg 1200×630');
