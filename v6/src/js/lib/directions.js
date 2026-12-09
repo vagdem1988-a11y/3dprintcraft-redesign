@@ -8,6 +8,42 @@
 // Called again on the business sections that the footer loop appends under the consumer
 // homepage (src/js/lib/continuation.js), so it takes a root.
 
+// Car parts (direction 04): ONE part in 3D that turns as the page scrolls, chips switch the part,
+// and the real print sits in a corner chip. Owner's choice B, 9 Dec 2026. Three.js loads only
+// when the section nears the screen; without WebGL the photos alone are shown (CSS, .webgl).
+function startParts(box) {
+  if (box.dataset.live) return;
+  box.dataset.live = '1';
+  const stage = box.querySelector('[data-parts-viewer]');
+  const chips = [...box.querySelectorAll('[data-part]')];
+  const caption = box.querySelector('[data-part-caption]');
+  const photoCaption = box.querySelector('[data-part-photo-caption]');
+  let viewer = null, current = chips.find(c => c.getAttribute('aria-pressed') === 'true')?.dataset.part || 'shift-knob';
+
+  const show = id => {
+    current = id;
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.part === id)));
+    box.querySelectorAll('[data-part-photo]').forEach(p => { p.hidden = p.dataset.partPhoto !== id; });
+    const chip = chips.find(c => c.dataset.part === id);
+    if (caption && chip) caption.textContent = chip.dataset.caption;
+    if (photoCaption && chip) photoCaption.textContent = chip.dataset.photoCaption;
+    viewer?.setModel(id);
+  };
+  chips.forEach(c => c.addEventListener('click', () => show(c.dataset.part)));
+
+  if (!document.documentElement.classList.contains('webgl') || !stage) return;
+  const mount = () => import('../three/viewer.js').then(async ({ ProductViewer }) => {
+    viewer = new ProductViewer(stage, { model: current, autoRotate: false });
+    await viewer.init();
+    stage.querySelector('.viewer-status')?.remove();
+    // Scroll turns the part: every pixel scrolled adds a little yaw. Dragging still works on top.
+    let lastY = scrollY;
+    addEventListener('scroll', () => { viewer.targetYaw += (scrollY - lastY) * 0.006; lastY = scrollY; }, { passive: true });
+  }).catch(err => { console.warn('parts viewer failed', err); stage.classList.add('is-failed'); });
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); mount(); } }, { rootMargin: '300px' });
+  io.observe(box);
+}
+
 export function startDirections(root = document) {
   root.querySelectorAll('[data-directions]').forEach(box => {
     if (box.dataset.live) return;
@@ -43,6 +79,8 @@ export function startDirections(root = document) {
     addEventListener('resize', queue);
     update();
   });
+
+  root.querySelectorAll('[data-parts]').forEach(startParts);
 
   // "Ζήτησε ανταλλακτικό →" and friends: pick the matching subject in the contact form.
   root.querySelectorAll('a[data-interest]').forEach(a => a.addEventListener('click', () => {

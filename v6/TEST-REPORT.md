@@ -10,7 +10,7 @@ Every figure below comes from that run. Nothing here is estimated.
 | Model renders | `node tools/render-models.mjs` | 8 renders + `og-default.jpg` written |
 | Build | `node tools/build.mjs` | 19 pages built |
 | Static checks | `node tools/check.mjs` | **Passed.** 19 pages, 1077 internal references, 18 sitemap URLs |
-| Browser tests | `node tools/test-browser.mjs` | **118 passed, 0 failed** in 258 s |
+| Browser tests | `node tools/test-browser.mjs` | **118 passed, 0 failed** in 280 s |
 
 To run all of it again, use `npm run verify`.
 

@@ -96,7 +96,8 @@ document.addEventListener('keydown', e => {
 function render() {
   const n = count();
   $$('[data-list-count]').forEach(c => { c.textContent = n; c.dataset.empty = String(n === 0); });
-  $$('[data-list-label]').forEach(l => { l.textContent = n === 1 ? '1 αντικείμενο στη λίστα' : `${n} αντικείμενα στη λίστα`; });
+  // The button shows only a basket, so its spoken label names the list as well as the count.
+  $$('[data-list-label]').forEach(l => { l.textContent = `Λίστα αιτήματος, ${n === 1 ? '1 αντικείμενο' : `${n} αντικείμενα`}`; });
   const box = $('[data-drawer-items]');
   if (!box) return;
   const send = $('[data-drawer-send]');

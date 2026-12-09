@@ -107,10 +107,25 @@
             <div class="direction__body"><span class="num">03 · Ψηφιακή παρουσία</span><h3 id="dir-web-t">Ιστοσελίδες</h3><p>Ιστοσελίδες, σελίδες προώθησης, βάσεις SEO και μικρές εφαρμογές κατά παραγγελία.</p><a class="text-link" href="services/web-design.html">Δες τις ιστοσελίδες →</a></div>
           </article>
           <article class="direction" id="dir-parts" aria-labelledby="dir-parts-t">
-            <div class="direction__media direction__media--three">
-              <figure><div class="figure"><!-- @img car-sunroof-slider "Τυπωμένος οδηγός ηλιοροφής σε μαύρο υλικό" (min-width:_960px)_12vw,_30vw --><img src="../assets/img/photos/car-sunroof-slider-640.webp" srcset="../assets/img/photos/car-sunroof-slider-640.webp 562w" sizes="(min-width: 960px) 12vw, 30vw" width="562" height="562" alt="Τυπωμένος οδηγός ηλιοροφής σε μαύρο υλικό" loading="lazy" decoding="async"><!-- /@img --></div><figcaption>Οδηγός ηλιοροφής για BMW E36, E39, E46, X5</figcaption></figure>
-              <figure><div class="figure"><!-- @img car-shift-knob "Τυπωμένος λεβιές ταχυτήτων τοποθετημένος σε βαν" (min-width:_960px)_12vw,_30vw --><img src="../assets/img/photos/car-shift-knob-640.webp" srcset="../assets/img/photos/car-shift-knob-640.webp 562w" sizes="(min-width: 960px) 12vw, 30vw" width="562" height="562" alt="Τυπωμένος λεβιές ταχυτήτων τοποθετημένος σε βαν" loading="lazy" decoding="async"><!-- /@img --></div><figcaption>Λεβιές ταχυτήτων για VW Transporter T4</figcaption></figure>
-              <figure><div class="figure"><!-- @img car-shift-pattern-render "Σχέδιο πλακέτας με το διάγραμμα ταχυτήτων" (min-width:_960px)_12vw,_30vw --><img src="../assets/img/photos/car-shift-pattern-render-640.webp" srcset="../assets/img/photos/car-shift-pattern-render-640.webp 562w" sizes="(min-width: 960px) 12vw, 30vw" width="562" height="322" alt="Σχέδιο πλακέτας με το διάγραμμα ταχυτήτων" loading="lazy" decoding="async"><!-- /@img --></div><figcaption>Πλακέτα ταχυτήτων για τρακτέρ · σχέδιο</figcaption></figure>
+            <div class="direction__media parts" data-parts>
+              <div class="parts__stage">
+                <div class="viewer parts__viewer" data-parts-viewer tabindex="0" role="img" aria-label="3D προεπισκόπηση του ανταλλακτικού. Γυρίζει με το σκρολάρισμα ή με σύρσιμο. Βελάκια για περιστροφή.">
+                  <span class="viewer-label">3D προεπισκόπηση · όχι CAD</span>
+                  <p class="viewer-status">Φόρτωση 3D…</p>
+                </div>
+                <figure class="parts__photo">
+                  <div class="figure" data-part-photo="shift-knob"><!-- @img car-shift-knob "Τυπωμένος λεβιές ταχυτήτων τοποθετημένος σε βαν" (min-width:_960px)_35vw,_92vw --><img src="../assets/img/photos/car-shift-knob-640.webp" srcset="../assets/img/photos/car-shift-knob-640.webp 562w" sizes="(min-width: 960px) 35vw, 92vw" width="562" height="562" alt="Τυπωμένος λεβιές ταχυτήτων τοποθετημένος σε βαν" loading="lazy" decoding="async"><!-- /@img --></div>
+                  <div class="figure" data-part-photo="shift-plate" hidden><!-- @img car-shift-pattern-render "Σχέδιο πλακέτας με το διάγραμμα ταχυτήτων" (min-width:_960px)_35vw,_92vw --><img src="../assets/img/photos/car-shift-pattern-render-640.webp" srcset="../assets/img/photos/car-shift-pattern-render-640.webp 562w" sizes="(min-width: 960px) 35vw, 92vw" width="562" height="322" alt="Σχέδιο πλακέτας με το διάγραμμα ταχυτήτων" loading="lazy" decoding="async"><!-- /@img --></div>
+                  <div class="figure" data-part-photo="sunroof-slider" hidden><!-- @img car-sunroof-slider "Τυπωμένος οδηγός ηλιοροφής σε μαύρο υλικό" (min-width:_960px)_35vw,_92vw --><img src="../assets/img/photos/car-sunroof-slider-640.webp" srcset="../assets/img/photos/car-sunroof-slider-640.webp 562w" sizes="(min-width: 960px) 35vw, 92vw" width="562" height="562" alt="Τυπωμένος οδηγός ηλιοροφής σε μαύρο υλικό" loading="lazy" decoding="async"><!-- /@img --></div>
+                  <figcaption data-part-photo-caption>Η εκτύπωση</figcaption>
+                </figure>
+              </div>
+              <div class="parts__chips" role="group" aria-label="Διάλεξε ανταλλακτικό">
+                <button type="button" class="chip" data-part="shift-knob" aria-pressed="true" data-caption="Λεβιές ταχυτήτων για VW Transporter T4" data-photo-caption="Η εκτύπωση">Λεβιές VW T4</button>
+                <button type="button" class="chip" data-part="shift-plate" aria-pressed="false" data-caption="Πλακέτα ταχυτήτων για τρακτέρ" data-photo-caption="Το σχέδιο">Πλακέτα ταχυτήτων</button>
+                <button type="button" class="chip" data-part="sunroof-slider" aria-pressed="false" data-caption="Οδηγός ηλιοροφής για BMW E36, E39, E46, X5" data-photo-caption="Η εκτύπωση">Οδηγός ηλιοροφής</button>
+              </div>
+              <p class="parts__caption" data-part-caption aria-live="polite">Λεβιές ταχυτήτων για VW Transporter T4</p>
             </div>
             <div class="direction__body"><span class="num">04 · Ανταλλακτικά</span><h3 id="dir-parts-t">Ανταλλακτικά αυτοκινήτων</h3><p>Πλαστικά κομμάτια που σπάνε και δεν βρίσκονται πια. Τα μετράμε, τα σχεδιάζουμε από την αρχή και τα τυπώνουμε, ένα κομμάτι ή μικρή σειρά. Για συνεργεία, καταστήματα ανταλλακτικών και ιδιοκτήτες στόλων.</p><a class="text-link" href="#contact" data-interest="Ανταλλακτικά αυτοκινήτων">Ζήτησε ανταλλακτικό →</a></div>
           </article>

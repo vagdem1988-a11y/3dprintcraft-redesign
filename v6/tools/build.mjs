@@ -117,7 +117,7 @@ function header(kind, current, r) {
   const actions = biz
     ? `<a class="btn btn--primary btn--small header-cta" href="${r}business/index.html#contact">Συζήτησε το έργο σου <span class="arrow" aria-hidden="true">↗</span></a>`
     : `<a class="btn btn--primary btn--small header-cta" href="${r}customizer.html">Φτιάξε το δικό σου <span class="arrow" aria-hidden="true">↗</span></a>
-       <button class="list-trigger" type="button" data-drawer-open aria-haspopup="dialog"><span class="visually-hidden" data-list-label>0 αντικείμενα στη λίστα</span><span aria-hidden="true">Λίστα</span> <span class="list-count" data-list-count data-empty="true" aria-hidden="true">0</span></button>`;
+       <button class="list-trigger" type="button" data-drawer-open aria-haspopup="dialog"><span class="visually-hidden" data-list-label>Λίστα αιτήματος, 0 αντικείμενα</span><svg class="list-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17h-11v-14h-2"/><path d="M6 5l14 1l-1 7h-13"/></svg><span class="list-count" data-list-count data-empty="true" aria-hidden="true">0</span></button>`;
   return `<a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
 <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 <header class="site-header${biz ? ' site-header--business on-dark' : ''}">

@@ -153,8 +153,12 @@ ul { margin: 0; padding: 0; }
   padding: 0 14px; border-radius: var(--radius-pill); border: 1.5px solid rgb(37 40 49 / .18); background: transparent; cursor: pointer; font-weight: 600;
 }
 .list-trigger:hover, .menu-toggle:hover { border-color: var(--graphite); }
-.list-count { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 99px; background: var(--cobalt); color: var(--white); font-size: .8rem; }
-.list-count[data-empty="true"] { background: var(--stone-3); color: var(--graphite); }
+/* The request list's button is a basket (owner, 9 Dec): round, count as a badge on its corner,
+   hidden while the list is empty, the way e-shops do it. */
+.list-trigger { position: relative; width: 44px; padding: 0; border-radius: 50%; color: var(--graphite); }
+.list-icon { display: block; }
+.list-count { position: absolute; top: -6px; right: -6px; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: var(--cobalt); color: var(--white); font-size: .72rem; font-weight: 700; box-shadow: 0 0 0 2px var(--stone); }
+.list-count[data-empty="true"] { display: none; }
 .menu-toggle .bars { width: 18px; height: 12px; position: relative; }
 .menu-toggle .bars::before, .menu-toggle .bars::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease), top .3s var(--ease); }
 .menu-toggle .bars::before { top: 1px; } .menu-toggle .bars::after { top: 9px; }
@@ -693,6 +697,19 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .figure--screen img { object-position: top left; }
 .direction__body h3 { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; margin: 8px 0 12px; }
 .direction__body p { color: var(--muted); max-width: 46ch; }
+/* Car parts: one 3D part, chips to switch, the real print as a corner chip (photos alone without WebGL). */
+.parts__stage { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--stone-2); }
+.parts__viewer { display: none; }
+.parts__photo { position: absolute; inset: 0; margin: 0; }
+.parts__photo .figure { position: absolute; inset: 0; border-radius: 0; }
+.parts__photo .figure[hidden] { display: none; }
+.parts__photo figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 99px; background: rgb(37 40 49 / .82); color: var(--stone); font-size: .78rem; }
+.webgl .parts__viewer { display: block; }
+.webgl .parts__photo { inset: auto 12px 12px auto; width: 30%; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 3px var(--stone), 0 8px 24px rgb(37 40 49 / .18); }
+.webgl .parts__photo figcaption { left: 6px; bottom: 6px; padding: 4px 8px; font-size: .68rem; }
+.parts__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s2); }
+.parts__chips .chip { min-height: 44px; }
+.parts__caption { margin: 8px 0 0; font-size: .9rem; color: var(--muted); }
 @media (min-width: 960px) {
   .directions { display: grid; grid-template-columns: minmax(200px, 3fr) 9fr; gap: var(--s6); align-items: start; }
   .directions__index { top: calc(var(--header-h) + var(--s4)); margin: 0; padding: 0; background: none; border: 0; }

@@ -418,6 +418,94 @@ async function nfc(o, clip) {
   };
 }
 
+/* ---------- Car parts (business, direction 04). Shapes follow the studio's TikTok videos;
+   simplified previews, not the real parts' measurements. ---------- */
+
+/** Shift knob for a VW Transporter T4: a tapered black grip with a coloured cap disc. */
+async function shiftKnob(o, clip) {
+  const m = mats(o, clip);
+  const H = 3.6; // ~90 mm
+  // Lathe profile (radius, height): narrow at the boot, swelling towards a softly rounded top.
+  const pts = [[0, 0], [0.5, 0], [0.52, 0.08], [0.5, 0.3], [0.55, 1.4], [0.66, H - 0.35], [0.7, H - 0.16], [0.66, H - 0.04], [0.58, H], [0, H]]
+    .map(([r, y]) => new THREE.Vector2(r, y));
+  const grip = mesh(new THREE.LatheGeometry(pts, 64), m.base);
+  const cap = mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.05, 64), m.accent);
+  cap.position.y = H + 0.02;
+  const collar = mesh(new THREE.TorusGeometry(0.5, 0.05, 10, 48), m.base);
+  collar.rotation.x = Math.PI / 2; collar.position.y = 0.32;
+  const inner = new THREE.Group(); inner.add(grip, cap, collar);
+  const group = new THREE.Group(); group.add(inner);
+  settle(inner, true);
+  return {
+    group,
+    parts: [{ object: cap, explode: V(0, 0.7, 0), label: 'Καπάκι σε δεύτερο χρώμα' }, { object: grip, explode: V(0, 0, 0), label: 'Λαβή' }],
+    roles: { base: [m.base], accent: [m.accent] },
+    sizeMm: sizeOf(group),
+  };
+}
+
+/** Shift-pattern plate for a tractor: black plate, raised H gates and gear labels. */
+async function shiftPlate(o, clip) {
+  const m = mats(o, clip);
+  const { font } = await safeText('inter-tight', 'PIR125', 'P');
+  const W = 3.4, D = 1.25;
+  const face = new THREE.Group();
+  const plate = mesh(extrude(roundedRectShape(W, D, 0.14), 0.08, 0.015), m.base);
+  face.add(plate);
+  const bar = (x, y, w, h) => { const b = mesh(new RoundedBoxGeometry(w, h, 0.05, 2, 0.02), m.letters); b.position.set(x, y, 0.1); face.add(b); };
+  // Left gate (range lever): a hook up to P, a bar across, down to II and R.
+  bar(-1.15, 0, 0.09, 0.52); bar(-0.88, 0, 0.55, 0.09); bar(-0.6, 0, 0.09, 0.52); bar(-1.0, 0.22, 0.32, 0.08);
+  // Right gate (gears): a plain H.
+  bar(0.35, 0, 0.09, 0.52); bar(0.72, 0, 0.75, 0.09); bar(1.1, 0, 0.09, 0.52);
+  const label = (s, x, y, mat) => { const t = textShapes(font, s, 0.17); const l = mesh(extrudeText(t.shapes, 0.03), mat); l.position.set(x, y, 0.1); face.add(l); };
+  label('P', -0.88, 0.36, m.letters); label('I', -0.6, 0.39, m.letters); label('II', -1.15, -0.39, m.accent); label('R', -0.6, -0.39, m.letters);
+  label('1-5', 0.35, 0.39, m.letters); label('4-8', 1.1, 0.39, m.accent); label('2-6', 0.35, -0.39, m.letters); label('3-7', 1.1, -0.39, m.accent);
+  face.rotation.x = -Math.PI / 2 + 0.28; // lies almost flat, tipped towards the viewer
+  const inner = new THREE.Group(); inner.add(face);
+  const group = new THREE.Group(); group.add(inner);
+  settle(inner, true);
+  return {
+    group,
+    parts: [{ object: plate, explode: V(0, -0.3, 0), label: 'Πλακέτα' }],
+    roles: { base: [m.base], letters: [m.letters], accent: [m.accent] },
+    sizeMm: sizeOf(group),
+  };
+}
+
+/** Sunroof slider rail for BMW E36/E39/E46/X5: a tapered clip with ribs, a window and two prongs. */
+async function sunroofSlider(o, clip) {
+  const m = mats(o, clip);
+  const L = 2.4, Hh = 0.32; // ~60 mm long
+  // Top-view outline: wide at the back, narrowing to the clip end.
+  const s = new THREE.Shape();
+  s.moveTo(-L / 2, -0.42); s.lineTo(L / 2 - 0.35, -0.24); s.lineTo(L / 2, -0.24); s.lineTo(L / 2, 0.24); s.lineTo(L / 2 - 0.35, 0.24); s.lineTo(-L / 2, 0.42); s.closePath();
+  const win = new THREE.Path(); win.moveTo(-0.95, -0.17); win.lineTo(-0.55, -0.15); win.lineTo(-0.55, 0.15); win.lineTo(-0.95, 0.17); win.closePath();
+  s.holes.push(win);
+  const body = mesh(new THREE.ExtrudeGeometry(s, { depth: Hh, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 }), m.base);
+  body.rotation.x = -Math.PI / 2; // extrude upwards
+  const inner = new THREE.Group(); inner.add(body);
+  // Ribs across the top: the grip the slider's printed layers show in the video.
+  for (let i = 0; i < 9; i++) {
+    const x = -0.35 + i * 0.12, w = 0.78 - (x + 0.35) * 0.18;
+    const rib = mesh(new THREE.BoxGeometry(0.04, 0.05, w), m.base);
+    rib.position.set(x, Hh + 0.045, 0); inner.add(rib);
+  }
+  const block = mesh(new RoundedBoxGeometry(0.42, 0.22, 0.86, 2, 0.03), m.base);
+  block.position.set(-1.0, Hh + 0.13, 0); inner.add(block);
+  for (const z of [-0.13, 0.13]) {
+    const prong = mesh(new RoundedBoxGeometry(0.42, 0.24, 0.07, 2, 0.02), m.base);
+    prong.position.set(L / 2 + 0.17, 0.14, z); inner.add(prong);
+  }
+  const group = new THREE.Group(); group.add(inner);
+  settle(inner, true);
+  return {
+    group,
+    parts: [{ object: block, explode: V(0, 0.5, 0), label: 'Μπλοκ στήριξης' }, { object: body, explode: V(0, 0, 0), label: 'Σώμα οδηγού' }],
+    roles: { base: [m.base] },
+    sizeMm: sizeOf(group),
+  };
+}
+
 /* ---------- Registry ---------- */
 export const MODELS = {
   keychain: { build: keychain, defaults: { text: 'ΜΑΡΙΑ', font: 'inter-tight', base: 'black', letters: 'lilac' }, roles: ['base', 'letters'], view: { pitch: 0.12, dist: 1.25 } },
@@ -428,6 +516,9 @@ export const MODELS = {
   pendant: { build: pendant, defaults: { base: 'translucent' }, roles: ['base'], view: { pitch: 0.08, dist: 1.3 } },
   lithophane: { build: lithophane, defaults: { base: 'translucent', accent: 'graphite' }, roles: ['accent'], view: { pitch: 0.12, dist: 1.35 } },
   nfc: { build: nfc, defaults: { text: 'ELIA', base: 'forest', letters: 'stone' }, roles: ['base', 'letters'], view: { pitch: 0.15, dist: 1.3 } },
+  'shift-knob': { build: shiftKnob, defaults: { base: 'black', accent: '#E9A23B' }, roles: ['base', 'accent'], view: { pitch: 0.18, dist: 1.25 } },
+  'shift-plate': { build: shiftPlate, defaults: { base: 'black', letters: 'stone', accent: '#E9C43B' }, roles: ['base', 'letters', 'accent'], view: { pitch: 0.42, dist: 1.15 } },
+  'sunroof-slider': { build: sunroofSlider, defaults: { base: 'black' }, roles: ['base'], view: { pitch: 0.4, dist: 1.2 } },
 };
 
 export async function buildModel(id, options = {}, clip = null) {
